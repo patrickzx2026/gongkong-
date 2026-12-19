@@ -30,23 +30,26 @@ Extract the ZIP, read **INSTALL.txt** and copy the matching BIN with its origina
 
 ### Cable tracing and probe controls
 
-| Task | FNIRSI | AAP |
+| Tool | FNIRSI | AAP |
 |---|---|---|
-| Trace a run | Normal and anti-interference modes | Set TX to **Smart Scan** and RX to **Digital**. One code, checked over three repeats. Optional auto search alternates between Digital and Analog. |
-| Pick one cable in a bundle | Sensitivity knob | **Locate** traces the route. **Isolate** tracks the peak to pick one cable. Ten signal levels control beep rate and SCAN flash duration. |
-| Select a tracing tone | Standard analog tone | TX **Analog** offers 400, 817, 825, 1000, 2000 and 3000 Hz. On RX, use **Analog** for 817 or 825 Hz and **WideScan** for the other four. |
-| Listen to the line | Audible signal indication | **Direct** plays live ADC audio with soft peak limiting. Six volume levels. Five alert tones, set separately for Digital and Analog. |
-| Set up the probe | SCAN, NCV and light buttons | **Eight-item audio menu**. Saved settings, auto power-off, quiet startup. Four NCV profiles, three flashlight modes, battery check on `[Power]`. |
+| **Scan** | Normal and anti-interference modes | Digital and Analog. Optional RX auto search alternates between the two. |
+| **Smart Scan** | — | Smart Scan on TX → Digital on RX. One code, checked over three repeats. |
+| **Locate · Isolate** | — | Locate traces the route. Isolate tracks the peak to pick one cable. Ten signal levels control beep rate and SCAN flash duration. |
+| **WideScan** | — | TX Analog offers six frequencies. On RX, use WideScan for 400, 1000, 2000 and 3000 Hz, Analog for 817 and 825 Hz. |
+| **Direct** | — | Live ADC audio with soft peak limiting. Six volume levels. |
+| **RX audio menu** | — | Eight items, saved settings, auto power-off and quiet startup. |
+
+**RX controls** — five tones set separately for Digital and Analog, four NCV profiles and three flashlight modes. Tap `[Power]` to check the battery.
 
 ### Wire map, termination and length
 
 | Tool | FNIRSI | AAP |
 |---|---|---|
 | **Cable Test** | Continuity check | Colour-coded T568A/B map. Local and remote pin numbers, shield, median of 11 ADC samples per conductor. |
-| **Repeat RX · Wiggle RX** | Current wire map | Repeat checks straight-through wiring continuously. Wiggle also checks against the first map. Per-pin counters retain intermittent faults. |
+| **Repeat RX · Wiggle RX** | — | Repeat checks straight-through wiring continuously. Wiggle also checks against the first map. Per-pin counters retain intermittent faults. |
 | **Length** | Pair lengths in metres, yards and inches | Metres by default, centimetres or inches. Median and range per pair over the last five tests. |
-| **Cable Diag** | Single length test | Four readings per set, automatic repeat, min and max. **Pair spread** highlights deviations from the pair median exceeding both 2 m and 10%. |
-| **TDR calibration** | Factory length conversion | Set **NVP** from a known cable length. Use **ZERO** to subtract 0–2 m of adapter lead. |
+| **Cable Diag** | — | Four readings per set, automatic repeat, min and max. **Pair spread** highlights deviations from the pair median exceeding both 2 m and 10%. |
+| **TDR calibration** | — | Set **NVP** from a known cable length. Use **ZERO** to subtract 0–2 m of adapter lead. |
 
 ### Switch ports, gigabit links and PoE
 
@@ -54,11 +57,11 @@ Extract the ZIP, read **INSTALL.txt** and copy the matching BIN with its origina
 |---|---|---|
 | **Flash** | Blink the switch port LED | Five patterns — Normal, Double, Triple, Slow and Custom. Adjustable 1–9 s pause in Custom. The green dot tracks the local link. |
 | **Speed** | Speed, duplex, auto-negotiation | Negotiated rate alongside modes advertised by the switch. MDI/MDIX, downshift and IDLE errors. |
-| **Link Monitor** | Negotiation result | Six pages. PHY polling every 500 ms. Last 16 events — UP, DOWN and speed changes. Downtime, recovery time and 100/1000 Mbps alert thresholds. |
-| **YT8521SC PHY** | Active link parameters | Advertised modes and EEE capabilities at both ends, Pause, Master/Slave, receiver status, RX ER increments and MII registers 11/0A. |
-| **Link Quality** | Gigabit link status | At 1 Gbps, a five-minute IDLE error chart in 5 s intervals. Rolling 60 s count, peak per poll, longest clean interval. Separate link drop counter. |
+| **Link Monitor** | — | Six pages. PHY polling every 500 ms. Last 16 events — UP, DOWN and speed changes. Downtime, recovery time and 100/1000 Mbps alert thresholds. |
+| **YT8521SC PHY diagnostics** | — | Advertised modes and EEE capabilities at both ends, Pause, Master/Slave, receiver status, RX ER increments and MII registers 11/0A. |
+| **Link Quality** | — | At 1 Gbps, a five-minute IDLE error chart in 5 s intervals. Rolling 60 s count, peak per poll, longest clean interval. Separate link drop counter. |
 | **PoE** | Voltage, pairs, standard and class | Polarity by pin. First and current class, confirmation after eight identical samples, class change history. |
-| **PoE Scope** | Live voltage | Startup trace, zoom, A/B cursors for Δt and ΔV. Min, mean and max. Last six dips of 3 V or more with recovery times. |
+| **PoE Scope** | — | Startup trace, zoom, A/B cursors for Δt and ΔV. Min, mean and max. Last six dips of 3 V or more with recovery times. |
 
 ### TX menu and power
 
