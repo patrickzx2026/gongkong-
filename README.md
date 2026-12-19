@@ -15,12 +15,30 @@
 
 Extract the ZIP, read **INSTALL.txt** and copy the matching BIN with its original name. If your probe already runs RX 003, update TX only.
 
-## Three emulator examples
+## Screens side by side
 
-| Wiggle RX | PoE Scope · Dips | Link Quality |
+Emulator captures at 240 × 320. Each pair shows stock TX 2.0.9 on the left and AAP TX 012 on the right.
+
+| FNIRSI 2.0.9 | AAP TX 012 | FNIRSI 2.0.9 | AAP TX 012 |
+|:---:|:---:|:---:|:---:|
+| **Cable Test**<br>![FNIRSI 2.0.9 · Cable Test](docs/screens/fnirsi_wire.png) | **Cable Test**<br>![AAP TX 012 · Cable Test](docs/screens/en_rx.png) | **Main menu**<br>![FNIRSI 2.0.9 · Main menu](docs/screens/fnirsi_menu.png) | **Main menu**<br>![AAP TX 012 · Main menu](docs/screens/tile01.png) |
+| **Scan**<br>![FNIRSI 2.0.9 · Scan](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 012 · Smart Scan](docs/screens/smart_auto.png) | **Flash**<br>![FNIRSI 2.0.9 · Flash](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 012 · Flash · Custom](docs/screens/pulse.png) |
+| **Length**<br>![FNIRSI 2.0.9 · Length](docs/screens/fnirsi_length.png) | **Length**<br>![AAP TX 012 · Length](docs/screens/aap_length.png) | **Speed**<br>![FNIRSI 2.0.9 · Speed](docs/screens/fnirsi_speed.png) | **Speed**<br>![AAP TX 012 · Speed](docs/screens/en_stock_speed.png) |
+| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 012 · PoE](docs/screens/en_stock_poe.png) | **Settings**<br>![FNIRSI 2.0.9 · Settings](docs/screens/fnirsi_settings.png) | **System**<br>![AAP TX 012 · System](docs/screens/open11.png) |
+
+**Length** · Same input on pair 1–2. The stock display reads 13 m, AAP reads 12.5 m.
+
+### Additional AAP screens
+
+| Cable Diag | Link Monitor | Link Quality |
 |:---:|:---:|:---:|
-| ![Pin 3 with one fault in three cycles](docs/screens/wiggle.png) | ![PoE dip log and recovery time](docs/screens/live_dips.png) | ![IDLE counts over 301 seconds](docs/screens/quality301.png) |
-| Pin 3 is back in contact. `ERR 1` across three cycles. | 48.34 → 41.89 V. Recovery in 15 ms. | 13 IDLE errors in 301 s. Zero link drops. |
+| ![AAP · Cable Diag](docs/screens/tdr.png) | ![AAP · Link Monitor](docs/screens/link9_1.png) | ![AAP · Link Quality](docs/screens/quality301.png) |
+| Pair 4–5 is 11.50 m below the median. | 1000 → 100 Mbps, link down, recovery in 1 s. | 13 IDLE errors in 301 s. Zero link drops. |
+
+| PoE Scope | PoE Scope · Dips | System Info · Battery |
+|:---:|:---:|:---:|
+| ![AAP · PoE Scope](docs/screens/live_scope.png) | ![AAP · PoE Scope · Dips](docs/screens/live_dips.png) | ![AAP · System Info · Battery](docs/screens/battery9.png) |
+| A/B cursors, 280 ms apart. | 48.34 → 41.89 V. Recovery in 15 ms. | 64 samples. Voltage span of 240 mV. |
 
 [Measurement details](docs/ENGINEERING.md) · [Pocket card](docs/pdf/en/02_Case_90x160mm.pdf) · [TX label](docs/pdf/en/03_TX_47x118mm.pdf) · [RX label](docs/pdf/en/04_RX_120x20mm.pdf)
 
