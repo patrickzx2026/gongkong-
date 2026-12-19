@@ -12,4 +12,4 @@
 
 Авторство и лицензия проекта не распространяются на ПО производителя, модификации других авторов, сторонние библиотеки, шрифты или товарные знаки. При распространении производных работ сохраняйте применимые уведомления и отмечайте изменённые файлы согласно [разделу 4](https://www.apache.org/licenses/LICENSE-2.0). Для участия см. [правила](../CONTRIBUTING.ru.md).
 
-No vendor images, R3 binaries or flashable outputs belong in the repository. Obtain inputs separately. Review the applicable terms before redistributing any third-party material. The project is unaffiliated with FNIRSI.
+The Git tree excludes factory images, R3 binaries and USB outputs. The release assets contain modified TX and RX images in separate ZIPs. TX is based on FNIRSI TX 2.0.9. RX uses FNIRSI RX 3.0.1 and selected R3 changes by shtaba09. Obtain build inputs separately. Review the applicable terms before redistributing any third-party material. The project is unaffiliated with FNIRSI.
