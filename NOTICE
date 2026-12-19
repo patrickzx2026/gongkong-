@@ -1,0 +1,13 @@
+LPM-10A AAP
+Copyright 2026 A.A. Penkovskiy
+Project contact: https://t.me/tlk888
+
+Apache-2.0 covers original AAP code and original documentation contributions.
+Separately marked material retains its existing terms. The 5x7 pixel outlines
+in src/tx/font010.h are marked CC0-1.0.
+
+Independent project. FNIRSI and the model name identify compatible equipment.
+No endorsement is implied. Factory firmware, the receiver R3 modification by
+shtaba09, PN Custom, third-party tools and fonts are not relicensed here.
+Screenshots illustrate the device interface, which includes vendor elements.
+See docs/PROVENANCE.md for source requirements and acknowledgements.

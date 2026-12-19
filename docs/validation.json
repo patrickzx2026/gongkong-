@@ -1,0 +1,576 @@
+{
+  "images": {
+    "tx": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+    "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec"
+  },
+  "target": "pair",
+  "tested": true,
+  "experimental": false,
+  "device_io": false,
+  "host": {
+    "os": "Windows",
+    "machine": "AMD64",
+    "python": "3.11.15",
+    "zig": "0.13.0"
+  },
+  "packages": {
+    "capstone": "5.0.9",
+    "unicorn": "2.1.4",
+    "keystone-engine": "0.9.2",
+    "pillow": "12.3.0"
+  },
+  "tx_groups": {
+    "tests": 47,
+    "checks_basic": 9,
+    "checks_measurements": 6,
+    "checks_menus": 8,
+    "pro0": 4,
+    "pro1": 2,
+    "pro2": 2,
+    "pro3": 2,
+    "pro4": 1,
+    "pro5": 3,
+    "xt0": 5,
+    "xt1": 5,
+    "xt2": 5,
+    "xt3": 8,
+    "xt4": 8,
+    "xt5": 10,
+    "xt6": 3,
+    "xt7": 2,
+    "xt8": 3
+  },
+  "audit": {
+    "sha256": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+    "ring": 8192,
+    "wrap_checked": true,
+    "adc_block": [
+      [
+        0,
+        2300,
+        12,
+        false
+      ],
+      [
+        1000,
+        1900,
+        12,
+        false
+      ],
+      [
+        1700,
+        1900,
+        12,
+        false
+      ],
+      [
+        2000,
+        1900,
+        12,
+        false
+      ],
+      [
+        3000,
+        1900,
+        12,
+        true
+      ]
+    ],
+    "random_adc": 125,
+    "ram_bytes": 1440,
+    "rle_pixels": 36960
+  },
+  "sound": {
+    "sha256": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+    "events": [
+      [
+        "System muted",
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        "Settings row muted",
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        "Settings muted",
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        "stock Light",
+        11,
+        0,
+        0,
+        1
+      ],
+      [
+        "stock Volume",
+        11,
+        0,
+        0,
+        1
+      ],
+      [
+        "Volume on",
+        11,
+        0,
+        1,
+        1
+      ],
+      [
+        "return from Settings",
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        "System down",
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        "AAP Settings",
+        2,
+        6,
+        1,
+        1
+      ],
+      [
+        "AAP row",
+        2,
+        6,
+        1,
+        1
+      ],
+      [
+        "back to System",
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        "back to Home",
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        "home right",
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        "home left",
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        "hold M home",
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        "repeat home",
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        "System muted again",
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        "System cursor muted",
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        "exit muted",
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        "home muted",
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        "hold M muted",
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        "enter Scan",
+        5,
+        0,
+        1,
+        1
+      ],
+      [
+        "Scan mode",
+        5,
+        0,
+        1,
+        1
+      ],
+      [
+        "Scan info hold",
+        5,
+        0,
+        1,
+        0
+      ],
+      [
+        "Scan info close",
+        5,
+        0,
+        1,
+        0
+      ]
+    ],
+    "scope": "Buzzer routine calls, no physical audio"
+  },
+  "rx": {
+    "results": {
+      "sha256": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
+      "payload": 32388,
+      "bytes": 36864,
+      "hooks": 17,
+      "scatter_to_main": true,
+      "keys": "startup, volume, pitch, releases, clamping, SCAN, direct, NCV, lamp+timeout",
+      "audio": {
+        "600": "6 amplitudes",
+        "1000": "6 amplitudes",
+        "1500": "6 amplitudes",
+        "2000": "6 amplitudes",
+        "2500": "6 amplitudes"
+      },
+      "fastest_ms": [
+        [
+          [
+            0,
+            26
+          ],
+          [
+            70,
+            26
+          ],
+          [
+            140,
+            26
+          ],
+          [
+            210,
+            26
+          ],
+          [
+            280,
+            26
+          ]
+        ],
+        [
+          [
+            0,
+            48
+          ],
+          [
+            110,
+            48
+          ],
+          [
+            220,
+            48
+          ]
+        ]
+      ],
+      "detection": {
+        "levels_0": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          8,
+          9,
+          10,
+          10
+        ],
+        "levels_1": [
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          7,
+          8,
+          9,
+          10,
+          10
+        ],
+        "stock_pulse_ms_0": 50,
+        "stock_pulse_ms_1": 100,
+        "noise_rejected": 160,
+        "isolated_spikes_rejected": 32,
+        "noisy_frames": 32,
+        "early_phases": 8
+      },
+      "wide_lock_hz": {
+        "0": 0,
+        "100": 100,
+        "440": 439,
+        "817": 817,
+        "825": 824,
+        "850": 850,
+        "1000": 1000,
+        "2000": 2000,
+        "4000": 4000,
+        "8000": 8000,
+        "10000": 9996
+      },
+      "flash_model": {
+        "all_combinations": 30,
+        "guards": 6,
+        "manual_off": true,
+        "erase": false
+      },
+      "battery_mv_green_flashes": [
+        [
+          3460,
+          0
+        ],
+        [
+          3600,
+          1
+        ],
+        [
+          3730,
+          2
+        ],
+        [
+          3830,
+          3
+        ],
+        [
+          3950,
+          4
+        ],
+        [
+          4150,
+          5
+        ]
+      ],
+      "ncv_stock_comparison_Hz": [
+        0,
+        50,
+        60
+      ],
+      "irq_adc_model": {
+        "digital": {
+          "first_ms": 121,
+          "samples": 258
+        },
+        "817": {
+          "first_ms": 21,
+          "samples": 220
+        },
+        "825": {
+          "first_ms": 21,
+          "samples": 220
+        }
+      }
+    },
+    "extra": {
+      "sha256": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
+      "payload": 32388,
+      "bytes": 36864,
+      "hooks": 17,
+      "menu": {
+        "items": 8,
+        "timeout": 5,
+        "gain": 3,
+        "independent_pitch": true,
+        "reset": true,
+        "chirp": true
+      },
+      "journal": {
+        "legacy001": true,
+        "append": 255,
+        "modeled_rollover": true,
+        "boot_mode": "direct",
+        "lamp": 3
+      },
+      "rx_features": {
+        "automatic": true,
+        "smart_to_digital": true,
+        "peak": true,
+        "noise": true,
+        "quality": 3,
+        "lost": true,
+        "ncv": {
+          "0": [
+            50,
+            50
+          ],
+          "1": [
+            50,
+            50
+          ],
+          "2": [
+            0,
+            50
+          ],
+          "3": [
+            50,
+            50
+          ]
+        }
+      }
+    },
+    "paired": {
+      "tx": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+      "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
+      "words": [
+        "0xb6b6",
+        "0x8b74"
+      ],
+      "phaseCases": 1600,
+      "early_false": 0,
+      "rx002_auto_or_1": 32,
+      "reserved_ignored": true,
+      "analog_edge_rate_nominal_9900": [
+        820,
+        815,
+        395,
+        995,
+        1995,
+        2995
+      ]
+    },
+    "bench": {
+      "sha256": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
+      "payload": 32388,
+      "bytes": 36864,
+      "hooks": 17,
+      "migration": {
+        "old_records": 9,
+        "no_spurious_writes": true,
+        "preserve_all_other_fields": true
+      },
+      "isolate": {
+        "peak": 800,
+        "adjacent": 150,
+        "adjacent_not_held_at_ms": 340,
+        "reacquire_ms": 620,
+        "knob_reset": true
+      },
+      "noise": {
+        "inverted_16_of_48_rejected": true,
+        "weak_after_impulses": true
+      },
+      "direct": {
+        "gain_steps": 6,
+        "weak_equal": true,
+        "input_hz": 1000,
+        "old_last_period": [
+          18,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          -17,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256,
+          -256
+        ],
+        "new_last_period": [
+          18,
+          206,
+          229,
+          237,
+          240,
+          242,
+          242,
+          242,
+          240,
+          236,
+          228,
+          200,
+          -17,
+          -206,
+          -229,
+          -237,
+          -240,
+          -242,
+          -242,
+          -242,
+          -240,
+          -236,
+          -228,
+          -200
+        ]
+      },
+      "smart_irq": {
+        "tx": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+        "first_ms": [
+          241,
+          241,
+          241,
+          241
+        ]
+      }
+    }
+  }
+}
