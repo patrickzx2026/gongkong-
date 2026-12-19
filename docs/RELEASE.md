@@ -1,17 +1,29 @@
-# Release checklist / Подготовка выпуска
+# Publishing a TX and RX pair / Выпуск пары TX и RX
 
-1. **Review the diff.** Check provenance and authorship. Confirm the tested versions, tag and known limitations. / Проверьте происхождение материалов, авторство, версии и ограничения.
-2. **Verify the source.** Run `python -B tools/check.py`, `python -B tools/icons.py` and `python -B dev.py core`. Run `python -B dev.py pair --test --export` locally with approved inputs. Keep its private outputs outside version control. / Выполните открытые проверки и локальную полную сборку. Не публикуйте её образы.
-3. **Check the print set.** Render both guides and the four sticker pages plus both pocket cards. Confirm 100% dimensions. / Проверьте все восемь PDF и масштаб печати.
-4. **Package.** Run `python -B tools/package.py`. Inspect the ZIP inventory and verify SHA256SUMS. Extract the source into a clean directory and repeat the public checks. / Сверьте состав архивов и контрольные суммы. Повторите проверки в чистом каталоге.
-5. **Publish only after review.** Push the same reviewed commit and tag to both forges. Attach the source ZIP, print ZIP and SHA256SUMS. Do not attach local firmware. / После проверки отправьте один коммит и тег на обе площадки, приложите два архива и суммы.
+Use one tag for the pair, even when only one device changes. Keep the tag on the tested commit. / Фиксируйте пару одним тегом, даже если изменился только один прибор. Тег остаётся на проверенном коммите.
 
-### Suggested release title / Заголовок
+## Files / Состав выпуска
 
-LPM-10A AAP · TX 012 + RX 003 · Smart Scan, Link Quality and PoE Scope
+| File / Файл | Contents / Содержимое |
+|---|---|
+| `AAP-LPM-10A-TX-012.zip` | TX · `LPM-10A_TX_V2.0.9_260907.bin` · 393216 bytes |
+| `AAP-LPM-10A-RX-003.zip` | RX · `UPDATE.bin` · 36864 bytes |
+| `AAP-LPM-10A-Manuals.zip` | Eight English and Russian PDFs / Восемь PDF на английском и русском |
+| `LPM-10A-AAP-TX012-RX003-source.zip` | Tagged source and documentation / Исходники и документация по тегу |
+| `SHA256SUMS` | SHA-256 of the four ZIPs / Суммы четырёх архивов |
 
-### Description / Описание
+## English
 
-Independent extensions for the FNIRSI LPM-10A. Trace cables without IDs, inspect gigabit errors and review PoE startup. Includes an offline test that runs without a device and English/Russian printable guides. Experimental. See [release notes](../CHANGELOG.md).
+1. Check authorship, [provenance](PROVENANCE.md), distribution terms and device revisions. Confirm the release tag and version strings.
+2. Run `python -B tools/check.py`, `python -B tools/icons.py` and `python -B dev.py core`. With local inputs, run `python -B dev.py pair --test --export`. Compare both exported files with the [reference hashes](../CHANGELOG.md). Keep images outside Git.
+3. Build the source and print archives from the tagged checkout with `python -B tools/package.py`. Use the release file name above for the print pack. Check page dimensions and print scale.
+4. Package each verified BIN separately at the root of its ZIP with INSTALL.txt in both languages, SHA256SUMS for that BIN, NOTICE and LICENSE. Record the four archive hashes in the release SHA256SUMS.
+5. Check every download without signing in. Compare the extracted binaries with the reference hashes. Update both READMEs and verify the download links. Distinguish emulator checks from hardware reports.
 
-Независимые доработки FNIRSI LPM-10A. Поиск кабеля без ID, график ошибок гигабитной линии и наблюдение за запуском PoE. В комплекте автономные тесты и печатные инструкции на двух языках. Экспериментальная версия. См. [ограничения](../CHANGELOG.md).
+## Русский
+
+1. Сверьте авторство, [происхождение материалов](PROVENANCE.md), условия распространения и ревизии приборов. Проверьте тег и строки версий.
+2. Запустите `python -B tools/check.py`, `python -B tools/icons.py` и `python -B dev.py core`. С локальными входными файлами выполните `python -B dev.py pair --test --export`. Сверьте оба образа с [эталонными суммами](../CHANGELOG.md). Храните образы вне Git.
+3. Выполните `python -B tools/package.py` на коммите выпуска. Присвойте архиву PDF имя из таблицы. Проверьте размеры страниц и масштаб печати.
+4. Для каждого устройства положите в корень отдельного ZIP проверенный BIN, двуязычную инструкцию INSTALL.txt, SHA256SUMS для этого BIN, NOTICE и LICENSE. Запишите суммы четырёх ZIP в общий SHA256SUMS.
+5. Скачайте вложения без авторизации и сверьте распакованные BIN с эталонными суммами. Обновите оба README, проверьте ссылки и отдельно укажите результаты эмуляции и испытаний на приборе в журнале изменений.

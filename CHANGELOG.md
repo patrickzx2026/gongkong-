@@ -17,7 +17,7 @@
 
 **TX-011-01 · Fixed in TX 012.** The owner reported silent keys after leaving Settings in TX 011. The emulator reproduced the missing call and verified 25 button events on TX 012. The test tracks requests to the factory buzzer routine. It does not record physical audio.
 
-**Hardware coverage.** TX 012 and RX 003 require field verification. RX 001 ran on one v2.2 receiver. This is not a compatibility guarantee for RX 003. USB recovery has not been verified. No flashable images are distributed in this repository.
+**Hardware coverage.** The maintainer reports successful operation of TX 012 and RX 003 on the project kit. This report covers one kit. USB recovery has not been verified. [Download the TX and RX ZIPs](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003).
 
 ## Русский
 
@@ -29,4 +29,4 @@
 
 **TX-011-01 · Исправлено в TX 012.** На TX 011 владелец обнаружил пропуск звука после выхода из Settings. В эмуляторе воспроизвели пропущенный вызов и проверили 25 событий на TX 012. Тест регистрирует обращения к штатной функции звука. Реальную громкость он не измеряет.
 
-**Проверка на приборе.** TX 012 и RX 003 ожидают полевого подтверждения. Запуск RX 001 на одном экземпляре v2.2 не гарантирует совместимость RX 003. Восстановление по USB не подтверждено. В этом репозитории нет готовых к установке образов.
+**Проверка на приборе.** Автор проекта подтвердил работу TX 012 и RX 003 на своём комплекте. Отчёт относится к одному комплекту. Восстановление по USB не подтверждено. [Скачать архивы TX и RX](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003).

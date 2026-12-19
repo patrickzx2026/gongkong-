@@ -1,43 +1,49 @@
 # LPM-10A AAP
 
-[![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml) · [Предварительный выпуск TX 012 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003) · [Скачать все восемь PDF](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/LPM-10A-AAP-TX012-RX003-print.zip)
+[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_012_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
-**Поиск кабеля, диагностика гигабитной линии и запись запуска PoE для FNIRSI LPM-10A.** Независимый проект [A.A. Penkovskiy](https://t.me/tlk888).
+**Прошивка для FNIRSI LPM-10A от [A.A. Penkovskiy](https://t.me/tlk888).** Находите кабель в пучке с помощью Smart Scan, слушайте линию в режиме Direct и записывайте запуск PoE.
 
-[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_012_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [Apache-2.0](LICENSE)
+## Скачать прошивку
 
-| Пропадающий контакт | Просадка PoE | Ошибки гигабитной линии |
+| Устройство | Готовый ZIP | Файл для копирования по USB |
+|---|---|---|
+| TX · Передатчик | [**Скачать TX 012**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-TX-012.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
+| RX · Щуп | [**Скачать RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
+
+[**Скачать все восемь PDF**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/SHA256SUMS) · [Выпуск TX 012 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003)
+
+Распакуйте ZIP для своего устройства на компьютере. Следуйте инструкции **INSTALL.txt** и скопируйте только указанный для этого устройства BIN с исходным именем. Если на щупе уже стоит RX 003, обновите только передатчик.
+
+## В работе
+
+| Cable Test · Wiggle | PoE Scope | Link Quality |
 |:---:|:---:|:---:|
-| ![Контакт 3 восстановился](docs/screens/wiggle.png) | ![Провал напряжения](docs/screens/live_scope.png) | ![График ошибок IDLE](docs/screens/quality301.png) |
-| Жила снова на месте, но счётчик сохранил ошибку. | Два курсора и журнал показывают глубину и длительность. | Всплески IDLE и обрывы видны отдельно. |
+| ![История контактов](docs/screens/wiggle.png) | ![График напряжения](docs/screens/live_scope.png) | ![График IDLE за пять минут](docs/screens/quality301.png) |
+| Следите за каждой жилой при изгибе кабеля. | Измеряйте напряжение и длительность двумя курсорами. | Смотрите счётчики IDLE и события линии за пять минут. |
 
-На экранах примеры из эмулятора. В [инженерном разборе](docs/ENGINEERING.ru.md) показаны алгоритмы и ограничения измерений.
+[Разбор примеров из эмулятора](docs/ENGINEERING.ru.md) · [Вкладыш](docs/pdf/ru/02_Case_90x160mm.pdf) · [Наклейка TX](docs/pdf/ru/03_TX_47x118mm.pdf) · [Наклейка RX](docs/pdf/ru/04_RX_120x20mm.pdf)
 
-## С чего начать
+## Возможности
 
-- **Монтажнику** пригодятся [двусторонний вкладыш](docs/pdf/ru/02_Case_90x160mm.pdf), [наклейка TX](docs/pdf/ru/03_TX_47x118mm.pdf) и [наклейка RX](docs/pdf/ru/04_RX_120x20mm.pdf). Доступны [все восемь PDF](docs/PRINT.md).
-- **Разработчику** для первого теста хватит Python 3.11 и виртуального окружения. Заводские файлы и прибор для этой команды не требуются.
+| Устройство | Основа | Функции |
+|---|---|---|
+| TX 012 | 2.0.9 | 12 плиток, указатели портов, звук кнопок, циклическая проверка жил, разброс длин пар, пять ритмов Flash, шесть страниц мониторинга, PoE Scope и сохранение настроек |
+| RX 003 | 3.0.1 с доработками R3 | Smart Scan с единым кодом, Locate и Isolate, WideScan, живой звук Direct, десять уровней сигнала и восемь пунктов меню |
+
+## Запуск эмулятора
+
+Используйте Python 3.11 в виртуальном окружении. После установки зависимостей тесты работают автономно.
 
 ```sh
 python -m pip install -r requirements.txt
 python -B dev.py core
 ```
 
-Тест собирает расширения Cortex-M4, проверяет 1 600 сдвигов сигнала и шесть уровней громкости Direct. USB-файл при этом не создаётся. [Полная локальная сборка](docs/DEVELOPMENT.ru.md) использует отдельные архивы прошивок с проверкой хешей.
+Тест собирает расширения Cortex-M4, проверяет 1 600 сдвигов сигнала и шесть уровней громкости Direct. [Протокол испытаний](docs/validation.json) · [Полная сборка](docs/DEVELOPMENT.ru.md) · [Документация](docs/INDEX.md)
 
-## Контрольная пара
+## Участие в проекте и заказ доработок
 
-| Устройство | Основа | Возможности |
-|---|---|---|
-| TX 012 | 2.0.9 | 12 плиток, указатели портов, звук кнопок, циклическая проверка жил, разброс длин, пять ритмов Flash, шесть страниц мониторинга, PoE Scope и сохранение настроек |
-| RX 003 | 3.0.1 с материалами R3 | Smart Scan без ID, Locate и Isolate, WideScan, живой звук Direct, десять уровней сигнала и восемь пунктов меню |
+[Выберите задачу для исследования](docs/ROADMAP.md) или [расскажите об опыте работы с прибором](.github/ISSUE_TEMPLATE/report.md). Укажите ревизию, тип кабеля, модель коммутатора и последовательность действий. Если AAP пригодился на объекте, звезда на GitHub поможет другим монтажникам найти проект.
 
-[История и контрольные суммы](CHANGELOG.md) · [Протокол испытаний](docs/validation.json) · [Требования к сборке](docs/DEVELOPMENT.ru.md)
-
-## Как помочь и как заказать доработку
-
-Полезнее всего отчёты с ревизией прибора, типом кабеля, моделью коммутатора и последовательностью действий. Выберите [задачу для исследования](docs/ROADMAP.md) или [опишите наблюдение](.github/ISSUE_TEMPLATE/report.md). Если проект помог на объекте, звезда и короткий отчёт помогут другим монтажникам его найти.
-
-По вопросам **индивидуальной разработки прошивок** пишите [A.A. Penkovskiy · @tlk888](https://t.me/tlk888). Укажите модель, ревизию, желаемое поведение и способ проверки результата. Перед отправкой закрытых материалов согласуйте передачу.
-
-[Права и благодарности](docs/PROVENANCE.md) · [Безопасность](SECURITY.md) · [Документация](docs/INDEX.md)
+По вопросам **индивидуальной разработки прошивок** пишите [A.A. Penkovskiy · @tlk888](https://t.me/tlk888). Укажите модель, ревизию, желаемое поведение и способ проверки результата.
