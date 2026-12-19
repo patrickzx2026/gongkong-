@@ -1,5 +1,7 @@
 # LPM-10A AAP
 
+[![Emulator checks](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml) · [TX 012 + RX 003 preview](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003) · [Download all eight PDFs](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/LPM-10A-AAP-TX012-RX003-print.zip)
+
 **Cable tracing, gigabit link diagnostics and PoE capture for the FNIRSI LPM-10A.** An independent firmware project by [A.A. Penkovskiy](https://t.me/tlk888).
 
 [Русский](README.ru.md) · [Field guide](docs/pdf/en/01_LPM-10A_AAP_012_003_EN.pdf) · [Build and test](docs/DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [Apache-2.0](LICENSE)

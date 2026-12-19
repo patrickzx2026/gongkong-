@@ -1,5 +1,7 @@
 # LPM-10A AAP
 
+[![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml) · [Предварительный выпуск TX 012 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003) · [Скачать все восемь PDF](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/LPM-10A-AAP-TX012-RX003-print.zip)
+
 **Поиск кабеля, диагностика гигабитной линии и запись запуска PoE для FNIRSI LPM-10A.** Независимый проект [A.A. Penkovskiy](https://t.me/tlk888).
 
 [English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_012_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [Apache-2.0](LICENSE)
