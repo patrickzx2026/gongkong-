@@ -20,7 +20,7 @@ def files():
             assert not p.is_symlink() and p.resolve().is_relative_to(ROOT),p
             if p.is_dir() or "__pycache__" in p.parts:continue
             assert p.suffix in extensions and not p.name.startswith("."),p
-            if p.suffix==".png":assert p.parent==ROOT/"docs/screens"
+            if p.suffix==".png":assert p.parent==ROOT/"docs/screens" or p==ROOT/"docs/artwork/LPM-10A-kit.png"
             if p.suffix==".pdf":assert p.parent in (ROOT/"docs/pdf/en",ROOT/"docs/pdf/ru")
             yield p
 
@@ -43,10 +43,15 @@ def check():
     for lang in ['en','ru']:
         pdfs=sorted((ROOT/'docs/pdf'/lang).glob("*.pdf"))
         assert len(pdfs)==4
-        for i,(p,(w,h,n)) in enumerate(zip(pdfs,[(210,297,12 if lang=='en' else 20),(90,160,2),(47,118,1),(120,20,1)])):
+        for i,(p,(w,h,n)) in enumerate(zip(pdfs,[(210,297,20),(90,160,2),(47,118,1),(120,20,1)])):
             doc=PdfReader(p)
             assert len(doc.pages)==n and not doc.is_encrypted
-            if i==0:assert len(doc.outline)==n
+            if i==0:
+                assert len(doc.outline)==n
+                assert 'SMART SCAN / '+lang.upper() in ' '.join(doc.pages[0].extract_text().split())
+                for index,targets in [(1,[3,4,6,8,10,12,16,18,20]),(19,[5,5,6,7,9,11,15,17,18,19])]:
+                    assert [doc.get_page_number(a.get_object()['/Dest'][0].get_object())+1
+                            for a in doc.pages[index].get('/Annots',[])]==targets
             for page in doc.pages:
                 assert page.rotation==0 and len(page.extract_text())>80
                 for box in (page.mediabox,page.cropbox):
