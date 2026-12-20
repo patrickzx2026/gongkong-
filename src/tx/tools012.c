@@ -9,6 +9,8 @@ typedef unsigned short H;
 #define ticks W(0x20000184)
 #define page4 V(0x20002a44)
 #define net V(0x20000298)
+#define testing V(0x20000011)
+#define done V(0x20000012)
 #define count V(0x20002a54)
 #define wave ((volatile B*)0x20002a84)
 #define samples V(0x20002a80)
@@ -42,9 +44,14 @@ _Static_assert(sizeof(State)<=204,"RAM");
 void image(U x,U y,U w,U h,const H *p){
  if((U)p!=0x803c2f5&&(U)p!=0x804535d){ F(0xde4c)(x,y,w,h,p); return; }
  H save=H16(0x20000190);
+ const B *pal=(const B*)p,*stream=pal+192;
  U left=0,c=0;
  for(U i=0;i<h;i++)for(U j=0;j<w;j++){
-  if(!left){left=*p++; c=*p++;}
+  if(!left){
+   U v=*stream++,offset=2*(v&127);
+   left=v&128?*stream++:1;
+   c=pal[offset]+256*pal[offset+1];
+  }
   left--;
   if(c!=0x31a7){H16(0x20000190)=c; F(0xdeb0)(x+j,y+i);}
  }
@@ -54,7 +61,7 @@ void image(U x,U y,U w,U h,const H *p){
 __attribute__((naked)) void gui_entry(void){
  __asm volatile("push {r4,lr}\n ldrb r0,[sp,#16]\n ldr r1,[sp,#20]\n bl handle\n strb r0,[sp,#16]\n pop {r4,lr}\n ldr r3,=0x8068ecd\n bx r3\n .ltorg");
 }
-enum { MENU=1,INFO,LINK,DIAG,SCOPE,SET,WIRES };
+enum { MENU=1,INFO,LINK,DIAG,SCOPE,SET,WIRES,GAME };
 void new_cable(U m){
  S.lock=0;S.epoch=(S.epoch+1)&63;X.running=X.kind=X.autoDiag=0;
  F(0x69b4)(m);
@@ -80,10 +87,11 @@ void keys(B *k){
  }
  if(mode==5 && b==4 && ev==6){post(0xc4);acknowledge(ev);return;}
  if(mode==2&&!S.screen&&b>=1&&b<=5){
+  if(ev==6&&b==4){post(0xcb);acknowledge(ev);return;}
   if(ev==3){post(0xe0+b);acknowledge(ev);}
   return;
  }
- if(S.screen==LINK&&X.lp==5&&b==4&&ev==6){post(0xdf);acknowledge(ev);return;}
+ if(S.screen==LINK&&b==4&&ev==6){post(0xdf);acknowledge(ev);return;}
  if(mode==10&&!S.screen&&ev==6&&b==4){post(0x7a);acknowledge(ev);return;}
  if(mode==4&&ev==3){
   if(!b)X.running=0;
@@ -126,14 +134,20 @@ static void txt(int x,int y,const char *s,U c,U bg){
  }
  for(;*s && x<=232;s++,x+=8){
   U k=(B)*s;
-  if(k==208||k==209)k=((k&1)*64+((B)*++s&63))-16+128;
-  if(k>=97&&k<=122)k-=32;
-  if(k>=160||k<32)k='?';
+  if((k==208||k==209)&&((B)s[1]&192)==128){
+   U code=(k-208)*64+((B)*++s&63);
+   k=code==1?192:code==81?193:code>=16&&code<80?code+112:'?';
+  }else if(k<32||k>126)k='?';
+  // Same columns as the native ASCII renderer. Cyrillic is stored by row.
   for(U i=0;i<16;i++){
    F(0xe448)(x,y+i);F(0xea5c)();
-   U row=i==0||i==15?0:font[k-32][(i-1)/2];
-   row|=((row&32)<<1)|((row&2)>>1);
-   for(U j=0;j<8;j++)LCD=(row&(64>>j))?c:bg;
+   if(k>=128){
+    U row=font[k-128][i];
+    for(U j=0;j<8;j++)LCD=(row&(128>>j))?c:bg;
+   }else{
+    const B *col=(const B*)0x080661b0+(k-32)*16+(i>>3);
+    for(U j=0;j<8;j++)LCD=(col[2*j]&(128>>(i&7)))?c:bg;
+   }
   }
  }
 }
@@ -144,7 +158,7 @@ static void head(const char *s){
  U old=W(0x20000190);
  F(0x5b94)();
  W(0x20000190)=old;
- txt(13,21,s,FG,0);
+ txt(S.screen==MENU?48:13,16,s,FG,0);
 }
 static void sheet(const char *s){
  head(s);panel(7,54,220,255,BG,BORDER);
@@ -190,7 +204,7 @@ static void val(int x,int y,U v,U places,U c){
 #define num(x,y,v,c) val(x,y,v,0,c)
 static void row(int i,const char *s,U v){
  int y=61+24*i;
- t(14,y,s,GRAY);num(139,y,v,FG);
+ t(14,y,s,GRAY);num(S.screen==LINK&&!X.lp?145:139,y,v,FG);
 }
 static U phyid(void){
  U a=mdio(2);
@@ -206,24 +220,24 @@ void initial(U state){for(int i=0;i<3&&!read_id();i++){} F(0x145a8)(state);}
 #include "ui010.h"
 static void info(void){
  if(X.infoPage){battery_graph();return;}
- sheet(L("System","СИСТЕМА"));
- t(14,61,"LPM-10A TX / 2.0.9-AAP-014",BLUE);
+ sheet(L("System Info","Сведения"));
+ t(14,61,"LPM-10A TX / 2.0.9-AAP-015",BLUE);
  t(14,85,"V2.1.0 / N32G45X / M4",FG);
  t(14,109,"PHY ID",GRAY);
  char hex[9];hex[8]=0;
  U id=S.id;
  for(int i=7;i>=0;i--){hex[i]="0123456789ABCDEF"[id&15];id>>=4;}
  t(139,109,S.id && S.id!=~0u?hex:"--------",FG);
- row(3,L("UPTIME S","РАБОТА С"),ticks/1000);
- t(14,157,L("HEAP B","КУЧА Б"),GRAY);num(91,157,W(0x200001e4),FG);
+ row(3,L("UPTIME S","Работа с"),ticks/1000);
+ t(14,157,L("HEAP B","Куча Б"),GRAY);num(91,157,W(0x200001e4),FG);
  t(139,157,"/",GRAY);num(155,157,W(0x200001e8),FG);
  U pct=F(0x7a70)(),mv=X.cached,ch=F(0x7bc8)();X.fresh=0;
- row(5,L("BATTERY MV","АККУМУЛЯТОР МВ"),mv);
- row(6,L("MIN MV","МИН МВ"),S.batSeen?S.minMV:mv);
- row(7,L("OFF CANCELS","ОТМЕН ВЫКЛ"),S.cancelled);
- t(14,253,ch&1?L("CHARGING","ИДЕТ ЗАРЯДКА"):ch&16?L("CHARGE FLAG 10","СИГНАЛ ЗАРЯДА 10"):L("ON BATTERY","ОТ БАТАРЕИ"),GREEN);
+ row(5,L("BATTERY MV","Аккумулятор мВ"),mv);
+ row(6,L("MIN MV","Мин мВ"),S.batSeen?S.minMV:mv);
+ row(7,L("OFF CANCELS","Отмен выкл"),S.cancelled);
+ t(14,253,ch&1?L("CHARGING","Идёт зарядка"):ch&16?L("CHARGE FLAG 10","Сигнал заряда 10"):L("ON BATTERY","От батареи"),GREEN);
  num(161,253,pct,FG);t(191,253,"%",GRAY);
- foot(L("[<>] Battery  [M] Update","[<>] АКБ  [M] ОБНОВИТЬ"));
+ foot(L("[<>] Battery  [M] Update","[<>] АКБ  [M] Обновить"));
 }
 static void defaults(void){
  if(!S.nvp){S.nvp=69;S.known=100;}
@@ -266,13 +280,13 @@ static void settings(int key){
   S.err=2;
   if(n>=50&&n<=99){S.nvp=n;S.err=1;}
  }
- sheet(L("Settings","НАСТРОЙКИ"));txt(140,20,L("SAVE","ЗАП."),GRAY,0);
- static const char *const labels[][2]={{"LANGUAGE","ЯЗЫК"},{"WIRES","ЖИЛЫ"},{"NVP %","NVP %"},{"ZERO M","НОЛЬ М"},{"REF M","ЭТАЛОН М"},{"[M] APPLY REF","[M] ПО ЭТАЛОНУ"},{"SCAN ANALOG","ПОИСК АНАЛОГ"}};
+ sheet(L("AAP Settings","Опции AAP"));txt(140,16,L("SAVE","Зап."),GRAY,0);
+ static const char *const labels[][2]={{"Language","Язык"},{"Wires","Жилы"},{"NVP %","NVP %"},{"ZERO M","Ноль, м"},{"REF M","Эталон, м"},{"[M] APPLY REF","[M] По эталону"},{"SCAN ANALOG","Поиск аналог"}};
  for(int j=0;j<7;j++){
   int y=61+j*27;U c=j==i?YEL:FG;
   if(j==i)t(13,y,">",YEL);
   t(24,y,labels[j][S.ru],c);
-  if(j==0)t(160,y,L("ENGLISH","РУССКИЙ"),c);
+  if(j==0)t(160,y,L("English","Русский"),c);
   if(j==1)t(160,y,S.t568a?"T568A":"T568B",c);
   if(j==2)num(160,y,S.nvp,c);
   if(j==3)val(160,y,S.zero,1,c);
@@ -280,13 +294,13 @@ static void settings(int key){
   if(j==5){if(S.ref)val(160,y,S.ref,2,c);else t(160,y,"--",GRAY);}
   if(j==6)t(160,y,analogNames[S.alt%6],c);
  }
- t(15,253,S.err==2?L("CHECK REF OR RUN DIAG","ПРОВЕРЬ ЭТАЛОН И ТЕСТ"):S.err?L("NVP UPDATED","NVP ОБНОВЛЕН"):L("SAVE ON POWER OFF","ЗАПИСЬ ПРИ ВЫКЛ."),S.err==2?RED:GREEN);
- foot(L("[<>] Edit   [Power] Back","[<>] ВЫБОР [Power] НАЗАД"));
+ t(15,253,S.err==2?L("CHECK REF OR RUN DIAG","Проверь эталон и тест"):S.err?L("NVP UPDATED","NVP обновлён"):L("SAVE ON POWER OFF","Запись при выкл."),S.err==2?RED:GREEN);
+ foot(L("[<>] Edit   [Power] Back","[<>] Выбор [Power] Назад"));
 }
 // Called by the original 1 ms task only at the net scheduler interval.
-U tick_mode(void){return S.live||S.screen==LINK||(S.screen==INFO&&X.retry)?6:mode;}
+U tick_mode(void){if(S.screen==GAME&&mode==2&&!X.paused)post(0xcc);return S.live||S.screen==LINK||(S.screen==INFO&&X.retry)?6:mode;}
 void idle_task(void){
- if(mode==5||mode==6||S.screen==LINK||(mode==4&&X.running)||(mode==7&&X.autoDiag))awake();
+ if(mode==5||mode==6||S.screen==LINK||(S.screen==GAME&&!X.paused)||(mode==4&&X.running)||(mode==7&&X.autoDiag))awake();
  else F(0x6ba0)();
 }
 // GUI samples ADC. The 1 Hz interrupt only consumes the most recent reading.
@@ -390,7 +404,7 @@ static void scan_time(void){
  if(mode!=5||busy())return;
  U sec=(S.scanTime+(S.runTone?ticks-S.scanStart:0))/1000;
  char clock[12];F(0x138c)(clock,"%02d:%02d",(sec/60)%100,sec%60);
- txt(136,20,clock,tone?GREEN:GRAY,0);
+ txt(136,16,clock,tone?GREEN:GRAY,0);
 }
 void scan_options(void){
  if(mode!=5||busy())return;
@@ -403,27 +417,27 @@ void scan_options(void){
   U sel=j==(S.smart?2:cadence-1),b=sel&&tone?GOLD:BG;int y=196+29*j;
   panel(21,y,194,26,b,sel?YEL:BORDER);
   txt(29,y+5,j==2?"Smart Scan":j?"Analog":"Digital",sel?YEL:FG,b);
-  txt(145,y+5,j==2?L("Auto","АВТО"):j?analogNames[a]:"454 kHz",sel?YEL:BLUE,b);
+  txt(145,y+5,j==2?L("Auto","Авто"):j?analogNames[a]:"454 kHz",sel?YEL:BLUE,b);
  }
- txt(21,286,tone?L("RUN","АКТ"):L("STOP","СТОП"),tone?GREEN:GRAY,PANEL);
- txt(74,286,S.scopeTX?L("Hold [M] Back","ДОЛГО [M] НАЗАД"):L("Hold [M] Info","ДОЛГО [M] ИНФО"),BLUE,PANEL);
+ txt(21,286,tone?L("RUN","Акт"):L("STOP","Стоп"),tone?GREEN:GRAY,PANEL);
+ txt(74,286,S.scopeTX?L("Hold [M] Back","Долго [M] Назад"):L("Hold [M] Info","Долго [M] Инфо"),BLUE,PANEL);
  scan_time();
 }
 static void generator(void){
  if(!S.scopeTX)return;
  char str[24];
  panel(18,54,200,137,BG,BORDER);
- t(28,62,L("GENERATOR","ГЕНЕРАТОР"),YEL);
- t(28,84,L("CARRIER","НЕСУЩАЯ"),GRAY);t(140,84,"454 kHz",FG);
+ t(28,62,L("GENERATOR","Генератор"),YEL);
+ t(28,84,L("CARRIER","Несущая"),GRAY);t(140,84,"454 kHz",FG);
  if(S.smart||cadence==1){
   F(0x138c)(str,"0x%04X",S.smart?SMART_WORD:0xb6b6);
-  t(28,106,L("CODE","КОД"),GRAY);t(140,106,str,BLUE);
-  t(28,128,L("FRAME","КАДР"),GRAY);t(125,128,S.smart?"80.05 ms":"80.8 ms",FG);
-  t(28,155,S.smart?L("RX MODE   Digital","ЩУП       DIGITAL"):L("16 X 5 ms","16 X 5 мс"),GREEN);
+  t(28,106,L("CODE","Код"),GRAY);t(140,106,str,BLUE);
+  t(28,128,L("FRAME","Кадр"),GRAY);t(125,128,S.smart?"80.05 ms":"80.8 ms",FG);
+  t(28,155,S.smart?L("RX MODE   Digital","Щуп       Digital"):L("16 X 5 ms","16 X 5 мс"),GREEN);
  }else{
-  t(28,106,L("MODULATION","МОДУЛЯЦИЯ"),GRAY);t(140,106,analogNames[S.alt%6],BLUE);
-  t(28,128,L("RX MODE","РЕЖИМ RX"),GRAY);t(129,128,S.alt<2?"Analog":"WideScan",FG);
-  t(28,155,L("[<>] FREQUENCY","[<>] ЧАСТОТА"),GREEN);
+  t(28,106,L("MODULATION","Модуляция"),GRAY);t(140,106,analogNames[S.alt%6],BLUE);
+  t(28,128,L("RX MODE","Режим RX"),GRAY);t(129,128,S.alt<2?"Analog":"WideScan",FG);
+  t(28,155,L("[<>] FREQUENCY","[<>] Частота"),GREEN);
  }
 }
 void scan_frame(void){
@@ -462,12 +476,12 @@ void flash_ui(void){
  const char *label=ph==2?"LINK UP ":ph==3?"LINK OFF":"WAITING ";
  txt(85,145,label,ph==3?GRAY:col,BG);
  panel(15,191,202,99,BG,BORDER);
- t(26,199,L("CYCLES","ЦИКЛЫ"),GRAY);num(152,199,S.cycles,FG);
- t(26,222,L("LINK MS","ЛИНК МС"),GRAY);
+ t(26,199,L("CYCLES","Циклы"),GRAY);num(152,199,S.cycles,FG);
+ t(26,222,L("LINK MS","Линк, мс"),GRAY);
  if(S.gotLink)num(152,222,S.flashLink,BLUE);else t(152,222,"--",GRAY);
  t(22,246,"[<]",BLUE);t(65,246,patterns[X.pattern],YEL);t(180,246,"[>]",BLUE);
- if(X.pattern==4){t(23,266,L("[Up/Dn] PAUSE S","[В/Н] ПАУЗА С"),GRAY);val(150,266,100+X.pause*50,2,FG);}
- else t(23,266,L("[<>] Pattern","[<>] РИТМ"),GRAY);
+ if(X.pattern==4){t(23,266,L("[Up/Dn] PAUSE S","[В/Н] Пауза с"),GRAY);val(150,266,100+X.pause*50,2,FG);}
+ else t(23,266,L("[<>] Pattern","[<>] Ритм"),GRAY);
 }
 // Old secondary task still handles the physical indicator. LCD belongs to GUI.
 void flash_refresh(void){if(mode==6)post(0x7b);}
@@ -506,16 +520,18 @@ U net_tick(void){
   }else S.phase=0;
   return 0;
  }
- if(!S.live||S.live==4){
+ if(!S.live||S.live==4||(!QMODE&&X.qreset)){
+  int init=S.live==4||!S.live;
   X.events=X.head=X.scroll=X.alert=0;X.longest=X.shortest=X.firstTime=X.lastDrop=0;X.haveRx=X.rxDelta=0;S.start=S.edge=now;S.first=S.linked=S.speed=0;
   S.down=S.nego=S.drops=S.ups=S.change=S.rx=S.idle=0;
-  qreset(now);F(0x145a8)(0);read_id();S.live=1;
+  X.qreset=0;if(QMODE)qreset(now);
+  if(init){F(0x145a8)(0);read_id();}else post(0x79);S.live=1;
   return 0;
  }
- if(X.qreset)qreset(now);
+ if(QMODE&&X.qreset)qreset(now);
  if(!S.id||S.id==~0u)read_id();
  U a=mdio(17),sp=a>>14;
- if(a==65535||!S.id||S.id==~0u){quality(now,0,0);S.live=3;post(0x79);return 0;}
+ if(a==65535||!S.id||S.id==~0u){if(QMODE)quality(now,0,0);S.live=3;post(0x79);return 0;}
  S.live=2;
  int up=(a&0xc00)==0xc00&&sp<3;
  X.phy=a;
@@ -532,33 +548,99 @@ U net_tick(void){
   }
   if(raised||S.speed!=speed){
    if(S.speed&&S.speed!=speed)S.change++;
-   link_event(now,speed,raised?S.nego:0);
-   if((S.speed&&speed<S.speed)||(X.target&&speed<(X.target==1?100:1000)))X.alert=1;
+   if(!QMODE)link_event(now,speed,raised?S.nego:0);
+   if(!QMODE&&((S.speed&&speed<S.speed)||(X.target&&speed<(X.target==1?100:1000))))X.alert=1;
   }
   S.speed=speed;
   if(S.id==0x11a)read_phy(raised);
- }else if(S.linked){S.drops++;S.edge=now;S.linked=0;link_event(now,0,0);X.alert=1;}
- quality(now,up&&S.id==0x11a&&S.speed==1000&&X.gig!=65535,X.gig&255);
+ }else if(S.linked){S.drops++;S.edge=now;S.linked=0;if(!QMODE){link_event(now,0,0);X.alert=1;}}
+ if(QMODE){quality(now,up&&S.id==0x11a&&S.speed==1000&&X.gig!=65535,X.gig&255);}
  post(0x79);return 0;
 }
+// 0x13140 calls get_mode(0) once per millisecond. Return the real mode.
+// 32 ms cadence, 128 ms dark per 1024 ms. No delay, queue, ADC or MDIO here.
+// The old Flash polling loop can report an edge 800 ms late.
+// Phase changes and PoE restarts now have a single LED writer.
+void defer_led(void){}
+void net_result(U color){
+ if(mode==7||mode==9)X.ledResult=color;
+}
+static U led_state(U m,U now){
+ U wait=(now&512)?0:3,run=(now&1023)<896?2:0;
+ if(m==2){
+  if(S.screen!=LINK)return 3;
+  if(S.live!=2)return 3;
+  if(!S.linked)return S.first?1:wait;
+  if(!QMODE)return below()?1:run;
+  if(!X.qprev)return 3;
+  return (X.gig&255)>=threshold()?1:run;
+ }
+ if(m==4){
+  if(X.running)return X.ledResult==1?1:X.ledResult==2?run:wait;
+  return testing?wait:done?X.ledResult:3;
+ }
+ if(m==5)return tone?run:3;
+ if(m==6)return S.phase==2?2:S.phase==3?0:3;
+ if(m==7&&S.screen==DIAG){
+  if(S.armed)return wait;
+  return X.diagLed==2&&X.autoDiag?run:X.diagLed;
+ }
+ if(m==7||m==9){
+  if((m==7?net:V(0x20000299))==1)return wait;
+  return X.ledResult;
+ }
+ if(m==8)return V(0x20000220)==2?wait:V(0x20000220)==3?255:3; // QC owns its final result
+ if(m==10){
+  if(!X.lastActive)return X.held?1:3;
+  if(S.dipping)return 1;
+  return S.screen==SCOPE?run:2;
+ }
+ return m==11?3:255;
+}
+U led_tick(void){
+ U now=ticks,m=mode;
+ if(!(now&31)&&m>=2&&m<=11&&m!=3){
+  U owner=m==2&&S.screen==LINK?12:m;
+  if(owner!=X.ledOwner){X.ledOwner=owner;X.ledHold=0;X.ledLast=255;}
+  if(!busy()){
+   U c=led_state(m,now);
+   if(m==10&&X.ledFault){X.ledFault=0;c=1;}
+   if(c==1)X.ledHold=16;
+   else if(X.ledHold){X.ledHold--;c=1;}
+   if(c!=X.ledLast){
+    X.ledLast=c;
+    if(c<=3)F(0x8244)(c);
+   }
+  }else X.ledLast=255;
+ }
+ return m;
+}
 static void monitor(int redraw){
- if(X.alert){X.alert=0;alarm();}
- if(X.lp==5){qview(redraw);return;}
- if(X.lp){link_page(redraw);return;}
- if(redraw){sheet(L("Monitor","МОНИТОР"));foot(L("[<>] Page    [M] Sound","[<>] ВИД     [M] ЗВУК"));}
- else box(12,59,211,213,BG);
- if(redraw)ports(1);
- t(14,61,S.live==3?"MDIO ?":S.linked?L("LINK MBPS","ЛИНК МБИТ/С"):L("WAIT LINK","ЖДУ ЛИНК"),S.linked?GREEN:YEL);
- if(redraw)txt(145,22,"1/6",GRAY,0);
- if(S.linked&&S.live==2){num(139,61,S.speed,below()?YEL:GREEN);t(182,61,X.phy&8192?"FD":"HD",FG);}
- row(1,L("NEGOTIATE MS","СОГЛАСОВАНИЕ МС"),S.first?S.nego:S.live?ticks-S.start:0);
- row(2,L("DROPS","ОБРЫВЫ"),S.drops);
- row(3,L("RECONNECTS","ВОЗВРАТЫ"),S.ups);
- row(4,L("DOWN MS","ПРОСТОЙ МС"),sat(S.down,S.first&&!S.linked?ticks-S.edge:0));
- row(5,L("SPEED CHANGES","СМЕНА СКОРОСТИ"),S.change);
- if(S.id==0x11a){row(6,"IDLE ERR",S.idle);row(7,"RX ER RAW",S.rx);}
- else t(12,211,"IDLE / RX ER   --",GRAY);
- row(8,L("SESSION S","СЕАНС С"),S.live?(ticks-S.start)/1000:0);
+ if(X.alert){X.alert=0;if(!(QMODE?X.qmute:X.mute))F(0x8998)(2);}
+ U page=X.lp&3;
+ if(redraw){
+  sheet(QMODE?L("Link Quality","Качество связи"):L("Link Monitor","Монитор связи"));ports(1);
+  txt(145,16,((const char*[]){"1/4","2/4","3/4","4/4"})[page],GRAY,0);
+  const char *hint=L("[<>] Page   [Power] Back","[<>] Вид   [Power] Назад");
+  if(X.lp==1||X.lp==7)hint=L("[<>] Page    [Up/Dn] Log","[<>] Вид   [В/Н] Журнал");
+  if(X.lp==4)hint=L("[<>] Page   [Up/Dn] Alert","[<>] Вид   [В/Н] Порог");
+  if(X.lp==5)hint=L("[<>] Page   [Up/Dn] Scale","[<>] Вид   [В/Н] Масштаб");
+  if(!X.lp)hint=L("[<>] Page  Hold [M] Reset","[<>] Вид  Долго [M] Сброс");
+  foot(hint);
+ }else box(12,58,212,220,BG);
+ if(S.live==4&&X.lp!=0){t(14,86,L("Starting...","Запуск..."),GRAY);return;}
+ if(QMODE&&X.lp!=6){qview();return;}
+ if(X.lp){link_page();return;}
+ t(14,61,S.live==3?"MDIO ?":S.linked?L("Link, Mbps","Линк, Мбит/с"):L("Wait link","Жду линк"),S.linked?GREEN:YEL);
+
+ if(S.linked&&S.live==2){num(145,61,S.speed,below()?YEL:GREEN);t(188,61,X.phy&8192?"FD":"HD",FG);}
+ row(1,L("Negotiation, ms","Согласов., мс"),S.first?S.nego:S.live?ticks-S.start:0);
+ row(2,L("Drops","Обрывы"),S.drops);
+ row(3,L("Reconnects","Возвраты"),S.ups);
+ row(4,L("Downtime, ms","Простой, мс"),sat(S.down,S.first&&!S.linked?ticks-S.edge:0));
+ row(5,L("Speed changes","Смены скорости"),S.change);
+ uptime(6);word(7,L("[M] Sound","[M] Звук"),onoff(!X.mute),FG);
+ row(8,L("Session, s","Сеанс, с"),S.live?(ticks-S.start)/1000:0);
 }
 
 static void insert(H *a,int n,U v){
@@ -574,10 +656,10 @@ static const char *pair(U i){return (const char *[]){"1-2","3-6","4-5","7-8"}[i]
 #include "tdr010.h"
 static void diagnostic(void){
  if(X.raw){tdr_page();return;}
- sheet(L("Cable Diag","КАБЕЛЬ"));ports(1);txt(131,21,"TDR / m",GRAY,0);box(99,36,125,1,BORDER);
+ sheet(L("Cable Diag","Кабель"));ports(1);txt(131,16,"TDR / m",GRAY,0);box(99,36,125,1,BORDER);
  t(14,62,"NVP",GRAY);num(51,62,S.nvp,FG);
- t(96,62,L("Zero","НОЛЬ"),GRAY);val(150,62,S.zero,1,FG);
- t(14,90,S.details?L("PAIR   MIN     MAX     N","ПАРА   МИН     МАКС    N"):L("PAIR   MED     SPAN    N","ПАРА   МЕД     РАЗМ    N"),BLUE);
+ t(96,62,L("Zero","Ноль"),GRAY);val(150,62,S.zero,1,FG);
+ t(14,90,S.details?L("PAIR   MIN     MAX     N","Пара   Мин     Макс    N"):L("PAIR   MED     SPAN    N","Пара   Мед     Разм    N"),BLUE);
  U valid=0;H refs[4];
  for(int j=0;j<4;j++){
   H a[4];int n=0,y=118+j*29;
@@ -598,9 +680,9 @@ static void diagnostic(void){
  if(S.runs==4)S.ref=valid>=3?median(refs,valid):0;
  box(15,236,204,4,BORDER);
  box(15,236,51*S.runs,4,GREEN);
- t(14,253,S.armed?L("MEASURING","ИЗМЕРЯЮ"):X.autoDiag?L("Loop [M] Stop","ЦИКЛ [M] СТОП"):L("[M] Run [Up] Loop","[M] ТЕСТ [ВВЕРХ] ЦИКЛ"),FG);
+ t(14,253,S.armed?L("MEASURING","Измеряю"):X.autoDiag?L("Loop [M] Stop","Цикл [M] Стоп"):L("[M] Run [Up] Loop","[M] Тест [ВВЕРХ] Цикл"),FG);
  num(190,253,S.runs,BLUE);t(198,253,"/4",BLUE);
- foot(L("[<>] View    [Down] TDR","[<>] ВИД     [ВНИЗ] TDR"));
+ foot(L("[<>] View    [Down] TDR","[<>] Вид     [ВНИЗ] TDR"));
 }
 void commit(U m,U p,U z){
  if(mode!=7)return;
@@ -613,7 +695,7 @@ void commit(U m,U p,U z){
 }
 void measure(void){
  if(mode!=7)return;
- if(S.screen!=DIAG){F(0x8c9c)();return;}
+ if(S.screen!=DIAG){X.ledResult=3;F(0x8c9c)();return;}
  if(S.armed!=1)return;
  S.armed=2;
  for(U i=0;i<4&&S.screen==DIAG&&mode==7&&!busy();i++){
@@ -626,6 +708,7 @@ void measure(void){
   }
   post(0x78);
  }
+ if(S.runs==4)diag_led();
  X.nextDiag=ticks;S.armed=0;post(0x78);
 }
 static U stripe(int j){
@@ -634,18 +717,16 @@ static U stripe(int j){
  return ((const H[]){0xfc20,0xfc20,0x3667,0x249f,0x249f,0x3667,0xb32a,0xb32a,0xad55})[k];
 }
 #define pins V(0x20000010)
-#define testing V(0x20000011)
-#define done V(0x20000012)
 #define map(i) V(0x20000222+i)
 #include "wire010.h"
 static void wires(int status){
  if(X.kind){wiggle();return;}
  U rx=pins&1;
- sheet(L("Cable Test","РАСПИНОВКА"));
+ sheet(L("Cable Test","Распиновка"));
  ports(0);
- txt(105,21,rx?"RX":L("Switch","ПОРТ"),FG,0);txt(165,21,S.t568a?"T568A":"T568B",BLUE,0);
+ txt(101,16,rx?"RX":L("Switch","Порт"),FG,0);txt(154,16,S.t568a?"T568A":"T568B",BLUE,0);
  box(99,36,125,1,BORDER);
- t(14,61,L("Pin            End   ADC","ЖИЛА           КОН   АЦП"),GRAY);
+ t(14,61,L("Pin            End   ADC","Жила           Кон   АЦП"),GRAY);
  for(int j=0;j<9;j++){
   int y=80+j*20;
   if(j==8)t(14,y,"S",FG);else num(14,y,j+1,FG);
@@ -659,11 +740,11 @@ static void wires(int status){
    num(182,y,S.adc[j],FG);
   }else t(135,y,"-     ----",GRAY);
  }
- const char *msg=status<0?L("TESTING...","ИЗМЕРЯЮ..."):status==0?L("[<>] Switch / RX","[<>] ПОРТ / RX"):
-  status==2?L("NO CONNECTION","НЕТ СОЕДИНЕНИЯ"):status==3?L("CHECK MAP","ПРОВЕРЬ ЖИЛЫ"):
-  rx?L("MAP COMPLETE","КАРТА ГОТОВА"):L("LOWEST PATH / PORT","МИН. СИГНАЛ / ПОРТ");
+ const char *msg=status<0?L("TESTING...","Измеряю..."):status==0?L("[<>] Switch / RX","[<>] Порт / RX"):
+  status==2?L("NO CONNECTION","Нет соединения"):status==3?L("CHECK MAP","Проверь жилы"):
+  rx?L("MAP COMPLETE","Карта готова"):L("LOWEST PATH / PORT","Мин. сигнал / порт");
  t(14,260,msg,status>1?YEL:BLUE);
- foot(L("[M] Test    [Up/Dn] Mode","[M] ТЕСТ    [В/Н] РЕЖИМ"));
+ foot(L("[M] Test    [Up/Dn] Mode","[M] Тест    [В/Н] Режим"));
 }
 static int read_cable(void){
  U rx=pins&1,seen=0,ok=1;
@@ -714,7 +795,7 @@ void cable(void){
  int st=read_cable();
  F(0x10128)();
  if(st&&mode==4&&!busy()){
-  done=1;if(X.kind)record_test();wires(st);F(0x8244)(st==1?2:1);
+  done=1;if(X.kind)record_test();wires(st);X.ledResult=st==1?2:1;
  }
  testing=0;
 }
@@ -741,8 +822,8 @@ static void scope(int key){
   if(S.cursor)S.cb=pos;else S.ca=pos;
  }
  int span=176>>S.zoom,base=clamp(pos-span/2,0,176-span);
- sheet(L("PoE Scope","ГРАФИК POE"));ports(1);
- txt(140,20,S.zoom==2?"X4":S.zoom?"X2":"X1",BLUE,0);
+ sheet(L("PoE Scope","График PoE"));ports(1);
+ txt(140,16,S.zoom==2?"X4":S.zoom?"X2":"X1",BLUE,0);
  if(n){
   for(int j=0;j<=4;j++){
    int y=59+j*25;num(13,y,64-j*16,GRAY);box(34,y+7,185,1,BORDER);
@@ -764,19 +845,19 @@ static void scope(int key){
   int a=S.ca,b=S.cb;
   U period=0;
   for(int j=(a<b?a:b)+1;j<=(a>b?a:b);j++){if(X.dt[j]==65535){period=~0u;break;}period+=X.dt[j];}
-  if(period==~0u){t(14,203,L("STEPS","ШАГИ"),GRAY);num(67,203,a>b?a-b:b-a,FG);}
+  if(period==~0u){t(14,203,L("STEPS","Шаги"),GRAY);num(67,203,a>b?a-b:b-a,FG);}
   else{t(14,203,"DT MS",GRAY);num(64,203,period,FG);}
   t(128,203,"DV",GRAY);int dv=wave[b]-wave[a];
   if(dv<0)t(157,203,"-",YEL);
   val(166,203,((dv<0?-dv:dv)*256+5)/10,2,FG);
- }else t(14,101,L("NO STANDARD POE CAPTURE","НЕТ ЗАПИСИ STANDARD POE"),GRAY);
- t(14,227,L("LAST DIP","ПРОСАДКА"),GRAY);
+ }else t(14,101,L("NO STANDARD POE CAPTURE","Нет записи Standard PoE"),GRAY);
+ t(14,227,L("LAST DIP","Просадка"),GRAY);
  if(S.markAt){
   num(85,227,S.markAt,YEL);val(137,227,S.lastHigh/100,1,FG);
   t(173,227,">",GRAY);val(187,227,S.lastLow/100,1,YEL);
  }else t(85,227,"--",GRAY);
- t(14,257,L("[M] A/B   [Up/Dn] Zoom","[M] A/B  [В/Н] МАСШТАБ"),BLUE);
- foot(L("[<>] Move  Hold [M] Page","[<>] СДВИГ ДОЛГО [M] СТР"));
+ t(14,257,L("[M] A/B   [Up/Dn] Zoom","[M] A/B  [В/Н] Масштаб"),BLUE);
+ foot(L("[<>] Move  Hold [M] Page","[<>] Сдвиг долго [M] Стр"));
 }
 
 static void clean(void){
@@ -789,6 +870,7 @@ static U back(void){
   X.autoDiag=0;if(S.armed==2)return 255;
   S.armed=0;S.screen=0;event(6);net=0;F(0x69b4)(2);return 255;
  }
+ if(S.screen==LINK){X.ledHold=0;F(0x82b6)();}
  S.screen=0;
  if(mode==10){
   page4=0;
@@ -799,7 +881,7 @@ static U back(void){
  return 2;
 }
 
-// Keep the stock 12px font and service text. Intercept known labels at the 16px blitter.
+// Native text uses the replaced EN 02 tables at both sizes. Localize 16px labels here.
 __attribute__((naked)) static void original_text(U x,U y,U w,U h,U size,const char *s){
  __asm volatile("push.w {r3-r10,lr}\n ldr r12,=0x80177ad\n bx r12\n .ltorg");
 }
@@ -813,6 +895,9 @@ static int match(const char *p,const char *q){
  return !*p;
 }
 void localize(U x,U y,U w,U h,U size,const char *s){
+ if(size==16&&x<=16&&y>=20&&y<=22&&mode>=4&&mode<=11)y=16;
+ if(s&&size==16&&match(s,"POE"))s="PoE";
+ if(s&&size==16&&match(s,"SETTING"))s="Settings";
  if(s&&size==16&&!S.ru){
   if(match(s,"SCAN"))s="Scan";
   else if(match(s,"FLASH"))s="Flash";
@@ -824,9 +909,9 @@ void localize(U x,U y,U w,U h,U size,const char *s){
  }
  if(s&&size==16&&y==284){
   if(w<192&&x<=32)w=192;
-  if(match(s,"M Test  UP/DN Back"))s=L("[M] Test [Up/Dn] Back","[M] ТЕСТ [В/Н] НАЗАД");
-  else if(match(s,"M Test  UP/DN Details"))s=L("[M] Test [Up/Dn] Data","[M] ТЕСТ [В/Н] ДАННЫЕ");
-  else if(match(s,"UP/DN Back"))s=L("[Up/Dn] Back","[В/Н] НАЗАД");
+  if(match(s,"M Test  UP/DN Back"))s=L("[M] Test [Up/Dn] Back","[M] Тест [В/Н] Назад");
+  else if(match(s,"M Test  UP/DN Details"))s=L("[M] Test [Up/Dn] Data","[M] Тест [В/Н] Данные");
+  else if(match(s,"UP/DN Back"))s=L("[Up/Dn] Back","[В/Н] Назад");
   if(*s=='['&&S.ru){txt(x,y,s,H16(0x20000190),H16(0x20000192));return;}
  }
  if(mode==7&&s&&size==16&&y==239&&x==17&&match(s,"Metres")){
@@ -834,7 +919,7 @@ void localize(U x,U y,U w,U h,U size,const char *s){
  }
  if(S.ru&&s&&size==16&&y<=304&&x<=232){
   if(mode==10&&x<=100){
-   static const char *const dyn[][2]={{"Min ","МИН "},{"Max ","МАКС "},{"Trace ","СЛЕД  "},{"Prev ","ПРЕД "},{"Class ","КЛАСС "},{"Changes ","СМЕНЫ   "}};
+   static const char *const dyn[][2]={{"Min ","Мин "},{"Max ","Макс "},{"Trace ","След  "},{"Prev ","Пред "},{"Class ","Класс "},{"Changes ","Смены   "}};
    for(U i=0;i<6;i++)if(prefix(s,dyn[i][0])&&s[4]&&x<80){
     const char *q=dyn[i][0];int n=0;while(q[n])n++;
     U fg=H16(0x20000190),bg=H16(0x20000192);
@@ -845,25 +930,25 @@ void localize(U x,U y,U w,U h,U size,const char *s){
    }
   }
   static const char *const dict[][2]={
-   {"Cable Test","РАСПИНОВКА"},{"SCAN","ПОИСК"},{"FLASH","ПОРТ"},{"Length","ДЛИНА"},
-   {"QC Test","КОНТРОЛЬ"},{"SPEED","ЛИНК"},{"SETTING","ОПЦИИ"},{"Settings","ОПЦИИ"},
-   {"Language","ЯЗЫК"},{"Volume","ЗВУК"},{"Auto Off","АВТООТКЛ"},{"Light","СВЕТ"},{"About","ИНФО"},
-   {"Test Start","[M] СТАРТ"},{"Test Retry","[M] ПОВТОР"},{"Then long press 'Right'","УДЕРЖАТЬ [ВПРАВО]"},{"Testing","ЗАМЕР"},{"Out of range.","ВНЕ ДИАПАЗОНА"},
-   {"Awaiting PoE","ОЖИДАНИЕ POE"},{"Standard Type","ТИП ПИТАНИЯ"},{"Span Type","ПАРЫ"},
-   {"Protocol","ПРОТОКОЛ"},{"Power Level","МОЩНОСТЬ"},{"Standard","СТАНДАРТ"},{"UnStandar","НЕСТАНД."},
-   {"Class","КЛАСС"},{"Unit","ЕД."},{"Meter","МЕТР"},{"Yard","ЯРД"},{"Inch","ДЮЙМ"},
-   {"Speed","ЛИНК"},{"Link Type","ТИП ЛИНКА"},{"LINK DETAILS","ПАРАМЕТРЫ"},{"LINK TEST","ТЕСТ ЛИНКА"},
-   {"Clock role","РОЛЬ"},{"Local RX","СВОЙ RX"},{"Remote RX","ДАЛЬНИЙ RX"},{"Pause receive","ПАУЗА RX"},{"Pause send","ПАУЗА TX"},
-   {"Full duplex","ДУПЛЕКС"},{"Half duplex","ПОЛУДУПЛЕКС"},{"Peer (Mbps)","ПОРТ МБИТ/С"},
-   {"Crossover","КРОСС"},{"Downshift","ПОНИЖЕНИЕ"},{"Idle errors","ОШИБКИ IDLE"},
-   {"On","ВКЛ"},{"Off","ВЫКЛ"},{"Unknown","НЕИЗВ."},{"Fault","СБОЙ"},{"Yes","ДА"},{"No","НЕТ"},
-   {"Master","ВЕДУЩИЙ"},{"Slave","ВЕДОМЫЙ"},{"PAIR LENGTHS","ДЛИНА ПАР"},{"Median","МЕД."},{"Range","РАЗМ."},
-   {"Metres","МЕТРЫ"},{"Pair","ПАРА"},{"Tests","ТЕСТЫ"},{"samples","ОТСЧ."},{"STARTUP VOLTAGE","ПУСК POE"},
-   {"M Test  UP/DN Back","М ТЕСТ   ВВЕРХ НАЗАД"},{"M Test  UP/DN Details","М ТЕСТ   ВВЕРХ ДАЛЕЕ"},
-   {"UP/DN Back","ВВЕРХ НАЗАД"},{"Connect timeout","НЕТ ЛИНКА"},{"Normal","НОРМА"},{"Noiseless","ТИХИЙ"},
-   {"Please note LED","СМОТРИ НА ПОРТ"},{"It will start blinking","МИГАНИЕ ПОСЛЕ"},{"when connection successful","СОГЛАСОВАНИЯ ЛИНКА"},
-   {"Factory Reset","СБРОС НАСТР."},{"Shutting down soon","ВЫКЛЮЧЕНИЕ"},
-   {"Right","ВПРАВО"},{"Please remove cable","ОТСОЕДИНИ КАБЕЛЬ"},{"Test exception!!","ОШИБКА ТЕСТА"},{"To Initialize","ДЛЯ НАСТРОЙКИ"}
+   {"Cable Test","Распиновка"},{"SCAN","Поиск"},{"FLASH","Порт"},{"Length","Длина"},
+   {"QC Test","Контроль"},{"SPEED","Линк"},{"SETTING","Опции"},{"Settings","Опции"},
+   {"Language","Язык"},{"Volume","Звук"},{"Auto Off","Автооткл"},{"Light","Яркость"},{"About","Инфо"},
+   {"Test Start","[M] Старт"},{"Test Retry","[M] Повтор"},{"Then long press 'Right'","Удержать [ВПРАВО]"},{"Testing","Замер"},{"Out of range.","Вне диапазона"},
+   {"Awaiting PoE","Ожидание PoE"},{"Standard Type","Тип питания"},{"Span Type","Пары"},{"Span","Пары"},
+   {"Protocol","Протокол"},{"Power Level","Мощность"},{"Standard","Стандарт"},{"UnStandar","Нестанд."},
+   {"Class","Класс"},{"Unit","Ед."},{"Meter","Метр"},{"Yard","Ярд"},{"Inch","Дюйм"},
+   {"Speed","Линк"},{"Link Type","Тип линка"},{"LINK DETAILS","Параметры"},{"LINK TEST","Тест линка"},
+   {"Clock role","Роль"},{"Local RX","Свой RX"},{"Remote RX","Дальний RX"},{"Pause receive","Пауза RX"},{"Pause send","Пауза TX"},
+   {"Full duplex","Дуплекс"},{"Half duplex","Полудуплекс"},{"Peer (Mbps)","Порт Мбит/с"},
+   {"Crossover","Кросс"},{"Downshift","Понижение"},{"Idle errors","Ошибки IDLE"},
+   {"On","Вкл"},{"Off","Выкл"},{"Unknown","Неизв."},{"Fault","Сбой"},{"Yes","Да"},{"No","Нет"},
+   {"Master","Ведущий"},{"Slave","Ведомый"},{"PAIR LENGTHS","Длина пар"},{"Median","Мед."},{"Range","Разм."},
+   {"Metres","Метры"},{"Pair","Пара"},{"Tests","Тесты"},{"samples","Отсч."},{"STARTUP VOLTAGE","Пуск PoE"},
+   {"M Test  UP/DN Back","м тест   ВВЕРХ назад"},{"M Test  UP/DN Details","м тест   ВВЕРХ далее"},
+   {"UP/DN Back","ВВЕРХ назад"},{"Connect timeout","Нет линка"},{"Normal","Норма"},{"Noiseless","Тихий"},
+   {"Please note LED","Смотри на порт"},{"It will start blinking","Мигание после"},{"when connection successful","согласования линка"},
+   {"Factory Reset","Сброс настр."},{"Shutting down soon","Выключение"},
+   {"Right","ВПРАВО"},{"Please remove cable","Отсоедини кабель"},{"Test exception!!","Ошибка теста"},{"To Initialize","Для настройки"}
   };
   const char *p=s;while(*p==' ')p++;
   for(U i=0;i<sizeof(dict)/sizeof(dict[0]);i++)if(match(p,dict[i][0])){
@@ -880,21 +965,56 @@ void localize(U x,U y,U w,U h,U size,const char *s){
  }
  original_text(x,y,w,h,size,s);
 }
-// 0x71ac allocates a 204 byte staging buffer, last read at 0x7238.
-// Same stock flash operations. Adapt only the final padding word.
+// Verify the entire staged record before freeing it. 0x724a still locks flash.
 __attribute__((naked)) void saved(void){
- __asm volatile("push {r4,lr}\n ldr r3,=0x8015951\n blx r3\n mov r0,r5\n ldr r3,=0x801cb29\n blx r3\n pop {r4,pc}\n .ltorg");
+ __asm volatile("push {r4,lr}\n mov r0,r5\n movs r2,#204\n ldr r3,=0x800a699\n blx r3\n mov r4,r0\n mov r0,r5\n ldr r3,=0x801cb29\n blx r3\n mov r0,r4\n pop {r4,pc}\n .ltorg");
+}
+__attribute__((naked)) void factory_language(void){
+ __asm volatile("movs r0,#1\n strb.w r0,[r1,#0xa5]\n movs r0,#2\n bx lr");
+}
+void option(U ev){
+ if(V(0x20000142)!=1){F(0x8488)(ev);return;}
+ if(ev==30||ev==31){S.ru=ev==31;post(0x36);post(0x32);}
+}
+U language(U right){
+ S.ru=!!right;F(0x7e18)();return 1;
+}
+U selector(void){return S.ru?1:2;}
+void language_label(U x,U y){
+ if(mode!=11){txt(x,y,L("English","Русский"),FG,H16(0x20000192));return;}
+ U sel=V(0x20000142)==1;
+ txt(129,76,L("English","Русский"),sel?YEL:FG,sel?GOLD:PANEL);
+}
+#include "qr015.h"
+void about(void){
+ sheet(L("About","О приборе"));
+ txt(80,62,"LPM-10A TX",BLUE,BG);
+ txt(68,83,(const char*)0x801192c,FG,BG);
+ txt(S.ru?72:60,103,L("Hardware V2.1.0","Плата V2.1.0"),GRAY,BG);
+ box(58,125,123,123,FG);
+ for(U i=0;i<33;i++)for(U j=0;j<33;j++)
+  if(projectQR[5*i+j/8]&(1<<(j&7)))box(70+3*j,137+3*i,3,3,0);
+ t(52,255,"github.com/tlk888",BLUE);
+ txt(36,287,"MOD by A.A.Penkovskiy",FG,BG);
 }
 __attribute__((naked)) void loaded(void){
  __asm volatile("mov r0,r4\n ldr r3,=0x801cb29\n blx r3\n mov r0,r5\n pop {r3-r7,pc}\n .ltorg");
 }
 
+#include "drop015.h"
 U handle(U m,U *payload){
  if(busy()){S.lock=0;S.screen=0;S.fromTools=X.direct=0;return m;}
+ if(m==0xcb||m==0xcc){
+  if(mode==2){
+   if(m==0xcb&&!S.screen){S.screen=GAME;play(-1);}
+   else if(m==0xcc&&S.screen==GAME&&!X.paused)play(6);
+  }
+  return 255;
+ }
  if(mode==5&&m>=0xc1&&m<=0xc5){scan_change(m-0xc0);return 255;}
  if(m==0x7b){flash_ui();return 255;}
  if(m==0xde){if(S.screen==INFO&&mode==2&&!X.infoPage)info();return 255;}
- if(m==0xdf){if(S.screen==LINK&&X.lp==5)X.qreset=1;return 255;}
+ if(m==0xdf){if(S.screen==LINK)X.qreset=1;return 255;}
  if(m==2&&mode==2&&S.fromTools){S.fromTools=0;S.screen=MENU;}
  if(mode!=4)S.lock=0;
  if(mode!=4)X.running=0;
@@ -955,7 +1075,8 @@ U handle(U m,U *payload){
    if(pos!=i){S.choice=pos;paint(i);}
    return 255;
   }
-  defaults();X.direct=0;
+  defaults();X.direct=0;X.ledResult=X.diagLed=3;X.ledHold=X.ledFault=0;X.ledLast=255;
+  if(i==6||i==7)X.lastActive=X.held=X.restarts=S.dipping=0;
   static const B native[]={5,4,8,6,7,0,10,10,9,0,0,0};
   U n=native[i];
   if(n){
@@ -969,7 +1090,7 @@ U handle(U m,U *payload){
   }
   if(i==11){S.screen=MENU;menu();return 255;}
   if(i==5){S.screen=DIAG;X.raw=X.autoDiag=0;S.runs=S.details=S.armed=0;F(0xa194)(7);diagnostic();return 255;}
-  X.lp=i==10?5:0;X.events=X.scroll=X.alert=0;S.start=ticks;S.first=S.linked=S.speed=S.drops=S.down=S.ups=S.rx=S.idle=S.change=0;
+  X.lp=i==10?4:0;X.scale=0;X.events=X.scroll=X.alert=0;S.start=ticks;S.first=S.linked=S.speed=S.drops=S.down=S.ups=S.rx=S.idle=S.change=0;
   S.live=4;S.screen=LINK;event(8);monitor(1);return 255;
  }
  if(!S.screen)return m;
@@ -991,14 +1112,23 @@ U handle(U m,U *payload){
   S.screen=X.system?SET:INFO;X.infoPage=S.err=S.select=0;k=-1;
  }
  switch(S.screen){
+ case GAME:play(k);break;
  case SET:settings(k);break;
  case INFO:if((k<0||k==4)&&(!S.id||S.id==~0u)){X.retry=3;event(8);}if(k==1||k==5)X.infoPage^=1;info();break;
  case LINK:
-  if(k==1||k==5)X.lp=(X.lp+(k==1?1:5))%6;
-  if(k==4){X.mute^=1;if(!X.mute)alarm();}
+  if(k==1||k==5)X.lp=(X.lp&4)|((X.lp+(k==1?1:3))&3);
+  if(k==4){
+   volatile B *off=QMODE?&X.qmute:&X.mute;
+   *off^=1;if(!*off)F(0x8998)(2);
+  }
   if(k==2||k==3){
-   if(X.lp==1)X.scroll=clamp(X.scroll+(k==2?1:-1),0,X.events>8?X.events-8:0);
-   if(X.lp==4)X.target=(X.target+(k==2?1:2))%3;
+   int delta=k==2?1:-1;
+   if(X.lp==1)X.scroll=clamp(X.scroll+delta,0,X.events>8?X.events-8:0);
+   if(X.lp==7)X.scroll=clamp(X.scroll+delta,0,X.bursts>9?5:X.bursts>4?X.bursts-4:0);
+   if(X.lp==3||X.lp==4||X.lp==5){
+    volatile B *v=X.lp==3?&X.target:X.lp==4?&X.threshold:&X.scale;
+    *v=(*v+3+delta)%3;
+   }
   }
   monitor(1);break;
  case SCOPE:scope(k);break;

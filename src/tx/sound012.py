@@ -32,6 +32,7 @@ def run(a,c,w,g,call,d,p,dr):
  key('home left',5)
  key('hold M home',4,0,6)
  key('repeat home',1,0,12)
+ w(volume,0);p(0);w(volume,1)
  assert g(volume)==1
  home(11)(a,c,w,g,call,d,p,dr)
  w(volume,0)
@@ -40,6 +41,7 @@ def run(a,c,w,g,call,d,p,dr):
  key('exit muted',0,0)
  key('home muted',1,0)
  key('hold M muted',4,0,6)
+ p(0)
  w(volume,1)
  home(0)(a,c,w,g,call,d,p,dr)
  key('enter Scan',4)

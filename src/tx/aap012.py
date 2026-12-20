@@ -1,13 +1,13 @@
-"""Build 014 from the checked 004 core, verifying the intermediate image hashes."""
+"""Build 015 from the checked 004 core, verifying the intermediate image hashes."""
 from aap004 import build as prior,BASE,NAME,HERE,ROOT,asm,digest,require,CS,version
 import struct,os,subprocess,itertools,json,sys
-OUT=HERE/version(14)
+OUT=HERE/version(15)
 DEST=HERE.parent/'dist/tx'
 OLD=OUT/'baseline'
 ICON=0x332ed
-CODE=0x34b00
+CODE=0x33b80
 STOP=0x3c355
-DATA=0x3dd00
+DATA=0x3cc00
 END=0x453bd
 MEM=0x20002b34
 OUT.mkdir(exist_ok=True)
@@ -48,6 +48,21 @@ def extra_data():
     return {0xa1cc:(b'\x01\x20',b'\x02\x20'),0xa894:(b'Standard Type',b'Standard'+bytes(5)),0xa8a4:(b'Span Type',b'Span'+bytes(5)),
         0x5fe56:(asm('adds r0,r1,#5; movs r2,#10; udiv r0,r0,r2',0x5fe56),asm('mov r0,r1; nop; nop; nop',0x5fe56)),
         0x5fe7c:(asm('adds r0,#5; movs r2,#10; udiv r0,r0,r2',0x5fe7c),asm('nop; nop; nop; nop',0x5fe7c))}
+def packed(pixels):
+    # Palette of up to 96 RGB565 entries. A high bit introduces a run count.
+    colors={}
+    runs=bytearray()
+    for color,group in itertools.groupby(pixels):
+        idx=colors.setdefault(color,len(colors))
+        n=sum(1 for _ in group)
+        while n:
+            count=min(n,255)
+            runs.append(idx if count==1 else idx+128)
+            if count!=1:runs.append(count)
+            n-=count
+    require(len(colors)<=96,'palette overflow')
+    return struct.pack('<'+'H'*len(colors),*colors).ljust(192,b'\0')+runs
+
 def build():
     orig,f,end,_=prior()
     require(digest(orig)=='1f72798eb6e13460b1a345473130dc967ac277e491e56113c37814fcabf05077','004')
@@ -55,13 +70,17 @@ def build():
     (OLD/NAME).write_bytes(orig)
     old=orig
     b=bytearray(orig)
+    from font015 import BASE12, tables
+    fonts=tables()
+    require(digest(orig[BASE12:BASE12+len(fonts)])=='cd1aa04353ddea3dc1f70f05fc6fbef3ade2a6c8f08415cd8e261d31431b5213','stock LCD fonts')
+    b[BASE12:BASE12+len(fonts)]=fonts
     code,s,ro=compile_c()
     print('app',len(code),STOP-CODE-len(code),'data',len(ro),END-DATA-len(ro),flush=True)
-    rle=b''.join(struct.pack('<HH',len(list(g)),v) for v,g in itertools.groupby(struct.unpack_from('<18480H',orig,ICON+8)))
+    rle=packed(struct.unpack_from('<18480H',orig,ICON+8))
     require(ICON+8+len(rle)<=CODE and CODE+len(code)<=STOP,'image budget')
     b[ICON+8:CODE]=rle.ljust(CODE-ICON-8,b'\0')
     b[CODE:STOP]=code.ljust(STOP-CODE,b'\0')
-    r2=b''.join(struct.pack('<HH',len(list(g)),v) for v,g in itertools.groupby(struct.unpack_from('<18480H',orig,STOP+8)))
+    r2=packed(struct.unpack_from('<18480H',orig,STOP+8))
     require(STOP+8+len(r2)<=DATA and DATA+len(ro)<=END and STOP+8+36960==END,'second image')
     b[STOP+8:DATA]=r2.ljust(DATA-STOP-8,b'\0')
     b[DATA:END]=ro.ljust(END-DATA,b'\0')
@@ -106,10 +125,20 @@ def build():
         (0x4ec0,0x617c,'flash_refresh'),(0x4eea,0x55a8,'flash_refresh')]:
         hook(p,'bl '+str(target),k)
     hook(0xe7a8,'push.w {r3-r10,lr}','localize','b.w')
-    hook(0x724a,'bl 0xc950','saved')
+    hook(0x7254,'bl 0x1698','saved')
+    hook(0x692a,'bl 0x8708','about')
+    hook(0x467e,'bl 0x8488','option')
+    hook(0x468c,'bl 0x810c','language')
+    hook(0x4694,'bl 0x810c','language')
+    hook(0x74b2,'ldrb.w r0,[r0,#0xa5]','selector')
+    hook(0x752c,'bl 0xe96c','language_label')
+    hook(0x74d0,'bl 0xe7a8','language_label')
+    hook(0x7eea,'bl 0xe7a8','language_label')
     hook(0x7114,'mov r0,r5\npop {r3-r7,pc}','loaded','b.w')
     edits={}
-    for p in (0x87d8,0x8937):edits[p]=(b'04',b'14')
+    edits[0x8918]=(b'https://t.me/tlk888\0',b'github.com/tlk888'.ljust(20,b'\0'))
+    hook(0x10a86,'strb.w r0,[r1,#0xa5]','factory_language')
+    for p in (0x87d8,0x8937):edits[p]=(b'04',b'15')
     for p in (0x59ee,0x59f2,0x59fa,0x59fe,0x5a0a,0x5a10,0x5a1a,0x5a20,0x5a2c,0x5a32):
         assert 176<=orig[p]<=215
         edits[p]=(orig[p:p+1],bytes([orig[p]+20]))
@@ -123,11 +152,16 @@ def build():
     hook(0x7a72,'bl 0x7ba8','gauge_mv')
     hook(0x722a,'bl 0x17b8','pack_settings')
     hook(0x707e,'bl 0x17b8','read_settings')
+    hook(0x13140,'bl 0x699c','led_tick')
+    for p in (0x4ec6,0x4ef0,0x113cc):hook(p,'bl 0x8244','defer_led')
+    for p in (0x4c60,0x49fa,0x10ffe,0x11006):
+        hook(p,'bl 0x8244','net_result')
     hook(0x92e4,'bl 0xfe40','tdr_status')
     for k in ['key','gui','sample','commit']:
         require(hex(BASE+f[k]+1) in (HERE/'tools012.c').read_text(encoding='utf-8'),k)
     require(b[:0x1400]==orig[:0x1400] and len(b)==len(orig),'container changed')
     allow=set(range(ICON+8,STOP))|set(range(STOP+8,END))|{0x87d9,0x8938}
+    allow.update(range(BASE12,BASE12+len(fonts)))
     for p in sites:allow.update(range(p,p+4))
     for p,(before,after) in {**extra_data(),**edits}.items():
         require(len(before)==len(after) and b[p:p+len(before)]==before,p)

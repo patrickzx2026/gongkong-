@@ -29,7 +29,8 @@ class Sim(Scene):
     p=ip-BIAS
     v=c.reg_read(R0)
     value=0
-    if p==0x13b28:self.hw.setdefault("freed",[]).append(v)
+    if p in (0x8244,0x82b6):self.hw.setdefault('led',[]).append(v if p==0x8244 else 3)
+    elif p==0x13b28:self.hw.setdefault("freed",[]).append(v)
     elif p==0x7a70:value=c.mem_read(0x20000043,1)[0]
     elif p==0xa26c:self.net.append(v)
     elif p==0x8c9c:
@@ -103,7 +104,7 @@ def first():
  show('image',asset)
  require(frames['image'].crop((40,65,194,185)).tobytes()==frames['stock_image'].crop((40,65,194,185)).tobytes(),'RLE')
  show('tools',5,2,4)
- a=show('hold',M,(4,12),(4,8),(4,7),5,2,4)
+ a=show('hold',M,(4,12),(4,8),(4,7),0,5,2,4)
  require(not a.trace and frames['hold'].tobytes()==frames['tools'].tobytes(),'hold')
  a=show('back',5,2,4,0)
  require(a.results['ram'][146:148]=='0b','short M')

@@ -5,12 +5,16 @@ class Event(ct.Structure):
  _fields_=[('time',ct.c_uint32),('delay',ct.c_uint32),('speed',ct.c_uint16),('prior',ct.c_uint16)]
 class Dip(ct.Structure):
  _fields_=[('at',ct.c_uint32),('duration',ct.c_uint32),('high',ct.c_uint16),('low',ct.c_uint16)]
+class Errors(ct.Structure):
+ _fields_=[('bins',ct.c_uint16*60),('at',ct.c_uint32*9),('sum',ct.c_uint32*9)]
+class LinkStore(ct.Union):
+ _fields_=[('log',Event*16),('errors',Errors)]
 fields=[]
 for st in (HERE/'state010.h').read_text('utf8').split('typedef struct {')[-1].split('} Extra;')[0].strip().split(';'):
  if not st.strip():continue
  t,rest=st.strip().split(None,1)
  for field in rest.split(','):
-  typ={'U':ct.c_uint32,'H':ct.c_uint16,'B':ct.c_uint8,'LinkEvent':Event,'Dip':Dip}[t]
+  typ={'U':ct.c_uint32,'H':ct.c_uint16,'B':ct.c_uint8,'LinkStore':LinkStore,'Dip':Dip}[t]
   for size in re.findall(r'\[(\d+)\]',field):typ=typ*int(size)
   fields.append((field.split('[')[0],typ))
 class State(ct.Structure):_fields_=fields
@@ -39,6 +43,13 @@ def memtest(a,c,w,g,call,d,p,dr):
  for bad in [0,0xffffffff]+[word^(1<<i) for i in range(32)]:
   blank();w(addr,bad,4);call('read_settings',0x20002c48,addr-200,200)
   assert get(c).target==0 and not g(MEM+76)
+ for level in range(3):
+  for mute in range(2):
+   tweak();setx(w,'threshold',level);setx(w,'qmute',mute)
+   call('pack_settings',addr-200,0x20002c48,200)
+   blank();setx(w,'threshold',0);setx(w,'qmute',0)
+   call('read_settings',0x20002c48,addr-200,200)
+   assert get(c).target==2 and get(c).mute and get(c).threshold==level and get(c).qmute==mute
  print('RAM',ct.sizeof(State),'invalid settings rejected',flush=True)
 def second(a,c,w,g,call,d,p,dr):
  assert g(0x200000e8+17*4,4)==BIAS+0x3c355
@@ -91,21 +102,21 @@ def lp(page):
   for i,val in enumerate([0,0,0xac4c,0x6c02,0,0,0xac4c]):
    w(NOW,i*500,4);a.reg[17]=val;a.reg[21]=i+1;call('net_tick')
   assert get(c).events==4 and get(c).rxDelta==4 and g(MEM+24,4)==6
-  assert [get(c).log[i].speed for i in range(4)]==[1000,100,0,1000]
+  assert [get(c).store.log[i].speed for i in range(4)]==[1000,100,0,1000]
   assert get(c).eee==6 and get(c).ours==6 and a.trace.count(10)==3 and a.trace.count(14)==4
   dr()
   for i in range(page):p(1)
-  if page==4:p(2);p(4);assert get(c).target==1 and get(c).mute==1
+  if page==3:p(2);p(4);assert get(c).target==1 and get(c).mute==1
  return op
 def tdr(a,c,w,g,call,d,p,dr):
  a.reg[31]=0x1234
  p(3);assert get(c).autoDiag
  assert call('tdr_status',0x84,0x20018020)==0x1234 and get(c).tdr==0x1234
  a.hw['runs']=[(1980,2000,840,2050)]*4;call('measure');dr();p(2)
- assert get(c).raw
+ assert get(c).raw and get(c).diagLed==1
  w(NOW,2000,4);d(4);dr();assert g(MEM+94)==1
  assert call('tdr_status',0x84,0x20018020)==0x1234
- a.hw['runs']=[(1980,2000,840,2050)]*4;call('measure');dr();p(4);assert not get(c).autoDiag
+ a.hw['runs']=[(1980,2000,840,2050)]*4;call('measure');dr();p(4);assert not get(c).autoDiag and get(c).diagLed==1
 def pulse(a,c,w,g,call,d,p,dr):
  call(0xa194,6);dr();w(NET+1,2);d(31);dr()
  for i in range(1,5):
@@ -129,6 +140,7 @@ def run_poe(page,replug=False):
   assert v.minV==(48339 if replug else 41894) and v.maxV==48339
   assert v.dt[120]==5 and v.dt[0]==65535
   assert int.from_bytes(c.mem_read(MEM+140,2),'little')==(0 if replug else 13)
+  assert v.ledFault
   if not replug:assert v.sag[v.di].duration==15
   for i in range(page+1):
    c.mem_write(0x20018000,bytes([4,6]));c.reg_write(R0,0x20018000);c.reg_write(SP,0x20010840)
@@ -151,7 +163,7 @@ def group(i):
  elif i==2:
   for j in [1,2]:trial('link9_'+str(j),extra,*nav(1),lp(j),end)
  elif i==3:
-  for j in [3,4]:trial('link9_'+str(j),extra,*nav(1),lp(j),end)
+  for j in [3,0]:trial('link9_'+str(j),extra,*nav(1),lp(j),end)
  elif i==4:
   trial('tdr',extra,*nav(2),tdr,end)
  elif i==5:

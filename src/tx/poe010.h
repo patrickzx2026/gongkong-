@@ -7,7 +7,7 @@ static void poe_tick(U before){
  X.pre[X.ringIndex]=delta;X.ringIndex=(X.ringIndex+1)%120;
  if(X.history<120)X.history++;
  if(!active){
-  if(before){X.elapsed=now-X.started;X.lastActive=0;}
+  if(before){X.ledFault=1;X.elapsed=now-X.started;X.lastActive=0;}
   return;
  }
  if(!before){
@@ -29,7 +29,7 @@ static void poe_tick(U before){
  X.pcnt++;X.psum+=mv;
  if(mv+3000<=S.peak){
   if(!S.dipping){
-   S.markAt=S.point;S.lastLow=mv;S.lastHigh=S.peak;S.dipping=1;
+   X.ledFault=1;S.markAt=S.point;S.lastLow=mv;S.lastHigh=S.peak;S.dipping=1;
    if(X.dips<65535)X.dips++;
    X.dstart=now;X.di=(X.di+1)%6;if(X.dh<6)X.dh++;
    X.sag[X.di].time=now-X.started;X.sag[X.di].ms=~0u;X.sag[X.di].high=S.peak;
@@ -40,27 +40,27 @@ static void poe_tick(U before){
 }
 static void volts(int x,int y,U v,U c){val(x,y,(v+5)/10,2,c);}
 static void poe_page(void){
- sheet(X.sp==1?L("PoE 2/3","POE 2/3"):L("Dips 3/3","ПРОВАЛЫ 3/3"));ports(1);
- txt(123,21,X.lastActive?"LIVE":"HOLD",X.lastActive?GREEN:GRAY,0);
- foot(L("Hold [M]    [Power] Back","ДОЛГО [M] [Power] НАЗАД"));
- if(!X.pcnt){t(14,86,L("NO POWER DATA","НЕТ ДАННЫХ"),GRAY);return;}
+ sheet(X.sp==1?L("PoE 2/3","POE 2/3"):L("Dips 3/3","Провалы 3/3"));ports(1);
+ txt(123,16,X.lastActive?"LIVE":"HOLD",X.lastActive?GREEN:GRAY,0);
+ foot(L("Hold [M]    [Power] Back","Долго [M] [Power] Назад"));
+ if(!X.pcnt){t(14,86,L("NO POWER DATA","Нет данных"),GRAY);return;}
  if(X.sp==1){
-  const char *names[]={L("LAST V","ПОСЛ. В"),L("MIN V","МИН В"),L("MAX V","МАКС В"),L("MEAN V","СРЕД. В")};
+  const char *names[]={L("LAST V","Посл. В"),L("MIN V","Мин В"),L("MAX V","Макс В"),L("MEAN V","Сред. В")};
   U v[]={X.lastV,X.minV,X.maxV,X.psum/(X.pcnt?X.pcnt:1)};
   for(int j=0;j<4;j++){t(14,61+24*j,names[j],GRAY);volts(140,61+24*j,v[j],j==1?YEL:FG);}
-  row(4,L("DIPS >=3V","ПРОВАЛЫ >=3В"),X.dips);
-  row(5,L("RESTARTS","ПОВТ.ПУСКИ"),X.restarts);
-  row(6,L("SESSION MS","СЕАНС МС"),X.elapsed);
-  if(S.markAt){t(14,229,L("LAST DROP V","ПАДЕНИЕ В"),GRAY);volts(140,229,S.lastHigh-S.lastLow,YEL);}
-  t(14,253,L("AFTER FIRST 40-62 V","ПОСЛЕ ПЕРВЫХ 40-62 В"),BLUE);
+  row(4,L("DIPS >=3V","Провалы >=3В"),X.dips);
+  row(5,L("RESTARTS","Повт.пуски"),X.restarts);
+  row(6,L("SESSION MS","Сеанс, мс"),X.elapsed);
+  if(S.markAt){t(14,229,L("LAST DROP V","Падение В"),GRAY);volts(140,229,S.lastHigh-S.lastLow,YEL);}
+  t(14,253,L("AFTER FIRST 40-62 V","После первых 40-62 В"),BLUE);
  }else{
-  t(14,61,L("SEC  FROM V  TO V   MS","СЕК   ДО В  МИН В   МС"),BLUE);
+  t(14,61,L("SEC  FROM V  TO V   MS","Сек   До В  мин В   мс"),BLUE);
   for(int j=0;j<6&&j<X.dh;j++){
    volatile Dip *e=&X.sag[(X.di+6-j)%6];int y=87+j*24;
    num(14,y,e->time/1000,FG);volts(59,y,e->high,FG);volts(111,y,e->low,YEL);
    if(e->ms==~0u)t(164,y,"--",GRAY);else num(164,y,e->ms,FG);
   }
-  if(!X.dh)t(14,103,L("NO DIPS","НЕТ ПРОВАЛОВ"),GREEN);
-  t(14,242,L("LAST 6 / -- UNRESOLVED","ПОСЛ. 6 / -- НЕТ ВОЗВРАТА"),GRAY);
+  if(!X.dh)t(14,103,L("NO DIPS","Нет провалов"),GREEN);
+  t(14,242,L("LAST 6 / -- UNRESOLVED","Посл. 6 / -- нет возврата"),GRAY);
  }
 }

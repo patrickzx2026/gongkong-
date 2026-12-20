@@ -19,7 +19,7 @@ def job(cmd):
 cmds=['test_aap012 --part '+str(i) for i in range(5)]+['features012 '+s for s in ('basic','measurements','menus')]+['smart012']
 cmds+=['pro012 '+str(i) for i in range(6)]
 cmds=sorted(['xt012 '+str(i) for i in [5,6,3,4,0,1,2,7]]+cmds,key=lambda s: s not in ('test_aap012 --part 1','features012 basic','xt012 5'))
-cmds.extend(['scope012','sound012'])
+cmds.extend(['scope012','sound012','integration015']+['font_test015 '+str(i) for i in range(4)])
 if len(sys.argv)>1:cmds=sys.argv[1:]
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
  results=list(pool.map(job,cmds))

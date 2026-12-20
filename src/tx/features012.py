@@ -1,4 +1,4 @@
-"""Drive the TX 014 Thumb image with scripted physical key events and synthetic GPIO/ADC."""
+"""Drive the TX 015 Thumb image with scripted physical key events and synthetic GPIO/ADC."""
 from test_aap012 import *
 from unicorn.arm_const import UC_ARM_REG_PRIMASK
 from time import perf_counter

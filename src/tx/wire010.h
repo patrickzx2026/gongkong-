@@ -21,9 +21,9 @@ static void record_test(void){
  X.repeatAt=ticks;
 }
 static void wiggle(void){
- sheet(X.kind==2?L("Wiggle RX","КОНТАКТ RX"):L("Repeat RX","ПОВТОР RX"));ports(0);
- txt(145,21,X.running?"RUN":"STOP",X.running?GREEN:YEL,0);
- t(14,59,L("PIN   END    ERR    FIRST","ЖИЛА  КОН    ОШ     СТАРТ"),BLUE);
+ sheet(X.kind==2?L("Wiggle RX","Контакт RX"):L("Repeat RX","Повтор RX"));ports(0);
+ txt(145,16,X.running?"RUN":"STOP",X.running?GREEN:YEL,0);
+ t(14,59,L("PIN   END    ERR    FIRST","Жила  кон    Ош     Старт"),BLUE);
  for(U j=0;j<9;j++){
   int y=78+j*18;
   if(j==8)t(14,y,"S",FG);else num(14,y,j+1,FG);
@@ -34,7 +34,7 @@ static void wiggle(void){
   num(114,y,f,c);
   v=X.base[j];if(v&&v<=9)num(184,y,v,FG);else t(184,y,v==11?"SC":v==10?"?":"X",GRAY);
  }
- t(14,242,L("ALL","ВСЕ"),GRAY);num(46,242,X.tests,FG);t(113,242,L("FAIL","СБОЙ"),GRAY);num(159,242,X.failed,X.failed?RED:FG);
- t(14,260,X.running?L("[M] Pause Hold [M] Reset","[M] ПАУЗА ДОЛГО [M] СБРОС"):L("[M] Run   Hold [M] Reset","[M] ПУСК ДОЛГО [M] СБРОС"),FG);
- foot(X.mute?L("[Up/Dn] Mode   [<>] Mute","[В/Н] РЕЖИМ [<>] БЕЗ ЗВ."):L("[Up/Dn] Mode  [<>] Sound","[В/Н] РЕЖИМ [<>] ЗВУК"));
+ t(14,242,L("ALL","Все"),GRAY);num(46,242,X.tests,FG);t(113,242,L("FAIL","Сбой"),GRAY);num(159,242,X.failed,X.failed?RED:FG);
+ t(14,260,X.running?L("[M] Pause Hold [M] Reset","[M] Пауза долго [M] Сброс"):L("[M] Run   Hold [M] Reset","[M] Пуск долго [M] Сброс"),FG);
+ foot(X.mute?L("[Up/Dn] Mode   [<>] Mute","[В/Н] Режим [<>] Без зв."):L("[Up/Dn] Mode  [<>] Sound","[В/Н] Режим [<>] Звук"));
 }
