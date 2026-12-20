@@ -5,7 +5,7 @@ from check import ROOT,check
 files=check()
 out=ROOT/"dist"
 out.mkdir(exist_ok=True)
-name="LPM-10A-AAP-TX014-RX003"
+name="LPM-10A-AAP-TX015-RX003"
 lines=[]
 for kind in ["source","print"]:
     path=out/(name+"-"+kind+".zip")

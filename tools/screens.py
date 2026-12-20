@@ -9,7 +9,7 @@ sys.path.insert(0,str(folder/'tx'))
 del sys.argv[1:]
 from test_aap012 import *
 assert data==(OUT/'candidate.dat').read_bytes()
-assert digest(data)=='dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f'
+assert digest(data)=='b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7'
 def native():
  from probe_poe_002 import Sequence
  for k in ['speed','poe','about']:
@@ -108,7 +108,9 @@ new_screens = comparison() + ['repeatA.png', 'tile06.png']
 
 screens_dir = repo/'docs/screens'
 for target in sorted(set(screens_dir.glob('*.png')) | {screens_dir / name for name in new_screens}):
- source=OUT/target.name
+ # Keep the existing manual illustration keys stable across the split.
+ source=OUT/{'link9_2.png':'quality_phy.png','link9_3.png':'link9_2.png',
+             'link9_4.png':'link9_3.png'}.get(target.name,target.name)
  if not source.is_file():raise RuntimeError(target.name)
  if not target.exists() or source.read_bytes()!=target.read_bytes():
   print('updated',target.name)

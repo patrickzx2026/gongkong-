@@ -37,10 +37,10 @@ static void mark(int kind,int x,int y){
  }
 }
 static const char *const titles[][2]={
- {"Scan","ПОИСК"},{"Cable Test","РАСПИНОВКА"},{"QC Test","ОБЖИМ"},{"Flash","ПОРТ"},
- {"Length","ДЛИНА"},{"Cable Diag","ДИАГНОСТИКА"},{"PoE","POE"},{"PoE Scope","ГРАФИК POE"},
- {"Speed","СКОРОСТЬ"},{"Link Monitor","МОНИТОР"},{"Link Quality","КАЧЕСТВО"},{"System","СИСТЕМА"},
- {"System Info","СВЕДЕНИЯ"},{"Settings","НАСТРОЙКИ"},{"AAP Settings","ОПЦИИ AAP"}};
+ {"Scan","Поиск"},{"Cable Test","Распиновка"},{"QC Test","Обжим"},{"Flash","Порт"},
+ {"Length","Длина"},{"Cable Diag","Диагностика"},{"PoE","PoE"},{"PoE Scope","График PoE"},
+ {"Speed","Скорость"},{"Link Monitor","Монитор"},{"Link Quality","Качество"},{"System","Система"},
+ {"System Info","Сведения"},{"Settings","Настройки"},{"AAP Settings","Опции AAP"}};
 static void tile(int i){
  U j=i%4,sel=S.choice==i,b=sel?GOLD:PANEL;
  int x=61+(j%2)*118,y=(j/2)*137;
@@ -133,5 +133,5 @@ static void sysitem(int j){
 static void menu(void){
  head(titles[11][S.ru]);F(0x62fc)();
  for(int j=0;j<3;j++)sysitem(j);
- txt(16,288,L("[M] Open    [Power] Back","[M] ВЫБОР  [Power] НАЗАД"),FG,PANEL);
+ txt(16,288,L("[M] Open    [Power] Back","[M] Выбор  [Power] Назад"),FG,PANEL);
 }

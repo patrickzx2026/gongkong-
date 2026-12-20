@@ -66,7 +66,7 @@ def check():
     assert data["rx"]["paired"]["phaseCases"]==1600
     assert len(data["sound"]["events"])==25 and data["sound"]["sha256"]==data["images"]["tx"]
     assert len(data["wire_bars"]["screens"])==6 and data["wire_bars"]["stripe_px"]==7
-    assert sum(data["tx_groups"].values())==138
+    assert sum(data["tx_groups"].values())==184
     from PIL import Image
     import hashlib
     tiles=data['home_menu']['rgb_sha256']

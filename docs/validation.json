@@ -1,6 +1,6 @@
 {
   "images": {
-    "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
+    "tx": "b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7",
     "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec"
   },
   "target": "pair",
@@ -36,9 +36,13 @@
     "xt3": 8,
     "xt4": 8,
     "xt5": 10,
-    "xt6": 3,
+    "xt6": 11,
     "xt7": 2,
-    "xt8": 3
+    "xt8": 3,
+    "font0": 7,
+    "font1": 6,
+    "font2": 6,
+    "font3": 19
   },
   "wire_bars": {
     "screens": [
@@ -62,22 +66,22 @@
     "corner_px": 12,
     "side_outline_px": 2,
     "rgb_sha256": {
-      "tile00": "83aa4d1a41ae5465ba8851c8f1f7beff18c65d02039fe3ee8098f77f2e9c7948",
-      "tile01": "58f06d26f86c91b74c263330e3214384d94363b0d92615a16de5471553710a82",
-      "tile02": "a83dac6559f7eaba77b7f34f201181c8bc7cca2a012204621640727cc8a46e50",
-      "tile03": "5f4ab3ad847f8dcd9db775a247582d47329c3d044af7fa70b6b768d319647443",
-      "tile04": "af676c1916a14d6998b9455babbac72e409fe0cef30922f6839d091f7ccf7bdc",
-      "tile05": "1608351eb9079c6f6c9c4647132c71f124b9bab06dbf85a88dea1233be58d294",
-      "tile06": "97c11e9ceb54c543c51635f401dd4862a6009d21e376d6f2a3210dfbcac5a997",
-      "tile07": "e30097935078fbbb0bfdcd4e66312cd20d0d4eb00867a27c88195105c62cdbf8",
-      "tile08": "f8cc9cc1030da4d34112f48c5b24c9bf60e5afbe7b48e6badcdddf6e79a3b7be",
-      "tile09": "e09adabc0d5e3bb411e9d90678884764578a519f1c7bed5f40bfc3c3b21399e7",
-      "tile10": "0fe48ce2eae96fc89439e7d3ebf2c874000b3ffdcbc8ad92b9154e666b804464",
-      "tile11": "638197ada08da8514b76dad86ee63d3a9a715a9a5ce0c75bdc848b0a1d91ce1f"
+      "tile00": "3c52f6a5a8f8feecb55f3c52f9d7a23811b639a43a88baca46cc58aa6e71523d",
+      "tile01": "3694094aaa325c2d3840c5801ad1e575673faed66d723783ad474be5a93f50d0",
+      "tile02": "05e2cc66e003afdb5e673263eeccc9eac7e0f64ea74be71ebc99953f7727e1a2",
+      "tile03": "d0cc9b4bf351f940f2e8ff6aa8904b385e2cee028663b2a984319776ab06611b",
+      "tile04": "987568b3b62fe9d004c08ed0360a1b592f7bccb57c7ea717a241c3bd0da95cc8",
+      "tile05": "f58159eefbfcc977225f62073ddb80ee92455fd116ff7446d5829aa9272f1b0d",
+      "tile06": "678d844b8914407bca181fdf32fdcbfa2da11ce6059da7e04ec8abee03666350",
+      "tile07": "04ab590c178da89bfd8719bf26c7612ac858d2b698495feb024e1ad21c1598fe",
+      "tile08": "17055b4bb2d7f84d4da4a0a2ba30f9319cb7a88cc2c4e406cffabfe53751e309",
+      "tile09": "c51c6c2f6a0d0368d8a41c3bd093caa86af5053163a7c8fe6b4ddf45211c5742",
+      "tile10": "50e96a6141ab16eef3e191067114944747582890d163e10ab300c6c3c92a298e",
+      "tile11": "3cb153dabe5c68707045636862f6beddcd10bf74a95abd56457ff6958bd2e8c7"
     }
   },
   "audit": {
-    "sha256": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
+    "sha256": "b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7",
     "ring": 8192,
     "wrap_checked": true,
     "adc_block": [
@@ -113,11 +117,11 @@
       ]
     ],
     "random_adc": 125,
-    "ram_bytes": 1440,
+    "ram_bytes": 1528,
     "rle_pixels": 36960
   },
   "sound": {
-    "sha256": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
+    "sha256": "b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7",
     "events": [
       [
         "System muted",
@@ -220,14 +224,14 @@
       [
         "hold M home",
         2,
-        0,
+        8,
         1,
         0
       ],
       [
         "repeat home",
         2,
-        0,
+        8,
         1,
         0
       ],
@@ -262,7 +266,7 @@
       [
         "hold M muted",
         2,
-        0,
+        8,
         0,
         0
       ],
@@ -501,7 +505,7 @@
       }
     },
     "paired": {
-      "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
+      "tx": "b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7",
       "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
       "words": [
         "0xb6b6",
@@ -599,7 +603,7 @@
         ]
       },
       "smart_irq": {
-        "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
+        "tx": "b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7",
         "first_ms": [
           241,
           241,
