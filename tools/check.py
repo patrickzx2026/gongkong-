@@ -67,6 +67,13 @@ def check():
     assert len(data["sound"]["events"])==25 and data["sound"]["sha256"]==data["images"]["tx"]
     assert len(data["wire_bars"]["screens"])==6 and data["wire_bars"]["stripe_px"]==7
     assert sum(data["tx_groups"].values())==138
+    from PIL import Image
+    import hashlib
+    tiles=data['home_menu']['rgb_sha256']
+    assert set(tiles)=={f'tile{i:02}' for i in range(12)}
+    for shot in (ROOT/'docs/screens').glob('tile*.png'):
+        with Image.open(shot) as im:
+            assert im.size==(240,320) and hashlib.sha256(im.convert('RGB').tobytes()).hexdigest()==tiles[shot.stem],shot
     print("PASS:",len(bundle),"public files, eight PDFs, links, source syntax, validation record.")
     return sorted(bundle)
 if __name__=="__main__":check()

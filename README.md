@@ -1,6 +1,6 @@
 # LPM-10A AAP
 
-[Русский](README.ru.md) · [Field guide](docs/pdf/en/01_LPM-10A_AAP_013_003_EN.pdf) · [Build and test](docs/DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [![Emulator checks](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
+[Русский](README.ru.md) · [Field guide](docs/pdf/en/01_LPM-10A_AAP_014_003_EN.pdf) · [Build and test](docs/DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [![Emulator checks](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
 **FNIRSI LPM-10A · AAP firmware by [A.A. Penkovskiy](https://t.me/tlk888).** Cable tracing, intermittent contact testing, PoE startup capture and gigabit link monitoring.
 
@@ -8,29 +8,35 @@
 
 | Device | Ready-to-install ZIP | File to copy over USB |
 |---|---|---|
-| TX · Transmitter | [**Download TX 013**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-TX-013.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
-| RX · Receiver | [**Download RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
+| TX · Transmitter | [**Download TX 014**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-TX-014.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
+| RX · Receiver | [**Download RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
 
-[**Download all eight PDFs**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/SHA256SUMS) · [Release TX 013 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx013-rx003)
+[**Download all eight PDFs**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/SHA256SUMS) · [Release TX 014 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx014-rx003)
 
 Extract the ZIP, read **INSTALL.txt** and copy the matching BIN with its original name. If your probe already runs RX 003, update TX only.
 
 ## Screens side by side
 
-Emulator captures at 240 × 320. Each pair shows stock TX 2.0.9 on the left and AAP TX 013 on the right.
+Emulator captures at 240 × 320. Each pair shows stock TX 2.0.9 on the left and AAP TX 014 on the right.
 
-| FNIRSI 2.0.9 | AAP TX 013 | FNIRSI 2.0.9 | AAP TX 013 |
+| FNIRSI 2.0.9 | AAP TX 014 | FNIRSI 2.0.9 | AAP TX 014 |
 |:---:|:---:|:---:|:---:|
-| **Cable Test**<br>![FNIRSI 2.0.9 · Cable Test](docs/screens/fnirsi_wire.png) | **Cable Test**<br>![AAP TX 013 · Cable Test](docs/screens/en_rx.png) | **Main menu**<br>![FNIRSI 2.0.9 · Main menu](docs/screens/fnirsi_menu.png) | **Main menu**<br>![AAP TX 013 · Main menu](docs/screens/tile01.png) |
-| **Scan**<br>![FNIRSI 2.0.9 · Scan](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 013 · Smart Scan](docs/screens/smart_auto.png) | **Flash**<br>![FNIRSI 2.0.9 · Flash](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 013 · Flash · Custom](docs/screens/pulse.png) |
-| **Length**<br>![FNIRSI 2.0.9 · Length](docs/screens/fnirsi_length.png) | **Length**<br>![AAP TX 013 · Length](docs/screens/aap_length.png) | **Speed**<br>![FNIRSI 2.0.9 · Speed](docs/screens/fnirsi_speed.png) | **Speed**<br>![AAP TX 013 · Speed](docs/screens/en_stock_speed.png) |
-| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 013 · PoE](docs/screens/en_stock_poe.png) | **Settings**<br>![FNIRSI 2.0.9 · Settings](docs/screens/fnirsi_settings.png) | **System**<br>![AAP TX 013 · System](docs/screens/open11.png) |
+| **Cable Test**<br>![FNIRSI 2.0.9 · Cable Test](docs/screens/fnirsi_wire.png) | **Cable Test**<br>![AAP TX 014 · Cable Test](docs/screens/en_rx.png) | **Main menu**<br>![FNIRSI 2.0.9 · Main menu](docs/screens/fnirsi_menu.png) | **Main menu**<br>![AAP TX 014 · Main menu](docs/screens/tile01.png) |
+| **Scan**<br>![FNIRSI 2.0.9 · Scan](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 014 · Smart Scan](docs/screens/smart_auto.png) | **Flash**<br>![FNIRSI 2.0.9 · Flash](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 014 · Flash · Custom](docs/screens/pulse.png) |
+| **Length**<br>![FNIRSI 2.0.9 · Length](docs/screens/fnirsi_length.png) | **Length**<br>![AAP TX 014 · Length](docs/screens/aap_length.png) | **Speed**<br>![FNIRSI 2.0.9 · Speed](docs/screens/fnirsi_speed.png) | **Speed**<br>![AAP TX 014 · Speed](docs/screens/en_stock_speed.png) |
+| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 014 · PoE](docs/screens/en_stock_poe.png) | **Settings**<br>![FNIRSI 2.0.9 · Settings](docs/screens/fnirsi_settings.png) | **System**<br>![AAP TX 014 · System](docs/screens/open11.png) |
 
 **Length** · Same input on pair 1–2. The stock display reads 13 m, AAP reads 12.5 m.
 
 ### Additional AAP screens
 
-**TX 013** · Repeat RX and Wiggle RX now show the same white and colored stripes as Cable Test on pins 1, 3, 5 and 7.
+**TX 014** · The menu frame has 45° corners. A black outline keeps the green port marker visible on both gray and yellow tiles.
+
+| Scan · top | Cable Test · upper side | PoE · lower side |
+|:---:|:---:|:---:|
+| ![Scan](docs/screens/tile00.png) | ![Cable Test](docs/screens/tile01.png) | ![PoE](docs/screens/tile06.png) |
+
+**Repeat RX and Wiggle RX** · Pins 1, 3, 5 and 7 alternate white and the pair color, matching Cable Test.
 
 | Repeat RX · T568A | Wiggle RX · T568B |
 |:---:|:---:|
@@ -50,7 +56,7 @@ Emulator captures at 240 × 320. Each pair shows stock TX 2.0.9 on the left and 
 
 ## Stock firmware vs. AAP
 
-**FNIRSI** — TX 2.0.9 and RX 3.0.1. **AAP** — TX 013 and RX 003 with R3 changes by shtaba09.
+**FNIRSI** — TX 2.0.9 and RX 3.0.1. **AAP** — TX 014 and RX 003 with R3 changes by shtaba09.
 
 ### Cable tracing and probe controls
 

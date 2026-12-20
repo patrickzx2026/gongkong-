@@ -12,7 +12,9 @@
 | RX image | [builder](../src/rx003/build.py), [code](../src/rx003/aap.c) | RX address = 0x08005800 + offset. The state at 0x200005fc must end before 0x20000630. |
 | Pair | [public test](../tests/core.py), [full test](../src/rx003/paired.py) | Keep the ordinary Digital pattern and avoid early Smart Scan false lock. |
 
-The TX scripts reconstruct 001–004 in memory before applying the 013 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 013. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 3,411 and 1,801 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
+The TX scripts reconstruct 001–004 in memory before applying the 014 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 014. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 2,779 and 1,777 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
+
+In the [home menu](../src/tx/home010.h), `outer_corners` cuts 12 pixels at 45° and `home_slot` draws the port bezel. The [navigation test](../src/tx/xt012.py) checks the outline and marker position when moving between tiles and returning from each tool.
 
 ## Three measurement cases
 

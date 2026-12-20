@@ -207,7 +207,7 @@ void initial(U state){for(int i=0;i<3&&!read_id();i++){} F(0x145a8)(state);}
 static void info(void){
  if(X.infoPage){battery_graph();return;}
  sheet(L("System","СИСТЕМА"));
- t(14,61,"LPM-10A TX / 2.0.9-AAP-013",BLUE);
+ t(14,61,"LPM-10A TX / 2.0.9-AAP-014",BLUE);
  t(14,85,"V2.1.0 / N32G45X / M4",FG);
  t(14,109,"PHY ID",GRAY);
  char hex[9];hex[8]=0;
