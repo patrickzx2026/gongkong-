@@ -1,6 +1,6 @@
 # LPM-10A AAP
 
-[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_012_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
+[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_013_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
 **FNIRSI LPM-10A · прошивка AAP от [A.A. Penkovskiy](https://t.me/tlk888).** Поиск кабеля, контроль контактов при изгибе, запись запуска PoE и мониторинг гигабитной линии.
 
@@ -8,27 +8,33 @@
 
 | Устройство | Готовый ZIP | Файл для копирования по USB |
 |---|---|---|
-| TX · Передатчик | [**Скачать TX 012**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-TX-012.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
-| RX · Щуп | [**Скачать RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
+| TX · Передатчик | [**Скачать TX 013**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-TX-013.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
+| RX · Щуп | [**Скачать RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
 
-[**Скачать все восемь PDF**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx012-rx003/SHA256SUMS) · [Выпуск TX 012 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx012-rx003)
+[**Скачать все восемь PDF**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx013-rx003/SHA256SUMS) · [Выпуск TX 013 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx013-rx003)
 
 Распакуйте ZIP, откройте **INSTALL.txt** и скопируйте BIN под исходным именем. Если на щупе уже стоит RX 003, обновите только TX.
 
 ## Сравнение экранов
 
-Кадры эмулятора, 240 × 320. В каждой паре слева заводская TX 2.0.9, справа AAP TX 012.
+Кадры эмулятора, 240 × 320. В каждой паре слева заводская TX 2.0.9, справа AAP TX 013.
 
-| FNIRSI 2.0.9 | AAP TX 012 | FNIRSI 2.0.9 | AAP TX 012 |
+| FNIRSI 2.0.9 | AAP TX 013 | FNIRSI 2.0.9 | AAP TX 013 |
 |:---:|:---:|:---:|:---:|
-| **Распиновка**<br>![FNIRSI 2.0.9 · Распиновка](docs/screens/fnirsi_wire.png) | **Распиновка**<br>![AAP TX 012 · Распиновка](docs/screens/en_rx.png) | **Главное меню**<br>![FNIRSI 2.0.9 · Главное меню](docs/screens/fnirsi_menu.png) | **Главное меню**<br>![AAP TX 012 · Главное меню](docs/screens/tile01.png) |
-| **Поиск кабеля**<br>![FNIRSI 2.0.9 · Поиск кабеля](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 012 · Smart Scan](docs/screens/smart_auto.png) | **Поиск порта**<br>![FNIRSI 2.0.9 · Поиск порта](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 012 · Flash · Custom](docs/screens/pulse.png) |
-| **Длина пар**<br>![FNIRSI 2.0.9 · Длина пар](docs/screens/fnirsi_length.png) | **Длина пар**<br>![AAP TX 012 · Длина пар](docs/screens/aap_length.png) | **Скорость**<br>![FNIRSI 2.0.9 · Скорость](docs/screens/fnirsi_speed.png) | **Скорость**<br>![AAP TX 012 · Скорость](docs/screens/en_stock_speed.png) |
-| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 012 · PoE](docs/screens/en_stock_poe.png) | **Настройки**<br>![FNIRSI 2.0.9 · Настройки](docs/screens/fnirsi_settings.png) | **Система**<br>![AAP TX 012 · Система](docs/screens/open11.png) |
+| **Распиновка**<br>![FNIRSI 2.0.9 · Распиновка](docs/screens/fnirsi_wire.png) | **Распиновка**<br>![AAP TX 013 · Распиновка](docs/screens/en_rx.png) | **Главное меню**<br>![FNIRSI 2.0.9 · Главное меню](docs/screens/fnirsi_menu.png) | **Главное меню**<br>![AAP TX 013 · Главное меню](docs/screens/tile01.png) |
+| **Поиск кабеля**<br>![FNIRSI 2.0.9 · Поиск кабеля](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 013 · Smart Scan](docs/screens/smart_auto.png) | **Поиск порта**<br>![FNIRSI 2.0.9 · Поиск порта](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 013 · Flash · Custom](docs/screens/pulse.png) |
+| **Длина пар**<br>![FNIRSI 2.0.9 · Длина пар](docs/screens/fnirsi_length.png) | **Длина пар**<br>![AAP TX 013 · Длина пар](docs/screens/aap_length.png) | **Скорость**<br>![FNIRSI 2.0.9 · Скорость](docs/screens/fnirsi_speed.png) | **Скорость**<br>![AAP TX 013 · Скорость](docs/screens/en_stock_speed.png) |
+| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 013 · PoE](docs/screens/en_stock_poe.png) | **Настройки**<br>![FNIRSI 2.0.9 · Настройки](docs/screens/fnirsi_settings.png) | **Система**<br>![AAP TX 013 · Система](docs/screens/open11.png) |
 
 **Length** · Одинаковые входные данные. На паре 1–2 заводской экран показывает 13 м, AAP — 12,5 м.
 
 ### Дополнительные экраны AAP
+
+**TX 013** · В Repeat RX и Wiggle RX жилы 1, 3, 5 и 7 получили те же бело-цветные полосы, что и в Cable Test.
+
+| Repeat RX · T568A | Wiggle RX · T568B |
+|:---:|:---:|
+| ![Repeat RX · T568A](docs/screens/repeatA.png) | ![Wiggle RX · T568B](docs/screens/wiggle.png) |
 
 | Cable Diag | Link Monitor | Link Quality |
 |:---:|:---:|:---:|
@@ -44,7 +50,7 @@
 
 ## Заводская прошивка и AAP
 
-**База FNIRSI** — TX 2.0.9 и RX 3.0.1. **AAP** — TX 012 и RX 003 с доработками R3 от shtaba09.
+**База FNIRSI** — TX 2.0.9 и RX 3.0.1. **AAP** — TX 013 и RX 003 с доработками R3 от shtaba09.
 
 ### Поиск кабеля и работа со щупом
 

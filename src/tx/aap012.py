@@ -1,7 +1,7 @@
-"""Build 012 from the checked 004 core, verifying the intermediate image hashes."""
+"""Build 013 from the checked 004 core, verifying the intermediate image hashes."""
 from aap004 import build as prior,BASE,NAME,HERE,ROOT,asm,digest,require,CS,version
 import struct,os,subprocess,itertools,json,sys
-OUT=HERE/version(12)
+OUT=HERE/version(13)
 DEST=HERE.parent/'dist/tx'
 OLD=OUT/'baseline'
 ICON=0x332ed
@@ -109,7 +109,7 @@ def build():
     hook(0x724a,'bl 0xc950','saved')
     hook(0x7114,'mov r0,r5\npop {r3-r7,pc}','loaded','b.w')
     edits={}
-    for p in (0x87d8,0x8937):edits[p]=(b'04',b'12')
+    for p in (0x87d8,0x8937):edits[p]=(b'04',b'13')
     for p in (0x59ee,0x59f2,0x59fa,0x59fe,0x5a0a,0x5a10,0x5a1a,0x5a20,0x5a2c,0x5a32):
         assert 176<=orig[p]<=215
         edits[p]=(orig[p:p+1],bytes([orig[p]+20]))

@@ -6,10 +6,10 @@ Use one tag for the pair, even when only one device changes. Keep the tag on the
 
 | File / Файл | Contents / Содержимое |
 |---|---|
-| `AAP-LPM-10A-TX-012.zip` | TX · `LPM-10A_TX_V2.0.9_260907.bin` · 393216 bytes |
+| `AAP-LPM-10A-TX-013.zip` | TX · `LPM-10A_TX_V2.0.9_260907.bin` · 393216 bytes |
 | `AAP-LPM-10A-RX-003.zip` | RX · `UPDATE.bin` · 36864 bytes |
 | `AAP-LPM-10A-Manuals.zip` | Eight English and Russian PDFs / Восемь PDF на английском и русском |
-| `LPM-10A-AAP-TX012-RX003-source.zip` | Tagged source and documentation / Исходники и документация по тегу |
+| `LPM-10A-AAP-TX013-RX003-source.zip` | Tagged source and documentation / Исходники и документация по тегу |
 | `SHA256SUMS` | SHA-256 of the four ZIPs / Суммы четырёх архивов |
 
 ## English

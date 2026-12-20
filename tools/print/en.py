@@ -22,7 +22,7 @@ def start(name,w,h,title):
  X=w;H=h;file=out/name;files.append(file)
  c=canvas.Canvas(str(file),pagesize=(w*mm,h*mm),pageCompression=1,invariant=1)
  c.setTitle(title+'  |  LPM-10A  ·  AAP');c.setAuthor('LPM-10A  /  AAP');c.setCreator('AAP · Field guides')
- c.setSubject('AAP | LPM-10A | TX 012 + RX 003')
+ c.setSubject('AAP | LPM-10A | TX 013 + RX 003')
  c.setViewerPreference('PrintScaling','None')
 def b(x,y,w,h,col=N,r=0):
  c.setFillColor(HexColor(col));c.roundRect(x*mm,(H-y-h)*mm,w*mm,h*mm,r*mm,stroke=0,fill=1)
@@ -81,7 +81,7 @@ def page(category,name,lead):
  line(16,20,194,20)
  t(15.6,25,name,25,'B',N,179)
  para(16,38,lead,178,11.6,5.25,G,limit=49)
- line(16,280,194,280);t(16,284,'TX  2.0.9-aap-012      /      RX  3.0.1-aap-003',9,'S',G)
+ line(16,280,194,280);t(16,284,'TX  2.0.9-aap-013      /      RX  3.0.1-aap-003',9,'S',G)
  t(194,283.2,f'{pn:02d}   /   {pages}',10,'B',T,a='r')
 def note(y,head,s,warning=False,end=273):
  bg,fg=(Y,O) if warning else (P,T)
@@ -173,13 +173,13 @@ def minirow(i,x,y,title,desc,desc2):
 def colorrow(i,x,y,ww,hh):
  if i%2==0:b(x,y,ww,hh,L,.5)
 
-start(f'01_LPM-10A_AAP_012_003_{lang.upper()}.pdf',210,297,'TX 012 and RX 003   /   '+lang.upper())
+start(f'01_LPM-10A_AAP_013_003_{lang.upper()}.pdf',210,297,'TX 013 and RX 003   /   '+lang.upper())
 def tr(en,ru):return en if lang=='en' else ru
 page('',tr('Field guide','Полевое руководство'),'')
 b(0,0,210,297,N)
 b(16,14,5,5,A,.6);b(17.5,15.5,2,2,N)
 t(26,14.4,tr('AAP    /    FIELD GUIDE','AAP    /    ПОЛЕВОЕ РУКОВОДСТВО'),11,'B',W)
-t(194,14.4,'TX 012    +    RX 003     /     '+lang.upper(),11,'B',C,a='r')
+t(194,14.4,'TX 013    +    RX 003     /     '+lang.upper(),11,'B',C,a='r')
 line(16,27,194,27,'#385768')
 t(15,41,'LPM-10A',50,'B',W)
 t(16,66,tr('Cable tracing and network diagnostics','Поиск и диагностика кабеля'),20,'S',C)
@@ -189,7 +189,7 @@ for j,(im,lab) in enumerate(zip(['tile00','live_scope','quality301'],['01   /   
  screen(im,x+2,100,50,False)
  t(x+27,178,lab,11,'B',W,54,'c')
 line(16,200,194,200,'#385768')
-for x,k,v in [(16,'TRANSMITTER   /   TX','2.0.9-aap-012'),(109,'RECEIVER   /   RX','3.0.1-aap-003')]:
+for x,k,v in [(16,'TRANSMITTER   /   TX','2.0.9-aap-013'),(109,'RECEIVER   /   RX','3.0.1-aap-003')]:
  t(x,212,k,10,'B',C)
  t(x,221,v,19,'B',W)
 t(16,256,'A.A. Penkovskiy     /     @tlk888',12,'S',W)
@@ -201,7 +201,7 @@ def field(section,name,intro,images,caps,rows,tip,more,warn=False):
  trio(images.split(),caps.split('|'),54,46)
  table(133,['Control or field','How to use it'],[45,133],rows,[20]*len(rows),10.65,4.9)
  note(229,tip,more,warn)
-page('Overview   /   Contents','What AAP adds','TX 012 builds on the LPM-10A 2.0.9 transmitter. RX 003 uses the 3.0.1 receiver base. Select a row to jump to a task. All displays in this guide are emulator examples.')
+page('Overview   /   Contents','What AAP adds','TX 013 builds on the LPM-10A 2.0.9 transmitter. RX 003 uses the 3.0.1 receiver base. Select a row to jump to a task. All displays in this guide are emulator examples.')
 items=[
 ('Find the right jack','Twelve tiles, three pages, a green port marker and a single System menu.'),
 ('Trace a cable','Smart Scan uses one code. Digital and six Analog frequencies remain available.'),
@@ -229,7 +229,7 @@ field('TX + RX   /   Scan','Trace a cable in a bundle','Open Scan. Connect the c
  ('Smart Scan','Keep RX in Digital. The transmitter uses one fixed code. Auto on this screen requires no pairing and does not enable automatic search on the probe.'),
  ('Analog','Use ← → to change the modulation frequency. Use Analog on the probe for 817 or 825 Hz. For 400, 1000, 2000 or 3000 Hz use WideScan.'),
  ('Locate → Isolate','Sweep the bundle in Locate. If nearby cables also respond, change RX menu item 1 to Isolate and compare the cables at the same distance.')],
- 'How to narrow down the signal','Isolate raises its threshold after a strong signal. The peak is held for up to 0.6 s. Move away for about a second to start again. A low tone indicates lost Smart Scan lock. Nearby TX 012 units share the same code. Run one at a time.')
+ 'How to narrow down the signal','Isolate raises its threshold after a strong signal. The peak is held for up to 0.6 s. Move away for about a second to start again. A low tone indicates lost Smart Scan lock. Nearby TX 013 units share the same code. Run one at a time.')
 page('RX   /   Controls','Listen to the line','Press [SCAN] briefly to change mode. In Direct the pitch follows the actual signal. In Digital and Analog you choose the pitch of the alert.')
 for j,(name,desc) in enumerate([('Digital','Digital + Smart Scan'),('Analog','817 or 825 Hz'),('Direct','Live line audio')]):
  x=16+j*62;b(x,55,54,24,N,1.8);t(x+27,59,name,13,'B',C,a='c');t(x+27,69,desc,10,'S',W,a='c')
@@ -294,7 +294,7 @@ field('TX   /   PoE and PoE Scope','Read PoE startup and dips','Use the lower si
 field('TX   /   System','Settings and battery history','Open System on the third page. Select a row with ↑ ↓ and press [M]. Press [Power] once to return to that row, then again for the main menu.',
  'open11 en_settings battery9','System|AAP Settings|Battery history',[
  ('System Info','Press [M] to refresh PHY ID and uptime. If the ID is unavailable, try Speed and check again. Use ← → to view up to 64 battery samples at intervals of at least 5 s.'),
- ('Settings','Check About for Firmware 2.0.9-aap-012. Set display brightness, volume and auto off here. Enable Volume for short key clicks in System and the main menu. Hold events stay quiet.'),
+ ('Settings','Check About for Firmware 2.0.9-aap-013. Set display brightness, volume and auto off here. Enable Volume for short key clicks in System and the main menu. Hold events stay quiet.'),
  ('AAP Settings','Set AAP language, T568A/B colours, NVP, ZERO and Analog frequency. These settings, the alert toggle and speed target survive normal shutdown. Logs and Flash pattern are temporary.'),
  ('Battery','Three readings below 3150 mV at least 0.9 s apart start a 30 s shutdown countdown. Charging or recovery to 3250 mV cancels it. One low sample is insufficient.')],
  'Field notes and feedback','For a useful report include the hardware revision, TX and RX versions, exact button sequence, cable and switch model. Mark emulator results separately from device observations. Remove personal data and never attach firmware files. Project contact • A.A. Penkovskiy / @tlk888.')
@@ -302,7 +302,7 @@ assert pn==12
 c.save()
 pn='front'
 start('02_Case_90x160mm.pdf',90,160,'Pocket card • 90 × 160 mm')
-head('Transmitter','TX 012','1')
+head('Transmitter','TX 013','1')
 rich(4,15,'Arrow keys select.   |M| open.   |Power| back.',6.9,82)
 t(4,19.3,'The green edge marker points to the jack for the selected tool.',6.55,'S',G,82)
 cards=[
@@ -377,9 +377,9 @@ t(4,152.1,'A silent NCV reading does not rule out live voltage.',6.4,'B',O,82)
 c.save()
 
 pn='tx'
-start('03_TX_47x118mm.pdf',47,118,'TX 012 transmitter • 12 tiles and System • 47 × 118 mm')
+start('03_TX_47x118mm.pdf',47,118,'TX 013 transmitter • 12 tiles and System • 47 × 118 mm')
 b(1.6,1.55,43.8,5.25,N,.85)
-t(2.85,3.04,'TX 012',5.9,'B',C)
+t(2.85,3.04,'TX 013',5.9,'B',C)
 t(44.25,3.1,'Arrows select   M open   Power back',4.72,'S',W,34,'r')
 def txrow(i,yy,name,subtitle,*rows):
  h=6.44+2.35*(len(rows)-1)

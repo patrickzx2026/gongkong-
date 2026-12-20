@@ -207,7 +207,7 @@ void initial(U state){for(int i=0;i<3&&!read_id();i++){} F(0x145a8)(state);}
 static void info(void){
  if(X.infoPage){battery_graph();return;}
  sheet(L("System","СИСТЕМА"));
- t(14,61,"LPM-10A TX / 2.0.9-AAP-012",BLUE);
+ t(14,61,"LPM-10A TX / 2.0.9-AAP-013",BLUE);
  t(14,85,"V2.1.0 / N32G45X / M4",FG);
  t(14,109,"PHY ID",GRAY);
  char hex[9];hex[8]=0;
@@ -647,10 +647,9 @@ static void wires(int status){
  box(99,36,125,1,BORDER);
  t(14,61,L("Pin            End   ADC","ЖИЛА           КОН   АЦП"),GRAY);
  for(int j=0;j<9;j++){
-  int y=80+j*20; U col=stripe(j);
+  int y=80+j*20;
   if(j==8)t(14,y,"S",FG);else num(14,y,j+1,FG);
-  box(35,y+4,79,8,col);
-  if(j<8&&!(j&1))for(int x=36;x<108;x+=14)box(x,y+5,7,6,FG);
+  wire_bar(j,y+4,0);
   if(status>0){
    U v=map(j);
    if(v>0&&v<=9){
