@@ -64,6 +64,27 @@ def wireloop(a,c,w,g,call,d,p,dr):
  assert get(c).failed==1 and get(c).fail[2]==1 and not get(c).fail[8]
  feed();w(NOW,3000,4);d(4);dr()
  p(4);assert get(c).tests==3 and get(c).failed==1 and not a.adc and not get(c).running
+def check_wire_bars():
+ from render010 import rgb
+ for standard in ('B','A'):
+  prefix=[] if standard=='B' else [*nav(4),2,1,0,0]
+  orange,green=0xfc20,0x3667
+  first,second=(orange,green) if standard=='B' else (green,orange)
+  colors=[first,first,second,0x249f,0x249f,second,0xb32a,0xb32a,0xad55]
+  for mode,ops in [('cable',[wire(1)]),('repeat',[2]),('wiggle',[wireloop])]:
+   key=mode+standard
+   if key=='wiggleB':
+    key='wiggle'  # Already exercised by the intermittent-contact test.
+   else:
+    trial(key,extra,*prefix,*nav(5),*ops,end)
+   x,y,width,pitch=(35,84,79,20) if mode=='cable' else (30,82,29,18)
+   for pin,col in enumerate(colors,1):
+    row=y+(pin-1)*pitch
+    for dy in range(8):
+     for dx in range(width):
+      white=pin in (1,3,5,7) and 1<=dy<=6 and (dx-1)%14<7
+      expected=rgb(0xffff if white else col)
+      assert frames[key].getpixel((x+dx,row+dy))==expected,(key,pin,dx,dy)
 def lp(page):
  def op(a,c,w,g,call,d,p,dr):
   a.reg.update({0:0x1000,1:0x24,4:0x1e1,5:0x1e1,9:512,10:0x7403,14:6})
@@ -125,6 +146,7 @@ def group(i):
   trial('battery9',extra,*nav(0),power,end)
  elif i==1:
   trial('wiggle',extra,*nav(5),wireloop,end)
+  check_wire_bars()
   trial('pulse',extra,pulse,end)
  elif i==2:
   for j in [1,2]:trial('link9_'+str(j),extra,*nav(1),lp(j),end)

@@ -65,6 +65,8 @@ def check():
     assert data["images"]["rx"]==data["rx"]["paired"]["rx"]==data["rx"]["results"]["sha256"]
     assert data["rx"]["paired"]["phaseCases"]==1600
     assert len(data["sound"]["events"])==25 and data["sound"]["sha256"]==data["images"]["tx"]
+    assert len(data["wire_bars"]["screens"])==6 and data["wire_bars"]["stripe_px"]==7
+    assert sum(data["tx_groups"].values())==138
     print("PASS:",len(bundle),"public files, eight PDFs, links, source syntax, validation record.")
     return sorted(bundle)
 if __name__=="__main__":check()

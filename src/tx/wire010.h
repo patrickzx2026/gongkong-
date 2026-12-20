@@ -1,3 +1,10 @@
+// T568A and T568B both stripe pins 1, 3, 5 and 7. Keep the shield solid.
+static void wire_bar(U pin,int y,int compact){
+ int x=compact?30:35, width=compact?29:79;
+ box(x,y,width,8,stripe(pin));
+ if(pin<8 && !(pin&1))
+  for(int dx=1;dx+7<width;dx+=14)box(x+dx,y+1,7,6,FG);
+}
 static void clear_tests(void){
  X.tests=X.failed=0;for(int j=0;j<9;j++){X.fail[j]=0;X.base[j]=0;}
 }
@@ -20,7 +27,7 @@ static void wiggle(void){
  for(U j=0;j<9;j++){
   int y=78+j*18;
   if(j==8)t(14,y,"S",FG);else num(14,y,j+1,FG);
-  box(32,y+4,18,8,stripe(j));
+  wire_bar(j,y+4,1);
   if(!X.tests)continue;
   U v=map(j),f=X.fail[j],c=f?YEL:GREEN;
   if(v&&v<=9)num(69,y,v,c);else t(69,y,v==11?"SC":v==10?"?":"X",j==8&&!v?GRAY:RED);

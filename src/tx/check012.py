@@ -1,4 +1,4 @@
-"""Additional independent offline checks for the TX 012 build."""
+"""Additional independent offline checks for the TX 013 build."""
 from pathlib import Path
 w=Path(__file__).resolve().parent
 from pathlib import Path
@@ -57,11 +57,13 @@ class Device:
 
 from aap209 import stock
 old=stock()
-aap=(W/'2.0.9-aap-012/baseline/LPM-10A_TX_V2.0.9_260907.bin').read_bytes()
-o=W/'2.0.9-aap-012'
+aap=(W/'2.0.9-aap-013/baseline/LPM-10A_TX_V2.0.9_260907.bin').read_bytes()
+o=W/'2.0.9-aap-013'
 image=(o/'candidate.dat').read_bytes()
 sym,sites=json.loads((o/'candidate.json').read_text())
-assert len(image)==393216 and image[:0x1400]==aap[:0x1400] and b'2.0.9-aap-012' in image
+assert len(image)==393216 and image[:0x1400]==aap[:0x1400]
+assert image.count(b'2.0.9-aap-013')==2 and b'2.0.9-AAP-013' in image
+assert b'2.0.9-aap-012' not in image and b'2.0.9-AAP-012' not in image
 assert len([p for p,v in sites.items() if v=='8192 ring'])==11
 d=Device(image); cpu=d.c
 cpu.mem_write(0x2000015f,b'\x32')
@@ -116,5 +118,5 @@ for idx in [0,1,118,119,120,8191]:
  assert cpu.mem_read(ram+0x2a84,120)==(ring+ring)[8192+idx-119:8192+idx+1]
 assert cpu.mem_read(ram+0x2441,1539)==b'\x7e'*1539
 r=dict(sha256=sha(image),ring=8192,wrap_checked=True,adc_block=history,random_adc=125,ram_bytes=d.call(sym['ram_size'],[]),rle_pixels=36960)
-(o/'audit12.json').write_text(json.dumps(r,indent=2))
+(o/'audit13.json').write_text(json.dumps(r,indent=2))
 print(r)

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
 TX = "LPM-10A_TX_V2.0.9_260907.bin"
-GOLD = {"tx": "96cda4456b2e0a3f33a4b9bee326725b83142da89cef136daeb97ff4330c7a39",
+GOLD = {"tx": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
         "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec"}
 
 def sha(path):
@@ -60,7 +60,7 @@ def main():
         shutil.copytree(ROOT/"src"/folder, work/folder)
         if k=="tx":
             run(folder,"-c","from aap012 import *; b,s,p=build(); (OUT/'candidate.dat').write_bytes(b); (OUT/'candidate.json').write_text(json.dumps((s,p)))")
-            images[k]=work/folder/"2.0.9-aap-012/candidate.dat"
+            images[k]=work/folder/"2.0.9-aap-013/candidate.dat"
         else:
             run(folder,"build.py")
             images[k]=work/folder/"test.dat"

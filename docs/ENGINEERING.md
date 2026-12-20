@@ -12,13 +12,15 @@
 | RX image | [builder](../src/rx003/build.py), [code](../src/rx003/aap.c) | RX address = 0x08005800 + offset. The state at 0x200005fc must end before 0x20000630. |
 | Pair | [public test](../tests/core.py), [full test](../src/rx003/paired.py) | Keep the ordinary Digital pattern and avoid early Smart Scan false lock. |
 
-The TX scripts reconstruct 001–004 in memory before applying the 012 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 012. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 3,407 and 1,801 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
+The TX scripts reconstruct 001–004 in memory before applying the 013 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 013. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 3,411 and 1,801 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
 
 ## Three measurement cases
 
 ### A plug that passes on the second try
 
 [Wire test](../src/tx/wire010.h) compares each cycle to the straight-through map. Wiggle also checks changes relative to the first result. On the [example screen](screens/wiggle.png) pin 3 has FIRST = END = 3 but ERR = 1. The error survives recovery. Reproduce in `pro012.py` with `wireloop`. A short fault entirely between samples may be missed.
+
+In `pro012.py`, `check_wire_bars` checks every pixel of all nine bars for T568A and T568B in Cable Test, Repeat RX and Wiggle RX. The bars are 79 or 29 pixels wide. On pins 1, 3, 5 and 7 the fill alternates between white and the pair color every seven pixels.
 
 ### A dip between two equal cursor readings
 
