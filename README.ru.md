@@ -15,12 +15,30 @@
 
 Распакуйте ZIP, откройте **INSTALL.txt** и скопируйте BIN под исходным именем. Если на щупе уже стоит RX 003, обновите только TX.
 
-## Три примера из эмулятора
+## Сравнение экранов
 
-| Wiggle RX | PoE Scope · Dips | Link Quality |
+Кадры эмулятора, 240 × 320. В каждой паре слева заводская TX 2.0.9, справа AAP TX 012.
+
+| FNIRSI 2.0.9 | AAP TX 012 | FNIRSI 2.0.9 | AAP TX 012 |
+|:---:|:---:|:---:|:---:|
+| **Распиновка**<br>![FNIRSI 2.0.9 · Распиновка](docs/screens/fnirsi_wire.png) | **Распиновка**<br>![AAP TX 012 · Распиновка](docs/screens/en_rx.png) | **Главное меню**<br>![FNIRSI 2.0.9 · Главное меню](docs/screens/fnirsi_menu.png) | **Главное меню**<br>![AAP TX 012 · Главное меню](docs/screens/tile01.png) |
+| **Поиск кабеля**<br>![FNIRSI 2.0.9 · Поиск кабеля](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 012 · Smart Scan](docs/screens/smart_auto.png) | **Поиск порта**<br>![FNIRSI 2.0.9 · Поиск порта](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 012 · Flash · Custom](docs/screens/pulse.png) |
+| **Длина пар**<br>![FNIRSI 2.0.9 · Длина пар](docs/screens/fnirsi_length.png) | **Длина пар**<br>![AAP TX 012 · Длина пар](docs/screens/aap_length.png) | **Скорость**<br>![FNIRSI 2.0.9 · Скорость](docs/screens/fnirsi_speed.png) | **Скорость**<br>![AAP TX 012 · Скорость](docs/screens/en_stock_speed.png) |
+| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 012 · PoE](docs/screens/en_stock_poe.png) | **Настройки**<br>![FNIRSI 2.0.9 · Настройки](docs/screens/fnirsi_settings.png) | **Система**<br>![AAP TX 012 · Система](docs/screens/open11.png) |
+
+**Length** · Одинаковые входные данные. На паре 1–2 заводской экран показывает 13 м, AAP — 12,5 м.
+
+### Дополнительные экраны AAP
+
+| Cable Diag | Link Monitor | Link Quality |
 |:---:|:---:|:---:|
-| ![Жила 3, один сбой за три цикла](docs/screens/wiggle.png) | ![Журнал просадок PoE](docs/screens/live_dips.png) | ![Статистика IDLE за 301 секунду](docs/screens/quality301.png) |
-| Контакт на жиле 3 восстановился. `ERR 1` за 3 цикла. | 48,34 → 41,89 В. Восстановление за 15 мс. | 13 ошибок IDLE за 301 с. Обрывов — 0. |
+| ![AAP · Cable Diag](docs/screens/tdr.png) | ![AAP · Link Monitor](docs/screens/link9_1.png) | ![AAP · Link Quality](docs/screens/quality301.png) |
+| Пара 4–5 короче медианы на 11,50 м. | 1000 → 100 Мбит/с, обрыв, восстановление за 1 с. | 13 ошибок IDLE за 301 с. Обрывов — 0. |
+
+| PoE Scope | PoE Scope · Dips | System Info · Battery |
+|:---:|:---:|:---:|
+| ![AAP · PoE Scope](docs/screens/live_scope.png) | ![AAP · PoE Scope · Dips](docs/screens/live_dips.png) | ![AAP · System Info · Battery](docs/screens/battery9.png) |
+| Курсоры A/B. Интервал 280 мс. | 48,34 → 41,89 В. Восстановление за 15 мс. | 64 замера. Размах 240 мВ. |
 
 [Разбор измерений](docs/ENGINEERING.ru.md) · [Вкладыш](docs/pdf/ru/02_Case_90x160mm.pdf) · [Наклейка TX](docs/pdf/ru/03_TX_47x118mm.pdf) · [Наклейка RX](docs/pdf/ru/04_RX_120x20mm.pdf)
 
