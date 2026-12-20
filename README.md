@@ -1,6 +1,6 @@
 # LPM-10A AAP
 
-[Русский](README.ru.md) · [Field guide](docs/pdf/en/01_LPM-10A_AAP_015_003_EN.pdf) · [Build and test](docs/DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [![Emulator checks](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
+[Русский](README.ru.md) · [Full guide · 20 pages](docs/pdf/en/01_LPM-10A_AAP_015_003_EN.pdf) · [Build and test](docs/DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [![Emulator checks](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
 **FNIRSI LPM-10A · AAP firmware by [A.A. Penkovskiy](https://t.me/tlk888).** Cable tracing, intermittent contact testing, PoE startup capture and gigabit link monitoring.
 

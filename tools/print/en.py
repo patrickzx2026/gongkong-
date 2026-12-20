@@ -1,6 +1,6 @@
 """Build the EN print set with ReportLab. Run on Windows with local font files."""
 lang='en'
-pages=12
+pages=20
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
@@ -173,132 +173,263 @@ def minirow(i,x,y,title,desc,desc2):
 def colorrow(i,x,y,ww,hh):
  if i%2==0:b(x,y,ww,hh,L,.5)
 
-start(f'01_LPM-10A_AAP_015_003_{lang.upper()}.pdf',210,297,'TX 015 and RX 003   /   '+lang.upper())
-def tr(en,ru):return en if lang=='en' else ru
-page('',tr('Field guide','Полевое руководство'),'')
-b(0,0,210,297,N)
-b(16,14,5,5,A,.6);b(17.5,15.5,2,2,N)
-t(26,14.4,tr('AAP    /    FIELD GUIDE','AAP    /    ПОЛЕВОЕ РУКОВОДСТВО'),11,'B',W)
-t(194,14.4,'TX 015    +    RX 003     /     '+lang.upper(),11,'B',C,a='r')
-line(16,27,194,27,'#385768')
-t(15,41,'LPM-10A',50,'B',W)
-t(16,66,tr('Cable tracing and network diagnostics','Поиск и диагностика кабеля'),20,'S',C)
-for j,(im,lab) in enumerate(zip(['tile00','live_scope','quality301'],['01   /   Scan','02   /   PoE Scope','03   /   Link Quality'])):
- x=16+j*62
- b(x,96,54,76,'#396071',2)
- screen(im,x+2,100,50,False)
- t(x+27,178,lab,11,'B',W,54,'c')
-line(16,200,194,200,'#385768')
-for x,k,v in [(16,'TRANSMITTER   /   TX','2.0.9-aap-015'),(109,'RECEIVER   /   RX','3.0.1-aap-003')]:
- t(x,212,k,10,'B',C)
- t(x,221,v,19,'B',W)
-t(16,256,'A.A. Penkovskiy     /     @tlk888',12,'S',W)
-line(16,268,194,268,'#385768')
-t(16,276,tr('Independent firmware project','Независимый проект прошивки'),10,'S',C)
-t(194,276,'FNIRSI LPM-10A',10,'B',W,a='r')
-def field(section,name,intro,images,caps,rows,tip,more,warn=False):
- page(section,name,intro)
- trio(images.split(),caps.split('|'),54,46)
- table(133,['Control or field','How to use it'],[45,133],rows,[20]*len(rows),10.65,4.9)
- note(229,tip,more,warn)
-page('Overview   /   Contents','What AAP adds','TX 015 builds on the LPM-10A 2.0.9 transmitter. RX 003 uses the 3.0.1 receiver base. Select a row to jump to a task. All displays in this guide are emulator examples.')
-items=[
-('Find the right jack','Twelve tiles, three pages, a green port marker and a single System menu.'),
-('Trace a cable','Smart Scan uses one code. Digital and six Analog frequencies remain available.'),
-('Control the probe','Use Direct for live audio, adjust volume and pitch or switch to WideScan.'),
-('Set up RX','Count beeps to set sensitivity, automatic search, power and sound.'),
-('Check terminations','Read the wire map. Catch intermittent connections with Repeat RX or Wiggle RX.'),
-('Measure pair lengths','Choose units, check repeatability, compare pair spread and calibrate NVP.'),
-('Find a switch port','Select a Flash pattern or read speed, duplex and link events.'),
-('Assess link quality','Choose a 1, 5 or 15 minute chart and inspect IDLE error bursts.'),
-('Inspect PoE','Check polarity and class changes, measure the startup interval and inspect dips.'),
-('Configure TX','Select the interface language, check firmware and monitor battery voltage.')]
-table(55,['Task','What to look for','Page'],[48,111,19],[(k,v,str(i+3)) for i,(k,v) in enumerate(items)],17,10.45)
-for i in range(len(items)):link(64+i*17,17,i+3)
-note(242,'Before using this guide','This is an independent project. Check your hardware revision and installed versions. USB recovery has not been verified. A software model cannot establish electrical accuracy or compatibility with a specific device.',True)
-field('TX   /   Navigation','Find the right jack','Select a tile with the arrow keys. Press [M] to open it and [Power] to return. During Scan, the first press of [Power] stops transmission.',
- 'tile00 tile05 tile10','1   /   Trace and test|2   /   Length and PoE|3   /   Link and system',[
- ('Top edge','Use the top end jack for Scan. The green bar at the top points to it before the test starts.'),
- ('Upper side','Cable Test and QC Test use the upper side jack. Look for the upper green marker on the right.'),
- ('Lower side','Use the lower side jack for Flash, Length, Cable Diag, PoE, PoE Scope, Speed, Link Monitor and Link Quality.'),
- ('System','No cable is needed. Open System Info, Settings or AAP Settings. Press [Power] to go up one level.')],
- 'Tile labels and status LED','XT marks extended stock tools. AAP marks new tools. The LED below the screen is blue while waiting, green for success and red for faults. It blinks during continuous tests. In Flash it follows the dot on the screen.')
-field('TX + RX   /   Scan','Trace a cable in a bundle','Open Scan. Connect the cable to the top end jack. Use ↑ ↓ to select the signal and [M] to start or pause. Check for RUN. Hold [M] to view generator details.',
- 'smart_auto generator analogdiag','Smart Scan running|Digital receiver mode|400 Hz for WideScan',[
- ('Digital','Choose Digital on the probe for an initial check on a known cable.'),
- ('Smart Scan','Keep RX in Digital. The transmitter uses one fixed code. Auto on this screen requires no pairing and does not enable automatic search on the probe.'),
- ('Analog','Use ← → to change the modulation frequency. Use Analog on the probe for 817 or 825 Hz. For 400, 1000, 2000 or 3000 Hz use WideScan.'),
- ('Locate → Isolate','Sweep the bundle in Locate. If nearby cables also respond, change RX menu item 1 to Isolate and compare the cables at the same distance.')],
- 'How to narrow down the signal','Isolate raises its threshold after a strong signal. The peak is held for up to 0.6 s. Move away for about a second to start again. A low tone indicates lost Smart Scan lock. Nearby TX 015 units share the same code. Run one at a time.')
-page('RX   /   Controls','Listen to the line','Press [SCAN] briefly to change mode. In Direct the pitch follows the actual signal. In Digital and Analog you choose the pitch of the alert.')
-for j,(name,desc) in enumerate([('Digital','Digital + Smart Scan'),('Analog','817 or 825 Hz'),('Direct','Live line audio')]):
- x=16+j*62;b(x,55,54,24,N,1.8);t(x+27,59,name,13,'B',C,a='c');t(x+27,69,desc,10,'S',W,a='c')
- if j<2:arr(x+55,67,6)
-table(91,['Key','Action outside the menu'],[49,129],[
- ('Hold SCAN','Hold for at least 0.6 s to enter or leave WideScan. Tap SCAN in WideScan to clear the lock.'),
- ('Light + SCAN / NCV','Hold Light, then immediately press SCAN for louder or NCV for quieter. Six gain levels are available.'),
- ('Light + Power','Cycle 600, 1000, 1500, 2000 and 2500 Hz. Digital and Analog store separate tones.'),
- ('Light','Cycle bright, economy, flashing and off. After five seconds the next tap turns the light off.'),
- ('Power','Tap to see battery level. One to five green flashes indicate increasing voltage. Red indicates below about 3.55 V. Hold to shut down.'),
- ('NCV','Press to cycle Normal, Sensitive, Stable and Localization, indicated by one to four beeps. Press SCAN to return.')],19)
-block(16,220,'Signal feedback','A stronger signal gives faster beeps and longer SCAN flashes. Skipped flashes indicate a less reliable code. Direct applies gradual limiting to strong peaks while retaining weak audio.',178,26)
-note(249,'NCV limitation','A silent probe cannot establish that a conductor is free of voltage. Treat NCV as an indication only.',True)
-page('RX   /   Settings','Use the eight-item audio menu','In Digital or Analog, hold Light alone for 1.5 s, then release. One beep means item 1. Let each sequence finish before pressing another key.')
-for j,(k,v) in enumerate([('SCAN','Next item'),('NCV','Change value'),('Power','Read value'),('Light','Leave menu')]):
- x=16+45*j;b(x,55,43,18,P,1);t(x+21.5,58,k,12,'B',T,a='c');t(x+21.5,65,v,10,'S',N,a='c')
-table(81,['Item','Count the beeps after NCV or Power'],[48,130],[
- ('1   Sensitivity','1 Locate for general tracing. 2 Isolate for closer selection in a bundle.'),
- ('2   Auto search','1 off. 2 alternate between Digital and Analog while no signal is detected.'),
- ('3   Auto off','1 to 5 select 5, 10, 15, 30 minutes or disabled. Three beeps give a ten-second warning.'),
- ('4   Startup','1 audible greeting. 2 quiet startup.'),
- ('5   System sound','1 full, 2 half, 3 quarter volume. NCV retains its own alert level.'),
- ('6   Mode beep','1 off. 2 on.'),
- ('7   Build','Tap Power. Three beeps identify RX 003.'),
- ('8   Reset','NCV resets the settings immediately and closes the menu. Use Light to leave without resetting.')],17)
-note(234,'Example • switch from Locate to Isolate','Enter the menu at item 1 and tap Power. If you hear one beep, press NCV and wait for two. If you hear two already, keep that selection. Press Light to exit. Hold Power for normal shutdown to save settings when the battery is sufficiently charged.')
-field('TX   /   Cable Test','Find intermittent contacts','Disconnect both ends from network equipment. Connect the upper side jack to one end and RX to the far end. Select RX with ← → and press [M].',
- 'en_rx wiggle open02','Straight-through wiring|Recovered pin 3|T568B orientation',[
- ('Pin / End / ADC','Pin is the local pin. End is the detected remote contact. Green matches, yellow indicates a different number. ADC is the median of 11 readings.'),
- ('X / S / ? / SC','X means no contact. Missing shield S is normal on unshielded cable. A question mark flags ambiguity. SC suggests a possible short. Recheck with RX.'),
- ('Repeat RX','When stopped use ↑ ↓ to select a loop. [M] starts or pauses it. Repeat checks against straight-through wiring. Hold [M] to clear the counters.'),
- ('Wiggle RX','Gently move one plug at a time. This test also compares against the first map. Here pin 3 recovered, but ERR still records one fault in three cycles.')],
- 'Before replacing a plug','Use QC Test to check the wire order against the displayed T568B orientation. A crossover cable will produce consistent differences. Switch mode is affected by the electronics at the far end. Confirm the map with RX.')
-field('TX   /   Length and Cable Diag','Measure and compare pairs','Use the lower side jack. Length shows individual tests. Cable Diag collects independent sets of four readings and applies the NVP and ZERO corrections.',
- 'unit_CM2 en_diag tdr','Last five tests|Four readings per pair|Pair spread',[
- ('Length','Select M, CM or IN with ← →. Metres are the default. Press [M] to test and ↑ ↓ to see Median and Range. Changing units does not improve accuracy.'),
- ('Cable Diag','Press [M] and wait for 4/4. Use ↑ for looping and [M] to stop after the set. Use ← → for median and span or minimum and maximum.'),
- ('Pair spread','Press ↓. DELTA M compares a pair with the median of usable pairs. A difference greater than both 2 m and 10% is highlighted. It cannot identify a fault type.'),
- ('Calibration','Use a known cable with three or more good readings on at least three pairs. In System → AAP Settings set REF M and adapter offset ZERO M, then select APPLY REF and press [M].')],
- 'Read the example','The middle screen flags a 1.20 m spread on pair 1–2 and only two valid readings on pair 4–5. In a separate test on the right, pair 4–5 is 11.50 m below the median. Check both terminations before drawing conclusions.')
-field('TX   /   Ethernet','Find a port and check the link','Use the lower side jack. Flash helps identify the switch port. Speed shows a single negotiation. Link Monitor keeps watching while you inspect its pages.',
- 'pulse en_stock_speed link9_1','Flash • custom pause|Negotiated link|Most recent events first',[
- ('Flash','Use ← → for Normal, Double, Triple, Slow or Custom. In Custom, ↑ ↓ sets the pause from 1 to 9 s. The dot shows local link state. The switch LED may lag.'),
- ('Speed','Press [M] to measure. Use ↑ ↓ for PHY details. Peer lists advertised modes. The negotiated rate is not a file transfer benchmark.'),
- ('Monitor 1/4 and 2/4','Use ← → for pages. Drops counts outages. Downtime shows total time offline. Use ↑ ↓ on page 2 to scroll through the last 16 events.'),
- ('Monitor 3/4 and 4/4','Compare advertised modes. On 4/4 use ↑ ↓ to set the alert target to Auto, 100 or 1000 Mbps. Press [M] for sound. Hold [M] to reset. The ports negotiate speed.')],
- 'Read events from the bottom up','In this example the link went from 1000 to 100 Mbps, then went down. The next UP event shows a 1000 ms wait for the gigabit link to return. Brief outages between polls may go undetected.')
-field('TX   /   Link Quality','Read the gigabit error chart','Open Link Quality from its own tile. Use the lower side jack and a gigabit link. Press ← → to change pages, [M] to toggle sound and [Power] to end the session. Hold [M] to reset statistics.',
- 'quality_summary quality301 quality_log','1/4   Summary|2/4   Chart|4/4   Burst log',[
- ('1/4   Summary','Clean and Best show the current and longest error-free intervals in seconds. RX ER + is a separate counter. Use ↑ ↓ to set the alert to 1, 5 or 20 IDLE errors per 500 ms poll.'),
- ('2/4   Chart','Use ↑ ↓ for 1, 5 or 15 minutes. Each column spans 1, 5 or 15 seconds. Green means zero errors, yellow shows errors and gaps mark missing data.'),
- ('3/4   PHY','Check speed, duplex, MDI/MDIX, polarity and receiver status at both ends of the line.'),
- ('4/4   Burst log','Read the raw PHY registers and drop count. Scroll with ↑ ↓ to see when each burst started and how many IDLE errors it contained.')],
- 'What 13 IDLE errors mean','The example shows 13 errors in 301 seconds, an average of 2.6 per minute. Three occurred in the last minute. The link stayed up. Measure packet loss separately. Compare the same port with another cable for the same duration.')
-field('TX   /   PoE and PoE Scope','Read PoE startup and dips','Use the lower side jack. Open PoE to check polarity and class. Hold [M] to open the scope or start directly from PoE Scope. Hold [M] to cycle its three pages.',
- 'en_stock_poe live_scope live_dips','First class reading|Voltage over time|Dip history',[
- ('Span / Protocol','A uses pins 1,2 and 3,6. B uses 4,5 and 7,8. In the example A +12 −36 identifies positive pins 1 and 2 and negative pins 3 and 6.'),
- ('Class / Trace / Prev','Class shows initial and latest codes. OK needs eight identical samples. Trace lists up to eight changes with newest on the right. Prev lists earlier connections.'),
- ('Graph 1/3','[M] selects cursor A or B. Move with ← → and zoom with ↑ ↓. DT MS is elapsed time, STEPS is sample distance and DV is voltage B minus A.'),
- ('Summary and dips','Page 2 tracks voltage after the first 40–62 V reading. Page 3 logs six dips of at least 3 V. MS shows recovery time. A dash means recovery is pending.')],
- 'Capture before reconnecting','The example falls from 48.34 to 41.89 V and recovers within 15 ms. Unplugging can itself cause a dip. A new power session clears the log. The displayed class does not establish available power under load. This mode does not measure current.',True)
-field('TX   /   System','Settings and battery history','Open System on the third page. Select a row with ↑ ↓ and press [M]. Press [Power] once to return to that row, then again for the main menu.',
- 'open11 en_settings battery9','System|AAP Settings|Battery history',[
- ('System Info','Press [M] to refresh PHY ID and uptime. If the ID is unavailable, try Speed and check again. Use ← → to view up to 64 battery samples at intervals of at least 5 s.'),
- ('Settings','Select English or Russian in Language. Set brightness, volume and auto off. About shows 2.0.9-aap-015 and a QR code for the GitHub repository.'),
- ('AAP Settings','Set the same system language, T568A/B colours, NVP, ZERO and Analog frequency. These settings, the alert toggle and speed target survive normal shutdown. Logs and Flash pattern are temporary.'),
- ('Battery','Three readings below 3150 mV at least 0.9 s apart start a 30 s shutdown countdown. Charging or recovery to 3250 mV cancels it. One low sample is insufficient.')],
- 'Field notes and feedback','For a useful report include the hardware revision, TX and RX versions, exact button sequence, cable and switch model. Mark emulator results separately from device observations. Remove personal data and never attach firmware files. Project contact • A.A. Penkovskiy / @tlk888.')
-assert pn==12
+start('01_LPM-10A_AAP_015_003_EN.pdf',210,297,'TX 015 and RX 003 field guide')
+page('','Field guide','')
+b(0,0,210,62,N)
+b(16,12,6,6,A,1);b(17.7,13.7,2.6,2.6,N)
+t(26,13,'AAP     /     FIELD GUIDE',10.8,'B',W)
+t(194,13,'SMART SCAN     /     EN',10.8,'B',C,a='r')
+line(16,24,194,24,'#365262')
+t(15,29,'LPM-10A',42,'B',W)
+t(16,48,'Cable tracing and diagnostics',20,'S',C)
+c.drawImage(str(shots.parent/'artwork/LPM-10A-kit.png'),14*mm,53*mm,182*mm,182*mm,mask='auto')
+b(54.7,120,33.9,51,N)
+screen('tile00',54.77,122.4,33.8,False)
+b(0,244,210,53,N)
+for mid,u,v in [(79,'TRANSMITTER   /   TX','2.0.9-aap-015'),(144,'RECEIVER   /   RX','3.0.1-aap-003')]:
+ b(mid-5,244,10,1.3,A)
+ t(mid,251,u,10,'B',C,a='c');t(mid,258,v,18,'B',W,a='c')
+line(16,273,194,273,'#365262')
+t(16,280,'Firmware by A.A. Penkovskiy     •     @tlk888',9.7,'S',W)
+t(194,280,'Custom firmware',9.7,'S',W,a='r')
+
+page('Overview   /   Contents','What AAP adds','AAP builds on stock TX 2.0.9 and RX 3.0.1. Select a row to jump to the corresponding section.')
+rows=[
+('TX menu','Stock tool tiles','12 tiles across three pages. A green bar identifies the jack before you open a tool.','03'),
+('Tracing','Basic tracing','Smart Scan with one code, six Analog frequencies and Isolate for tracing in bundles.','04–05'),
+('RX controls','Scan, light and NCV keys','Volume, individual tones, WideScan, live audio in Direct and eight menu items.','06–07'),
+('Wire map','Continuity test','T568A/B maps and repeated tests. Wiggle RX records intermittent contacts.','08–09'),
+('Length','Metres, yards and inches','M, CM, IN. Five-test history, four readings per run, pair comparison and calibration.','10–11'),
+('Ethernet','Link speed and port flashing','Negotiation details, five Flash patterns, outage log and gigabit error chart.','12–15'),
+('PoE','Voltage and class','Class history, startup chart with cursors, summary and a log of the last six dips.','16–17'),
+('System','Settings and battery','Saved settings, voltage history and filtering of brief voltage dips before shutdown.','18–19'),
+('Checks','By symptom','Steps to take when a signal or reading is missing.','20')]
+table(55,['Task','Stock firmware','AAP firmware','Page'],[35,40,84,19],rows,[20,20,20,20,20,20,20,20,14],10.1,4.52)
+for i,r in enumerate(rows):link(64+i*20,20 if i<8 else 14,int(r[3][:2]))
+note(245,'Reading the examples','The screenshots come from the TX 015 emulator. The examples use simulated readings.')
+page('TX   /   Navigation','Main menu and jacks','Use the arrows to select a tile. Press [M] to open the tool and [Power] to return to the tile. While Scan is transmitting, the first press of [Power] stops the signal.')
+trio(['tile00','tile05','tile10'],['1   /   Trace and test','2   /   Length and power','3   /   Link and system'])
+for k,idx in enumerate([4,10,12]):link(54,77,idx,17+61*k,54)
+title(137,'Where to connect the cable')
+table(150,['Green bar','Transmitter jack','Tools'],[43,53,82],[
+('Top','Top edge','Scan in all transmit modes'),
+('Upper right','Upper side','Cable Test and QC Test'),
+('Lower right','Lower side','Flash, Length, Cable Diag, PoE, PoE Scope, Speed, Link Monitor and Link Quality'),
+('No bar','No cable needed','System → System Info, Settings, AAP Settings')],[14,14,19,15],10.3)
+split(226,('Tile labels','XT marks stock tools with extra features. AAP marks new tools.'),('LED below the screen','Blue indicates waiting or measuring, green success and red a fault. The LED blinks during continuous tests.'))
+t(16,261,'System settings and language',11,'B',T);t(194,261,'Go to page 18  →',11,'B',T,a='r');link(257,13,18)
+page('TX + RX   /   Tracing','Scan • choose a signal','Start with a known cable. Check that the probe picks up Digital first. Change one setting at a time to distinguish a weak signal from a setup error.')
+screen('scan_a',18,55,53)
+step(81,55,1,'Connect the transmitter','Open Scan. Plug the cable into the top jack indicated by the green bar.')
+step(81,80,2,'Select a tracing mode','Use ↑ ↓ to select the row. In Analog, use ← → to change frequency. In Digital and Smart Scan, these keys show signal details.')
+step(81,107,3,'Start transmitting','Press [M]. The timer at the top shows minutes and seconds of transmission. Press [M] again to pause.')
+table(134,['Transmitter','Receiver','When to use it'],[52,38,88],[
+('Digital','Digital','Quick check on a familiar cable.'),
+('Smart Scan • Auto','Digital','Tracing a cable in a bundle. See page 5 for sensitivity settings.'),
+('Analog • 825 or 817 Hz','Analog','Compare two nearby frequencies with the probe dial in the same position.'),
+('Analog • 400, 1000, 2000 or 3000 Hz','WideScan','Try additional frequencies. Hold [SCAN] on RX for at least 0.6 s.')],[12,15,15,16],10.4)
+screen('analogdiag',18,209,43)
+block(70,208,'Hold [M] to view GENERATOR','Hold again to return to Scan. In this example CARRIER is about 454 kHz, MODULATION is 400 Hz and RX MODE recommends WideScan.',124,31)
+block(70,242,'Tracing frequency and probe tone','The probe sets the pitch of Digital and Analog alerts. Select a tone on RX. In Direct, the pitch follows the received signal.',124,32)
+
+page('TX + RX   /   Smart Scan','Find a cable in a bundle','Select Smart Scan on TX and Digital on RX. All transmitters in this version use one code. The receiver recognises it automatically.')
+screen('smart_auto',18,55,53)
+step(81,55,1,'Start the signal','Use the top jack. Press [M] and check for RUN at the bottom of the display.')
+step(81,81,2,'Narrow down the group','Start in Locate. Move slowly along the bundle. As the probe approaches the cable, the beeps get faster and the SCAN flashes last longer.')
+step(81,109,3,'Isolate the cable','Select Isolate in RX menu item 1. Find the strongest signal, then compare adjacent cables at the same distance.')
+title(139,'How Isolate works')
+b(16,151,178,42,L,2)
+for i,(key,hgt,cap) in enumerate([('1',8,'Weak response'),('2',21,'Strong signal'),('3',6,'Nearby pickup')]):
+ x=46+59*i
+ for j in range(5):b(x-13+5.4*j,179-hgt*(1-abs(2-j)*.12),4.4,hgt*(1-abs(2-j)*.12),T if i==1 else '#89A4B3',.55)
+ t(x,183,cap,10,'B',N,54,'c')
+line(76,168.5,190,168.5,O,.45)
+t(187,162,'Raised threshold',9.4,'B',O,a='r')
+split(200,('Peak hold • 0.6 seconds','A strong signal raises the threshold to half its amplitude if the threshold was lower. Move away for about a second to start a new search.'),('Signal loss','A low tone indicates lost Smart Scan lock. It sounds about 0.53 s after the last frame in Locate and 0.30 s in Isolate.'))
+note(239,'What Auto means on TX','Smart Scan uses one code. RX menu item 2 controls a separate search that alternates Digital and Analog when the signal disappears. You can leave it off for Smart Scan. When two kits are in use nearby, run one transmitter at a time.',True)
+page('RX   /   Controls','Using the probe','The probe gives feedback through sound and the SCAN LED. The shortcuts below apply outside the audio menu. The next page describes the menu controls.')
+title(54,'Tap [SCAN] to change mode')
+for i,(s,desc) in enumerate([('Digital','Digital code and Smart Scan'),('Analog','825 or 817 Hz modulation'),('Direct','Hear the signal pitch')]):
+ x=16+i*62;b(x,65,54,22,N,2);t(x+27,68,s,13,'B',C,a='c');t(x+27,77,desc,9.7,'S',W,52,'c')
+ if i!=2:arr(x+55,76,6)
+path([(167,87),(167,92),(43,92),(43,88)],T,.5);path([(41,89),(45,89),(43,86.8)],T,0,True)
+para(16,97,'Hold [SCAN] for at least 0.6 s to enter WideScan. Tap [SCAN] to clear the lock or hold it to exit. The probe searches for a frequency without displaying a numeric value.',limit=114)
+title(116,'Sound, light and battery check')
+table(127,['Buttons','Action'],[57,121],[
+('Light + SCAN','Raise volume. Hold the light button and immediately press the second key.'),
+('Light + NCV','Lower volume. The six amplitude steps are 10, 20, 40, 60, 80 and 100%.'),
+('Light + Power','Cycle through 600, 1000, 1500, 2000 and 2500 Hz. Digital and Analog store separate tones.'),
+('Tap Light','Bright → low → pulse → off. After 5 s the next press turns the light off.'),
+('Power while tracing','Check charge. One to five green flashes correspond to 3.55 / 3.69 / 3.79 / 3.91 / 4.05 V. Below 3.55 V the LED flashes red.')],[12,12,16,16,18],10.6)
+split(215,('Signal strength','Closer to the cable, beeps speed up and SCAN flashes last longer. The probe skips some flashes if the code is hard to read.'),('NCV button','Press repeatedly to select a profile. Count the beeps. 1 Normal, 2 Sensitive, 3 Stable, 4 Localization. Press SCAN to return to tracing.'))
+note(250,'NCV limits','All four profiles use experimental thresholds. Silence or an unlit LED cannot confirm that a circuit is safe to touch.',True)
+page('RX   /   Settings','Audio menu • 8 items','In Digital or Analog, hold the light button alone for 1.5 s and release. One beep opens item 1. Wait for each series of beeps to finish and release the keys between presses.')
+for i,(s,v) in enumerate([('SCAN','Next item'),('NCV','Change value'),('Power','Repeat value'),('Light','Exit menu')]):
+ x=16+45*i;b(x,54,43,19,P,1);t(x+21.5,57,s,11.5,'B',T,a='c');t(x+21.5,65,v,9.8,'S',N,42,'c')
+table(79,['Item','After NCV or a short press of Power'],[54,124],[
+('1    Sensitivity','1 — Locate for tracing. 2 — Isolate with a raised threshold and peak hold for up to 0.6 s.'),
+('2    Auto search','1 — off. 2 — alternate Digital and Analog when the signal disappears.'),
+('3    Timer','1 / 2 / 3 / 4 / 5 beeps select 5 / 10 / 15 / 30 minutes or no timeout. A warning sounds 10 seconds before shutdown.'),
+('4    Startup','1 — short beep. 2 — silent startup.'),
+('5    System sound','1 — normal. 2 — half. 3 — quarter. NCV alerts keep their own level.'),
+('6    Mode change','1 — silent. 2 — beep.'),
+('7    Build number','Press Power. Three short beeps identify RX 003.'),
+('8    Reset','NCV resets the settings immediately and closes the menu. Press Light to exit without resetting.')],[17,17,17,14,17,14,14,17],10.6)
+
+block(16,219,'Example • select Isolate','Enter the menu and wait for one beep. At item 1, press Power. If you hear one beep, press NCV and wait for two. If you already hear two, Isolate is active. Press Light to exit.',178,29)
+note(249,'Save settings','With sufficient charge, hold Power for a normal shutdown. The receiver retains volume, mode and other settings across updates. It ignores the old probe number.')
+page('TX   /   Cable Test','Wire map and pinout','Plug the near end into the upper side jack on TX. Connect the far end to RX to check the wire map. Open Cable Test on the first menu page.')
+trio(['en_rx','dup','open'],['Straight through','Ambiguous map','No connection'],54,45)
+para(16,132,'Before starting, use ← → to choose RX or Switch. Press [M] to test and again to repeat. With the test stopped, use ↑ ↓ to select the test mode (page 9).',178,11,5.1,limit=150)
+table(152,['Field','Reading the display'],[42,136],[
+('Pin / End / ADC','Near pin, far-end contact and median of 11 ADC readings. Green indicates matching pin numbers. Yellow indicates a different pin.'),
+('X   /   S','X means no contact. On an unshielded cable this is normal for the shield row S.'),
+('?   /   SC','A question mark indicates an ambiguous or duplicate pin. SC means a low signal and a possible short. Check again with RX.')],[16,13,15],10.3)
+title(211,'Colours by pin number')
+colors=['#EC7618','#158349','#1766BB','#815547']
+for row,seq in enumerate([[0,0,1,2,2,1,3,3],[1,1,0,2,2,0,3,3]]):
+ y=227+row*10;t(16,y+1,'T568B' if not row else 'T568A',11,'B',N)
+ for i,j in enumerate(seq):
+  x=45+18.7*i;col=colors[j];b(x,y,16,6,col,.7)
+  if i%2==0:
+   for m in range(3):b(x+2+5*m,y+.4,2,5.2,W)
+  if not row:t(x+8,y-5.2,str(i+1),9,'B',G,a='c')
+note(249,'Avoid a misleading result','WIRES changes the colour guide. Switch mode displays the path with the lowest reading. Port electronics affect the result. Use RX to verify the pinout.',True)
+
+page('TX   /   Cable Test and QC Test','Catch an intermittent contact','Disconnect both ends from network equipment. Connect one end to the upper side jack on TX and the other to RX. Open Cable Test and use ↑ ↓ while the test is stopped.')
+trio(['open01','wiggle','open02'],['Single test','Wiggle RX  •  pin 3','QC Test  •  crimp'])
+step(16,136,1,'Repeat RX • look for a recurring fault','Press [M] to start. The tester compares each map with a straight-through pinout. A crossover cable will show consistent differences.',178,24)
+step(16,161,2,'Wiggle RX • move the connector','Check one end at a time. Leave RX connected. The tester also compares the map with the first reading, including shield S. Press [M] to pause. Hold [M] to clear results.',178,24)
+step(16,186,3,'Read the result','The middle screen shows three cycles (ALL) and one failure (FAIL). Pin 3 recovered. END matches FIRST, while ERR retains one deviation. A brief break between samples may go undetected.',178,26)
+block(16,214,'QC Test • check wire order','Compare the wires with T568B, matching the connector orientation in the drawing. After crimping again, repeat the wire map test with RX.',178,27)
+note(246,'Audible alerts','In repeat modes, ← → toggle alerts shared by Cable Test and Link Monitor. Key volume in Settings is a separate control.')
+page('TX   /   Length','Length of each pair','Open Length for a quick measurement. Plug the cable into the lower side jack. Use the second page to compare repeated tests.')
+trio(['unit_M1','unit_CM2','unit_IN1'],['M  •  metres','CM  •  history in cm','IN  •  inches'])
+step(16,138,1,'Use ← → to choose the unit','Length opens in metres. In the Unit row M means metres. Press the [M] button below the screen to measure. Switching to CM changes the display unit only.',178,22)
+step(16,162,2,'Repeat the measurement','Use ↑ or ↓ to open the second page. Tests shows the number of manual readings in the five-test window. Press [M] for another reading.',178,22)
+step(16,186,3,'Compare Median and Range','In the middle example, pair 3–6 has a median of 1280 cm and a range of 20 cm. The length is about 12.8 m, with 0.2 m between the highest and lowest readings. A dash means no valid result.',178,24)
+title(212,'One length in three units')
+for i,s in enumerate(['12.5 m','1250 cm','≈ 492 inches']):
+ x=16+i*62;b(x,224,54,15,P,1.5);t(x+27,228,s,15,'B',T,a='c')
+ if i!=2:arr(x+55,231,6)
+note(248,'When to use Cable Diag','If readings vary, one pair disappears or you need to allow for a known adapter length, run a series of four measurements. Cable Diag keeps its own statistics.')
+
+page('TX   /   Cable Diag','Repeatability and pair spread','Use the lower side jack. Press [M] and wait for 4/4. Press ↑ for repeat mode and [M] to stop after the series. Use ← → to switch views and ↓ to open Pair spread.')
+trio(['en_diag','min_max','tdr'],['Median and range','Minimum and maximum','Pair spread'],54,45)
+split(132,('Pair 1–2 • N = 4','Four valid readings. The range is 21.00 − 19.80 = 1.20 m. The tester flags a range above 0.50 m with an exclamation mark.'),('Pair 4–5 • N = 2','Only two of four readings were valid. This also triggers the flag. The tester excludes zero and 65535. Dashes indicate no valid data.'))
+
+title(166,'Reading Pair spread')
+para(16,178,'The calculation requires at least three pairs with three valid readings each. DELTA M is the difference from the median of the qualifying pairs. A yellow flag means the difference exceeds both 2 m and 10% of the median.',178,11,5.1,limit=197)
+b(16,201,178,32,P,1.3)
+t(21,205,'Example  •  pair 4–5',11,'B',T)
+para(21,213,'On the right, pair 4–5 measured 8.40 m against a median of 19.90 m. The difference is −11.50 m. Inspect the connectors and repeat the test. MAX–MIN shows the total spread across pairs.',168,10.6,4.9,limit=231)
+note(241,'Where to calibrate','Find NVP and ZERO in System → AAP Settings (page 18). EXT 84 RAW shows a PHY register word. Its values for opens and shorts remain unverified. Reflection distance alone cannot identify the type of fault.',True)
+page('TX   /   Ethernet','Speed and Link Monitor','Speed shows a single negotiation. If the connection drops intermittently, open Link Monitor and leave it running until the next event.')
+for x,img in [(18,'en_stock_speed'),(111,'en_link')]:screen(img,x,55,50)
+for x,rows in [(73,[('1000 Mbps','Speed'),('Full duplex','Duplex'),('Peer','Port modes'),('MDIX','Crossover')]),(166,[('DROPS','Drops'),('RECONNECTS','Reconnects'),('DOWN MS','Downtime'),('SESSION S','Session, s')])]:
+ for i,(l,v) in enumerate(rows):
+  y=57+i*16;t(x,y,l,9.5,'B',T);para(x,y+5,v,34 if x==73 else 28,9.4,4.35,G)
+split(131,('Speed • lower jack','Press [M]. The peer advertises 10, 100 and 1000 Mbps. The link negotiated 1000 Mbps full duplex. File transfer speed requires a separate test.'),('Link Monitor • session','The tester polls every 500 ms. This example shows one drop and one recovery. Downtime after the first connection totals 1000 ms.'))
+table(166,['Field','Interpretation'],[48,130],[
+('Downshift','Indicates a lower speed during negotiation. Check other evidence before attributing it to a cable fault.'),
+('Speed • ↑ ↓','Page 2 shows the PHY family, role, receiver status and Pause. Both pages use the same reading. Press [M] to repeat.'),
+('Negotiation, ms','Time to establish the link. Speed changes counts changes in the negotiated rate.'),
+('Uptime, %','Percentage of time with an active link. Drops and Reconnects count outages and recoveries.')],[16,18,16,19],10.4)
+note(249,'Investigate occasional outages','Repeat with another cable on the same port. Compare Drops and Downtime over equal periods. Outages shorter than the polling interval may go undetected.')
+
+page('TX   /   Flash','Find a switch port','Plug the line into the lower side jack on TX. Open Flash and start the cycle. Look for a switch port whose LED repeatedly goes dark and lights up again.')
+trio(['flash0','flash2','flash5'],['WAITING  •  waiting','LINK UP  •  connected','LINK OFF  •  pause'],54,46)
+title(135,'The Normal cycle')
+b(16,147,178,38,L,1.5)
+for x,w,bg,s,desc in [(21,68,A,'Wait for link','Up to 4, 8 or 16 s'),(90,51,T,'Link up','About 1.5 s'),(142,47,N,'Pause','About 1 s')]:
+ b(x,153,w,10,bg);t(x+w/2,156,s,10,'B',N if bg==A else W,a='c');t(x+w/2,166,desc,10,'S',N,a='c')
+path([(165,173),(165,178),(55,178),(55,174)],G,.45);path([(53,175),(57,175),(55,172)],G,0,True)
+
+split(191,('CYCLES and LINK MS','CYCLES increments when the link enters the pause. LINK MS shows the time in milliseconds until the tester detected the link.'),('Choose a pattern • ← →','Normal runs one cycle at a time. Double and Triple group two or three flashes together. Groups are separated by a 4 s pause.'))
+para(16,225,'Select Slow for a slower pattern. In Custom, use ↑ ↓ to set a pause from 1 to 9 s in 0.5 s steps. If WAITING persists, check the connection in Speed.',178,11,5.25,limit=245)
+note(248,'Why the dot and the switch LED can differ','The dot follows the local link state on TX, sampled every 500 ms. The switch controls its LED independently, so the flashes may differ in timing.',True)
+
+page('TX   /   Link Monitor','Link status and event log','Connect the cable to the lower side jack. Open Link Monitor and use ← → to change pages. The tester polls every 500 ms. Press [Power] to end the session.')
+trio(['link9_1','link9_3','link9_4'],['2/4  •  events','3/4  •  port modes','4/4  •  speed target'])
+table(135,['Page','What to check'],[48,130],[
+('1/4   Summary','Speed, duplex, drop count and downtime. See page 12 for an example.'),
+('2/4   Events','Use ↑ ↓ to scroll through the last 16 events. DOWN marks an outage, UP a connection and the diamond a speed change. WAIT MS on a new UP event shows the downtime.'),
+('3/4   Modes','Compare speeds and duplex advertised by the tester (LOCAL) and the port (PEER). Check Pause and energy-efficient Ethernet (EEE) below.'),
+('4/4   Target','Use ↑ ↓ to select Auto, 100 or 1000 Mbps. This sets the alert threshold. The two ports negotiate the speed.'),
+('Alerts','Press [M] to toggle sound. Hold [M] to reset statistics. The LED turns red on a link drop or when speed falls below the target.')],[16,21,17,18,20],10.1,4.65)
+note(245,'Example • DOWN and UP in the log','Read from the bottom up. The link started at 1000 Mbps and fell to 100 Mbps. After an outage, it took 1000 ms to recover at 1000 Mbps.')
+page('TX   /   Link Quality','Gigabit link errors','Open the separate Link Quality tile. Connect a gigabit line to the lower side jack. Use ← → to change pages. Press [Power] to end the session.')
+trio(['quality_summary','quality301','quality_log'],['1/4  •  summary','2/4  •  chart','4/4  •  log'])
+table(135,['Page','What to check'],[48,130],[
+('1/4   Summary','IDLE counts errors. Clean and Best show the current and longest error-free intervals in seconds. RX ER + is a separate counter. Use ↑ ↓ to set an alert at 1, 5 or 20 errors per poll.'),
+('2/4   Chart','Use ↑ ↓ to select 1, 5 or 15 minutes. A column covers 1, 5 or 15 seconds. Green means zero errors, yellow shows errors and a gap indicates missing data.'),
+('3/4   PHY','Check speed, MDI/MDIX, polarity and receiver status at both ends.'),
+('4/4   Log','The top rows show PHY registers and the drop count. Scroll through recent bursts with ↑ ↓. Each entry gives the start time in seconds and the IDLE count.'),
+('Alerts','Press [M] to toggle sound. Hold [M] to reset Link Quality statistics.')],[21,21,15,20,15],10.1,4.65)
+note(245,'Example • 13 IDLE errors in 301 seconds','The average was 2.6 errors per minute, with three in the last 60 seconds. The link stayed up. IDLE counts physical layer errors. Measure packet loss separately.')
+page('TX   /   PoE','Powered pairs and PoE class','Open PoE and connect the line to the lower jack. Wait for Standard. Read Span and Protocol, then compare them with the history in the centre.')
+screen('en_stock_poe',18,55,60)
+block(87,54,'Yellow lines • pins','The numbers along the edges identify the conductors. Readings on the right are relative to the common minimum. Check Span for polarity.',107)
+block(87,83,'Centre • changes','A and B are absolute voltage differences between pair groups. Min and Max track total voltage since Standard was detected.',107)
+block(87,112,'Lower panel • first reading','The example shows A +12 −36, IEEE 802.3AT, class 4. The positive pins are 1 and 2. The negative pins are 3 and 6.',107)
+for j,(n,p1,p2,read) in enumerate([('A','1, 2','3, 6','48.3 V'),('B','4, 5','7, 8','0.0 V')]):
+ x=16+j*91;b(x,143,87,18,L,1.5);t(x+4,148.8,n,13,'B',T)
+ line(x+21,152,x+47,152,G,.6)
+ for dx,v in [(13,p1),(39,p2)]:
+  b(x+dx,147,17,10,N,1);t(x+dx+8.5,150,v,10,'B',W,a='c')
+ t(x+83,149,read,11,'B',T,a='r')
+table(167,['Row','Reading the history'],[37,141],[
+('Class  3>4','The first reading was 3 and the latest was 4. In the example above both were 4. The lower panel retains the initial classification.'),
+('WAIT / OK','OK means eight identical samples in a row. WAIT means the sequence is incomplete. Earlier changes can still appear after OK.'),
+('Changes / Trace','Changes counts up to 99 transitions. Trace holds up to eight codes, skipping consecutive duplicates. The newest is on the right. For example, 343 means a return to 3 after 4.'),
+('Prev','Up to three completed connections, newest on the left. Each shows the initial and final codes.')],[16,16,17,16],10.4)
+
+note(247,'When one port alternates between Class 3 and Class 4','Compare Trace and Prev after several connections with the same cable. The displayed class alone cannot establish available power under load. This mode does not measure current.',True)
+page('TX   /   PoE Scope','Startup and voltage dips','Select PoE Scope on the second menu page or hold [M] inside PoE. Connect the line to the lower side jack. Hold [M] to change pages.')
+trio(['live_scope','live_poe','live_dips'],['1/3  •  cursors','2/3  •  summary','3/3  •  log'])
+step(16,136,1,'Measure the interval between points','Press [M] to select cursor A or B. Move it with ← → and zoom with ↑ ↓. DT MS gives elapsed time. DV is voltage B minus A. If timing is unavailable, STEPS gives the distance in samples.',178,28)
+step(16,165,2,'Check the minimum and dip depth','After the first reading in the 40–62 V range, the tester tracks minimum, maximum and mean voltage. The example drops from 48.34 to 41.89 V. The difference of 6.45 V exceeds the 3 V threshold.',178,27)
+step(16,194,3,'Check the duration','Dips lists the last six events. SEC gives the start time in seconds. FROM V and TO V show peak and minimum. MS measures recovery to within 3 V of the peak, here 15 ms. A dash means recovery is still pending.',178,31)
+note(233,'Keep a record','Write down readings before reconnecting. Power returning starts a new capture. Unplugging can also register as a dip. [Power] returns to PoE when opened from there, or to the main menu when opened from the tile. Timing comes from software samples.',True)
+page('TX   /   System','Language and calibration','Select System on menu page 3. Use ↑ ↓ to select a row and press [M]. Press [Power] to return to the row and again to return to the System tile.')
+trio(['open11','en_stock_about','en_settings'],['Three System sections','Settings → About','AAP Settings'])
+table(135,['Section','How to use it'],[44,134],[
+('System Info','Press [M] to refresh. Use ← → to open the battery chart. See page 19 for details.'),
+('Settings','Select English or Russian in Language. In About, check for 2.0.9-aap-015. The QR code opens the project on GitHub.'),
+('AAP Settings','LANGUAGE sets the system language. WIRES chooses T568A/B. SCAN ANALOG sets frequency. Use ↑ ↓ to select a row and ← → to change its value.')],[15,16,19],10.3)
+block(16,199,'Calibrate Cable Diag with a known length','Complete a 4/4 series. In AAP Settings enter the known length in REF M and the adapter length in ZERO M (0–2 m). Select APPLY REF and press [M]. For a reading of 20 m, a reference of 22 m and ZERO 0, NVP changes from 69 to 76%. Measure again. The calculation requires three valid pairs.',178,35)
+note(240,'What survives normal shutdown','TX saves language, wire colour scheme, NVP, ZERO, Analog frequency, audible alerts and speed target. Logs, charts and the Flash pattern last for the current session. See page 7 for RX settings.')
+page('TX   /   System Info','TX power and shutdown','Open System → System Info. Press [M] to refresh the readings, including PHY ID. Use ← → to switch between the overview and Battery.')
+trio(['phy_retry','battery9','battery007'],['PHY details','Voltage history','Shutdown cancelled'],54,46)
+table(133,['Row','Meaning'],[49,129],[
+('PHY ID / UPTIME S','Network chip identifier and uptime in seconds. A dash means the value is currently unavailable.'),
+('HEAP B','Free memory and the session minimum in bytes.'),
+('BATTERY MV / MIN MV','Current and lowest session voltage in mV. In the right example, the minimum was 3000 mV and the voltage recovered to 3820 mV.'),
+('OFF CANCELS','Number of times the tester cancelled an active countdown. A single low reading before a countdown does not count.')],[15,11,16,15],10.4)
+t(16,202,'Battery gauge',11,'B',N)
+para(55,202,'Ten voltage steps. The gauge is red at 20% or less, white above 20% and green while charging.',139,10.45,4.9,limit=214)
+for i,(s,v) in enumerate([('3 readings in a row','below 3150 mV'),('30 seconds','until shutdown'),('Cancel','3250 mV or charging')]):
+ x=16+i*62;b(x,216,54,21,Y if i==1 else P,1.4);t(x+27,219,s,11.8,'B',O if i==1 else T,a='c');t(x+27,228,v,10,'S',K,a='c')
+ if i!=2:arr(x+55,226,6)
+note(243,'How TX filters low readings','Of 12 samples, the tester discards the first two, then the highest and lowest. It averages the remaining eight. Confirmations are at least 0.9 s apart. Battery holds 64 points at intervals of at least 5 s.')
+
+page('Reference   /   Checks','Troubleshooting','Check the jack and mode first. Change one condition at a time when repeating a test. Select a row to return to the tool description.')
+rows=[
+('Smart Scan is silent','Check for RUN on TX and Digital on RX. Choose Locate in RX item 1. Increase sensitivity.','05'),
+('Entire bundle responds','Try Isolate. Keep the same distance from each cable. Stop other transmitters nearby.','05'),
+('Pitch changes in Direct','Direct plays the live signal. Choose Analog on TX and compare 400 and 1000 Hz. Direct limits strong peaks gradually.','06'),
+('RX menu numbers differ','RX 003 has eight items. Item 7 reports the build. Tap Power for three beeps. In item 8, NCV resets the settings.','07'),
+('Contact recovered','Open Wiggle RX. Check ERR after several cycles, even if the current map looks correct.','09'),
+('Dash instead of length','Repeat the series in Cable Diag. Check the valid reading count N and inspect the adapter.','11'),
+('Link Quality chart blank','Check speed on page 3/4. The chart needs samples at 1000 Mbps. Target Mbps in Link Monitor sets an alert threshold.','15'),
+('PoE chart blank','Wait for Standard. For a fresh capture, connect the cable after opening PoE Scope.','17'),
+('Test the key sounds','Enable Volume in System → Settings. Return to System and tap an arrow. TX 015 also clicks on the main tiles. Press [M] in Link Monitor to toggle alerts.','18'),
+('Dash instead of PHY ID','Press [M] in System Info. If the chip is still unavailable, open Speed and try again in System Info.','19')]
+hh=[17,17,21,21,17,17,19,16,21,16]
+table(54,['Symptom','What to check','Page'],[50,111,17],rows,hh,10.05,4.52)
+for i,r in enumerate(rows):link(63+sum(hh[:i]),hh[i],int(r[2]))
+note(251,'Limits','Readings depend on the line and hardware revision. Emulation cannot confirm bootloader compatibility. Never use NCV alone to establish that a circuit is safe to touch.',True)
+assert pn==20
 c.save()
 pn='front'
 start('02_Case_90x160mm.pdf',90,160,'Pocket card • 90 × 160 mm')
@@ -470,7 +601,7 @@ for i,(k,v) in enumerate([
 c.save()
 
 audit=[]
-for path_pdf,(w,h,num) in zip(files,[(210,297,12),(90,160,2),(47,118,1),(120,20,1)]):
+for path_pdf,(w,h,num) in zip(files,[(210,297,20),(90,160,2),(47,118,1),(120,20,1)]):
  rd=PdfReader(path_pdf)
  assert len(rd.pages)==num
  for i,p in enumerate(rd.pages):

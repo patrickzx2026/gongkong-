@@ -1,6 +1,6 @@
 # LPM-10A AAP
 
-[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_015_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
+[English](README.md) · [Полное руководство · 20 стр.](docs/pdf/ru/01_LPM-10A_AAP_015_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
 **FNIRSI LPM-10A · прошивка AAP от [A.A. Penkovskiy](https://t.me/tlk888).** Поиск кабеля, контроль контактов при изгибе, запись запуска PoE и мониторинг гигабитной линии.
 
