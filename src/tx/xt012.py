@@ -11,6 +11,21 @@ def ports(im,i):
  got=[green(103,2,36,9),green(232,70,5,33),green(232,186,5,33)]
  idx=0 if i==0 else 1 if i in (1,2) else 2 if i<11 else 3
  assert got==[145*(k==idx) for k in range(3)],(i,got)
+ # Match both the outer cut and the gray pixel immediately inside it.
+ black,panel,edge,on=(0,0,0),(49,53,58),(74,77,74),(0,255,0)
+ for n in range(1,13):
+  for y in (37-n,307+n):
+   for x in range(n+1):
+    for col in (x,239-x):
+     assert im.getpixel((col,y))==(panel if x==n else black),(i,col,y)
+ top=[edge,panel,black]+[on]*5+[black,black,panel,edge]
+ assert [im.getpixel((120,y)) for y in range(3,15)]==(top if idx==0 else [black]*12),i
+ for side,y in enumerate((86,202),1):
+  if idx==side:
+   band=[black,black,edge,panel,black,black]+[on]*5+[black,edge,black]
+   assert [im.getpixel((x,y)) for x in range(226,240)]==band,(i,y)
+  else:
+   assert [im.getpixel((x,y)) for x in range(236,240)]==[black]*3+[panel],(i,y)
 def walk(part):
  def traverse(a,c,w,g,call,d,p,dr):
   w(0x20002c48+0xa4,1);d(2)

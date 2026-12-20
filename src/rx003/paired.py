@@ -1,7 +1,7 @@
 """Cross-test the two images. No access to USB or hardware."""
 from verify import *
 import math,sys,hashlib
-tx=(here.parent/'tx/2.0.9-aap-013/candidate.dat').read_bytes()
+tx=(here.parent/'tx/2.0.9-aap-014/candidate.dat').read_bytes()
 tbase=0x8009000
 state=RAM+0x2b34
 oldrx=(here.parent/'rx002/test.dat').read_bytes()

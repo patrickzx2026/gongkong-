@@ -55,6 +55,38 @@ void top_port(U unused,U on){
  for(int i=0;i<5;i++)box(104+i,3+i,33-2*i,1,on?0x7e0:0);
 }
 static U port(U i){return i==0?3:i<3?0:i<11?1:2;}
+// HOME only. The physical connector sits on the top or right edge of the LCD.
+static void outer_corners(void){
+ // Parallel to the clipped corners on the four tiles.
+ for(int y=0;y<12;y++){
+  int n=12-y;
+  box(0,25+y,n,1,0);box(240-n,25+y,n,1,0);
+  box(0,319-y,n,1,0);box(240-n,319-y,n,1,0);
+ }
+}
+static void home_slot(U top, int center){
+ // Cross section from the edge of the display inwards.
+ static const B span[]={20,21,21,21,20,19,18,17,16,15,14,13};
+ static const B gap[] ={0,0,18,18,17,16,15,14,13,12,0,0};
+ // A two-pixel black keyline separates the bezel from either tile fill.
+ if(!top){
+  box(236,center-23,4,47,0);
+  for(int t=4;t<14;t++){
+   int half=27-t;
+   box(239-t,center-half,1,2*half+1,0);
+  }
+ }
+ for(int t=top?0:1;t<12;t++){
+  int r=span[t],w=gap[t];
+  int x=top?center-r:239-t,y=top?t+3:center-r;
+  U c= t==(top?0:1)||t==11?BORDER:PANEL;
+  box(x,y,top?2*r+1:1,top?1:2*r+1,c);
+  if(t>0 && t<11){
+   box(x,y,1,1,BORDER);box(top?x+2*r:x,top?y:y+2*r,1,1,BORDER);
+  }
+  if(w)box(top?center-w:x,top?y:center-w,top?2*w+1:1,top?1:2*w+1,0);
+ }
+}
 static void paint(int old){
  int i=S.choice;
  U save=W(0x20000190);
@@ -68,9 +100,22 @@ static void paint(int old){
   tile(old);tile(i);
   if(port(old)<2&&port(old)!=port(i))tile((i&~3)+port(old)*2+1);
  }
- box(236,70,1,33,0);box(236,186,1,33,0);
- top_port(0,i==0);
- if(port(i)<2)F(0x5104)(port(i),1);
+ if(old<0)outer_corners();
+ if(old<0 || port(old)!=port(i)){
+  if(i==0){home_slot(1,120);for(int j=0;j<5;j++)box(104+j,6+j,33-2*j,1,0x7e0);}
+  else box(98,3,45,12,0);
+  for(int n=0;n<2;n++){
+   int center=86+116*n;
+   if(port(i)!=n){
+    box(236,center-23,3,47,0);
+    box(239,center-23,1,47,PANEL);
+   }
+  }
+ }
+ if(port(i)<2){
+  home_slot(0,86+116*port(i));
+  F(0x5104)(port(i),1);
+ }
  W(0x20000190)=save;
 }
 void home_tiles(U update){

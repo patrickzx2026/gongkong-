@@ -1,6 +1,6 @@
 {
   "images": {
-    "tx": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
+    "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
     "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec"
   },
   "target": "pair",
@@ -58,8 +58,26 @@
     "stripe_px": 7,
     "bars_per_screen": 9
   },
+  "home_menu": {
+    "corner_px": 12,
+    "side_outline_px": 2,
+    "rgb_sha256": {
+      "tile00": "83aa4d1a41ae5465ba8851c8f1f7beff18c65d02039fe3ee8098f77f2e9c7948",
+      "tile01": "58f06d26f86c91b74c263330e3214384d94363b0d92615a16de5471553710a82",
+      "tile02": "a83dac6559f7eaba77b7f34f201181c8bc7cca2a012204621640727cc8a46e50",
+      "tile03": "5f4ab3ad847f8dcd9db775a247582d47329c3d044af7fa70b6b768d319647443",
+      "tile04": "af676c1916a14d6998b9455babbac72e409fe0cef30922f6839d091f7ccf7bdc",
+      "tile05": "1608351eb9079c6f6c9c4647132c71f124b9bab06dbf85a88dea1233be58d294",
+      "tile06": "97c11e9ceb54c543c51635f401dd4862a6009d21e376d6f2a3210dfbcac5a997",
+      "tile07": "e30097935078fbbb0bfdcd4e66312cd20d0d4eb00867a27c88195105c62cdbf8",
+      "tile08": "f8cc9cc1030da4d34112f48c5b24c9bf60e5afbe7b48e6badcdddf6e79a3b7be",
+      "tile09": "e09adabc0d5e3bb411e9d90678884764578a519f1c7bed5f40bfc3c3b21399e7",
+      "tile10": "0fe48ce2eae96fc89439e7d3ebf2c874000b3ffdcbc8ad92b9154e666b804464",
+      "tile11": "638197ada08da8514b76dad86ee63d3a9a715a9a5ce0c75bdc848b0a1d91ce1f"
+    }
+  },
   "audit": {
-    "sha256": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
+    "sha256": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
     "ring": 8192,
     "wrap_checked": true,
     "adc_block": [
@@ -99,7 +117,7 @@
     "rle_pixels": 36960
   },
   "sound": {
-    "sha256": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
+    "sha256": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
     "events": [
       [
         "System muted",
@@ -483,7 +501,7 @@
       }
     },
     "paired": {
-      "tx": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
+      "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
       "rx": "6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec",
       "words": [
         "0xb6b6",
@@ -581,7 +599,7 @@
         ]
       },
       "smart_irq": {
-        "tx": "190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402",
+        "tx": "dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f",
         "first_ms": [
           241,
           241,

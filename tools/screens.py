@@ -9,7 +9,7 @@ sys.path.insert(0,str(folder/'tx'))
 del sys.argv[1:]
 from test_aap012 import *
 assert data==(OUT/'candidate.dat').read_bytes()
-assert digest(data)=='190b29b5c87b1af52b76ecfceccfcb1b04febfeac6fea4c0aff07f81c91d0402'
+assert digest(data)=='dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f'
 def native():
  from probe_poe_002 import Sequence
  for k in ['speed','poe','about']:
@@ -104,7 +104,7 @@ def comparison():
     return ['fnirsi_' + name + '.png' for name in screens] + ['aap_length.png']
 
 native()
-new_screens = comparison() + ['repeatA.png']
+new_screens = comparison() + ['repeatA.png', 'tile06.png']
 
 screens_dir = repo/'docs/screens'
 for target in sorted(set(screens_dir.glob('*.png')) | {screens_dir / name for name in new_screens}):
