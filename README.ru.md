@@ -1,6 +1,6 @@
 # LPM-10A AAP
 
-[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_014_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
+[English](README.md) · [Руководство](docs/pdf/ru/01_LPM-10A_AAP_015_003_RU.pdf) · [Сборка](docs/DEVELOPMENT.ru.md) · [Участие](CONTRIBUTING.ru.md) · [![Проверка на эмуляторе](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/actions/workflows/core.yml)
 
 **FNIRSI LPM-10A · прошивка AAP от [A.A. Penkovskiy](https://t.me/tlk888).** Поиск кабеля, контроль контактов при изгибе, запись запуска PoE и мониторинг гигабитной линии.
 
@@ -8,29 +8,29 @@
 
 | Устройство | Готовый ZIP | Файл для копирования по USB |
 |---|---|---|
-| TX · Передатчик | [**Скачать TX 014**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-TX-014.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
-| RX · Щуп | [**Скачать RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
+| TX · Передатчик | [**Скачать TX 015**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx015-rx003/AAP-LPM-10A-TX-015.zip) | `LPM-10A_TX_V2.0.9_260907.bin` |
+| RX · Щуп | [**Скачать RX 003**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx015-rx003/AAP-LPM-10A-RX-003.zip) | `UPDATE.bin` |
 
-[**Скачать все восемь PDF**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx014-rx003/SHA256SUMS) · [Выпуск TX 014 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx014-rx003)
+[**Скачать все восемь PDF**](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx015-rx003/AAP-LPM-10A-Manuals.zip) · [SHA256SUMS](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/download/tx015-rx003/SHA256SUMS) · [Выпуск TX 015 + RX 003](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx015-rx003)
 
 Распакуйте ZIP, откройте **INSTALL.txt** и скопируйте BIN под исходным именем. Если на щупе уже стоит RX 003, обновите только TX.
 
 ## Сравнение экранов
 
-Кадры эмулятора, 240 × 320. В каждой паре слева заводская TX 2.0.9, справа AAP TX 014.
+Кадры эмулятора, 240 × 320. В каждой паре слева заводская TX 2.0.9, справа AAP TX 015.
 
-| FNIRSI 2.0.9 | AAP TX 014 | FNIRSI 2.0.9 | AAP TX 014 |
+| FNIRSI 2.0.9 | AAP TX 015 | FNIRSI 2.0.9 | AAP TX 015 |
 |:---:|:---:|:---:|:---:|
-| **Распиновка**<br>![FNIRSI 2.0.9 · Распиновка](docs/screens/fnirsi_wire.png) | **Распиновка**<br>![AAP TX 014 · Распиновка](docs/screens/en_rx.png) | **Главное меню**<br>![FNIRSI 2.0.9 · Главное меню](docs/screens/fnirsi_menu.png) | **Главное меню**<br>![AAP TX 014 · Главное меню](docs/screens/tile01.png) |
-| **Поиск кабеля**<br>![FNIRSI 2.0.9 · Поиск кабеля](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 014 · Smart Scan](docs/screens/smart_auto.png) | **Поиск порта**<br>![FNIRSI 2.0.9 · Поиск порта](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 014 · Flash · Custom](docs/screens/pulse.png) |
-| **Длина пар**<br>![FNIRSI 2.0.9 · Длина пар](docs/screens/fnirsi_length.png) | **Длина пар**<br>![AAP TX 014 · Длина пар](docs/screens/aap_length.png) | **Скорость**<br>![FNIRSI 2.0.9 · Скорость](docs/screens/fnirsi_speed.png) | **Скорость**<br>![AAP TX 014 · Скорость](docs/screens/en_stock_speed.png) |
-| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 014 · PoE](docs/screens/en_stock_poe.png) | **Настройки**<br>![FNIRSI 2.0.9 · Настройки](docs/screens/fnirsi_settings.png) | **Система**<br>![AAP TX 014 · Система](docs/screens/open11.png) |
+| **Распиновка**<br>![FNIRSI 2.0.9 · Распиновка](docs/screens/fnirsi_wire.png) | **Распиновка**<br>![AAP TX 015 · Распиновка](docs/screens/en_rx.png) | **Главное меню**<br>![FNIRSI 2.0.9 · Главное меню](docs/screens/fnirsi_menu.png) | **Главное меню**<br>![AAP TX 015 · Главное меню](docs/screens/tile01.png) |
+| **Поиск кабеля**<br>![FNIRSI 2.0.9 · Поиск кабеля](docs/screens/fnirsi_scan.png) | **Smart Scan**<br>![AAP TX 015 · Smart Scan](docs/screens/smart_auto.png) | **Поиск порта**<br>![FNIRSI 2.0.9 · Поиск порта](docs/screens/fnirsi_flash.png) | **Flash · Custom**<br>![AAP TX 015 · Flash · Custom](docs/screens/pulse.png) |
+| **Длина пар**<br>![FNIRSI 2.0.9 · Длина пар](docs/screens/fnirsi_length.png) | **Длина пар**<br>![AAP TX 015 · Длина пар](docs/screens/aap_length.png) | **Скорость**<br>![FNIRSI 2.0.9 · Скорость](docs/screens/fnirsi_speed.png) | **Скорость**<br>![AAP TX 015 · Скорость](docs/screens/en_stock_speed.png) |
+| **PoE**<br>![FNIRSI 2.0.9 · PoE](docs/screens/fnirsi_poe.png) | **PoE**<br>![AAP TX 015 · PoE](docs/screens/en_stock_poe.png) | **Настройки**<br>![FNIRSI 2.0.9 · Настройки](docs/screens/fnirsi_settings.png) | **Система**<br>![AAP TX 015 · Система](docs/screens/open11.png) |
 
 **Length** · Одинаковые входные данные. На паре 1–2 заводской экран показывает 13 м, AAP — 12,5 м.
 
 ### Дополнительные экраны AAP
 
-**TX 014** · Срезы углов рамки под 45°. Чёрная обводка отделяет индикатор разъёма от серой и жёлтой плиток.
+**TX 015** · Две независимые утилиты по четыре страницы. **Link Monitor** фиксирует обрывы и смену скорости. **Link Quality** показывает ошибки IDLE на гигабите.
 
 | Scan · торцевой | Cable Test · верхний боковой | PoE · нижний боковой |
 |:---:|:---:|:---:|
@@ -45,7 +45,7 @@
 | Cable Diag | Link Monitor | Link Quality |
 |:---:|:---:|:---:|
 | ![AAP · Cable Diag](docs/screens/tdr.png) | ![AAP · Link Monitor](docs/screens/link9_1.png) | ![AAP · Link Quality](docs/screens/quality301.png) |
-| Пара 4–5 короче медианы на 11,50 м. | 1000 → 100 Мбит/с, обрыв, восстановление за 1 с. | 13 ошибок IDLE за 301 с. Обрывов — 0. |
+| Пара 4–5 короче медианы на 11,50 м. | 1000 → 100 Мбит/с, обрыв, восстановление за 1 с. | 3 ошибки IDLE за последнюю минуту. |
 
 | PoE Scope | PoE Scope · Dips | System Info · Battery |
 |:---:|:---:|:---:|
@@ -56,7 +56,7 @@
 
 ## Заводская прошивка и AAP
 
-**База FNIRSI** — TX 2.0.9 и RX 3.0.1. **AAP** — TX 014 и RX 003 с доработками R3 от shtaba09.
+**База FNIRSI** — TX 2.0.9 и RX 3.0.1. **AAP** — TX 015 и RX 003 с доработками R3 от shtaba09.
 
 ### Поиск кабеля и работа со щупом
 
@@ -87,16 +87,18 @@
 |---|---|---|
 | **Flash** | Мигание порта коммутатора | 5 ритмов — Normal, Double, Triple, Slow и Custom. Пауза в Custom от 1 до 9 с. Зелёная точка показывает локальный линк. |
 | **Speed** | Скорость, дуплекс, автосогласование | Фактическая скорость линка и режимы, заявленные портом. MDI/MDIX, Downshift, счётчик IDLE. |
-| **Link Monitor** | — | 6 страниц. Опрос PHY каждые 500 мс. Журнал на 16 событий — UP, DOWN, смена скорости. Простой и время восстановления. Звук при падении ниже 100 или 1000 Мбит/с. |
+| **Link Monitor** | — | Опрос каждые 500 мс. Последние 16 событий, простой, время восстановления, режимы обоих портов. Порог скорости Auto / 100 / 1000 Мбит/с. |
 | **Диагностика PHY · YT8521SC** | — | Режимы обеих сторон, объявления EEE, Pause, Master/Slave, состояние приёмников, прирост RX ER, регистры MII 11/0A. |
-| **Link Quality** | — | 1 Гбит/с. График ошибок IDLE за 5 мин с шагом 5 с. Сумма за 60 с, пик за опрос, самый длинный чистый интервал. Обрывы считаются отдельно. |
+| **Link Quality** | — | Ошибки IDLE на 1 Гбит/с. График за 1, 5 или 15 мин. Интервалы без ошибок, журнал всплесков, регистры PHY. Порог 1, 5 или 20 ошибок за опрос. |
 | **PoE** | Напряжение, пары, стандарт и класс | Полярность по контактам. Начальный и текущий класс, подтверждение по 8 одинаковым отсчётам, история смен класса. |
 | **PoE Scope** | — | График запуска, масштаб, курсоры A/B для Δt и ΔV. Минимум, среднее, максимум. Последние 6 просадок от 3 В со временем восстановления. |
 
 ### Меню и питание TX
 
 - **Навигация** — 12 плиток, 3 страницы, группировка по разъёмам. Зелёная метка порта уже при выборе. **XT** — расширенный штатный тест, **AAP** — новый инструмент.
-- **При выключении сохраняются** язык AAP (RU/EN), T568A/B, NVP, ZERO, частота Analog, звук оповещений и порог скорости.
+- **Экран** — единый выбор RU/EN в Settings и AAP Settings. Новые растровые шрифты в меню и заводских утилитах. В About — QR-код репозитория.
+- **Светодиод под экраном** — синий в меню и при ожидании, зелёный при успешном результате, красный при сбое. В Flash повторяет фазу индикатора на экране.
+- **При выключении сохраняются** язык (RU/EN), T568A/B, NVP, ZERO, частота Analog, звук оповещений и порог скорости.
 - **Аккумулятор** — 10 ступеней заряда, красная шкала при ≤ 20%. В **System Info** — график до 64 замеров, напряжение, минимум и максимум, время работы и PHY ID.
 - **Отключение TX** — порог 3150 мВ, отсчёт 30 с. Заводская версия запускает таймер после одного низкого замера, AAP — после трёх подряд. Отмена при 3250 мВ или подключении зарядки.
 

@@ -12,7 +12,7 @@
 | RX image | [builder](../src/rx003/build.py), [code](../src/rx003/aap.c) | RX address = 0x08005800 + offset. The state at 0x200005fc must end before 0x20000630. |
 | Pair | [public test](../tests/core.py), [full test](../src/rx003/paired.py) | Keep the ordinary Digital pattern and avoid early Smart Scan false lock. |
 
-The TX scripts reconstruct 001–004 in memory before applying the 014 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 014. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 2,779 and 1,777 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
+The TX scripts reconstruct 001–004 in memory before applying the 015 changes. Numeric suffixes describe the implementation lineage. The 010 headers remain part of 015. Two RLE-packed bitmaps reclaim room for code and constants. The reference build leaves 1,657 and 4,801 bytes respectively. RX places 528 bytes in a reused region and 3,716 bytes at file offset 0x8000. Do not treat unused padding as confirmed writable flash.
 
 In the [home menu](../src/tx/home010.h), `outer_corners` cuts 12 pixels at 45° and `home_slot` draws the port bezel. The [navigation test](../src/tx/xt012.py) checks the outline and marker position when moving between tiles and returning from each tool.
 
@@ -30,7 +30,7 @@ In `pro012.py`, `check_wire_bars` checks every pixel of all nine bars for T568A 
 
 ### Errors without a link drop
 
-[Link Quality](../src/tx/quality010.h) groups five seconds per column and maintains a rolling minute. The deterministic `qual` case in `xt012.py` generates 603 polls, 13 IDLE errors and zero detected drops over about 301 seconds. The chart reports 2.6 errors per observed minute. Packet loss and throughput need independent measurement. Target Mbps is an alert threshold. It does not configure the PHY.
+Link Monitor and [Link Quality](../src/tx/quality010.h) run separate sessions with 500 ms polling. The Monitor speed target controls alerts only. At 1 Gbps, Quality reads the low byte of 0x0A for IDLE errors since the previous read. A count of 255 indicates saturation. RX ER from 0x15 is tracked separately. Each of the 60 columns spans 1, 5 or 15 seconds. The [example](screens/quality_summary.png) shows 13 errors in 301 seconds, or 2.6 per minute. The [log](screens/quality_log.png) shows burst times. Packet loss needs a separate test.
 
 ## Signal and settings
 

@@ -1,13 +1,15 @@
-# TX 014 + RX 003
+# TX 015 + RX 003
 
 [Current validation record / Протокол проверки](docs/validation.json)
 
 | Image / Образ | Bytes | SHA-256 |
 |---|---:|---|
-| TX 2.0.9-aap-014 | 393216 | `dd06165dab8212f3dd31edac32b014b8fd88694291e727568be94af23972cd8f` |
+| TX 2.0.9-aap-015 | 393216 | `b8336c7983b941ce8e20cc04839e8558dcf649aaef3322e427bfa73f38966ff7` |
 | RX 3.0.1-aap-003 | 36864 | `6bccd77c29c26f6ae4dc47f2805b774959ed22331a34ff291fd63a7987831cec` |
 
 ## English
+
+- **TX 015** splits Link Monitor and Link Quality into two four-page tools. Adds 1/5/15 min IDLE charts, a burst log and adjustable alerts. Updates the status LED, English and Russian bitmap fonts, page headers and the GitHub link in About. RX 003 is unchanged.
 
 - **TX 014** updates the home menu. The frame has 12-pixel corners cut at 45°. All three green port markers have gray bezels. The side markers have a two-pixel black outline against the tile. RX 003 is unchanged.
 
@@ -24,6 +26,8 @@
 **Hardware coverage.** The maintainer reports successful operation of TX 012 and RX 003 on the project kit. The owner confirmed key sounds on TX 013. TX 014 has passed emulator checks and awaits device testing. USB recovery has not been verified. [Download the TX and RX ZIPs](https://github.com/tlk888/fnirsi-lpm-10a-aap-custom-firmware/releases/tag/tx014-rx003).
 
 ## Русский
+
+- **TX 015** разделяет Link Monitor и Link Quality на две утилиты по четыре страницы. Добавлены графики IDLE за 1/5/15 мин, журнал всплесков и выбор порога. Обновлены индикация под экраном, шрифты EN/RU и заголовки страниц. В About добавлена ссылка на GitHub. RX 003 без изменений.
 
 - **TX 014** обновляет главное меню. Углы рамки срезаны под 45° на 12 пикселей. У всех трёх зелёных индикаторов разъёмов появилась серая рамка. Боковые индикаторы отделены от плитки чёрной линией толщиной 2 пикселя. RX 003 без изменений.
 
